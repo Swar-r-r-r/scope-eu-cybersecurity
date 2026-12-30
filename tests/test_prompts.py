@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import pytest
 
-from rag.config import NOT_FOUND
+from rag.chunking import load_laws
+from rag.config import LAWS_PATH, NOT_FOUND
+from rag.evaluation import extract_citations
 from rag.prompts import EXAMPLES, FINAL_MARKER, PROMPTS, split_final
 
 
@@ -21,10 +23,10 @@ def test_every_prompt_renders_with_context_and_question(name: str) -> None:
 
 
 def test_the_first_prompt_has_no_scope_or_yes_no_rule() -> None:
-    assert "another project" not in system_text("zero_shot_basic")
+    assert "another law" not in system_text("zero_shot_basic")
     for name in ("zero_shot", "few_shot", "cot", "tot"):
-        assert "another project" in system_text(name)
-        assert "can I" in system_text(name)
+        assert "another law" in system_text(name)
+        assert "yes or no" in system_text(name)
 
 
 def test_few_shot_adds_one_exchange_per_example() -> None:
@@ -33,13 +35,15 @@ def test_few_shot_adds_one_exchange_per_example() -> None:
     assert shots - plain == 2 * len(EXAMPLES)
 
 
-def test_examples_do_not_use_clauses_from_the_real_documents() -> None:
-    assert all("EIR-7." in context for context, _question, _reply in EXAMPLES)
+def test_examples_do_not_use_paragraphs_from_the_real_laws() -> None:
+    labels = {e["label"] for e in load_laws(LAWS_PATH)}
+    for context, _question, _reply in EXAMPLES:
+        assert not labels & set(extract_citations(context))
 
 
 def test_split_final_separates_reasoning_from_the_answer() -> None:
-    final, reasoning = split_final(f"Reasoning: step one\n{FINAL_MARKER} Yes [EIR-2.4, p. 1].")
-    assert final == "Yes [EIR-2.4, p. 1]."
+    final, reasoning = split_final(f"Reasoning: step one\n{FINAL_MARKER} Yes [CRA Article 2(4)].")
+    assert final == "Yes [CRA Article 2(4)]."
     assert reasoning == "step one"
 
 

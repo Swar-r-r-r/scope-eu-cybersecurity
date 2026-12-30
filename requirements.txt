@@ -1,4 +1,3 @@
-beautifulsoup4==4.15.0
 chromadb==1.5.9
 fastapi==0.162.5
 gradio==6.31.0
@@ -9,9 +8,7 @@ langchain-huggingface==1.2.3
 langchain-openai==1.7.4
 langchain-protocol==0.0.21
 langchain-text-splitters==1.1.3
-lxml==6.1.3
 openai==3.49.0
-pypdf==7.0.1
 python-dotenv==1.2.4
 sentence-transformers==6.2.0
 uvicorn==0.54.0

@@ -1,0 +1,26 @@
+{
+  "set 1": [
+    {
+      "prompt": "zero_shot",
+      "runs": 38,
+      "in_kb_correct_pct": 85.7,
+      "in_kb_facts_pct": 89.3,
+      "cited_valid_pct": 100.0,
+      "out_of_kb_refused_pct": 90.0,
+      "stable_pct": 100.0,
+      "mean_seconds": 1.9
+    }
+  ],
+  "set 2": [
+    {
+      "prompt": "zero_shot",
+      "runs": 20,
+      "in_kb_correct_pct": 62.5,
+      "in_kb_facts_pct": 81.2,
+      "cited_valid_pct": 100.0,
+      "out_of_kb_refused_pct": 100.0,
+      "stable_pct": 100.0,
+      "mean_seconds": 1.86
+    }
+  ]
+}

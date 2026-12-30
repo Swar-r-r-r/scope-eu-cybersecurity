@@ -1,4 +1,4 @@
-"""What the web page receives: the clause library, and answers split into text and citations."""
+"""What the web page receives: the library of paragraphs, and answers split into text and citations."""
 
 from __future__ import annotations
 
@@ -7,98 +7,73 @@ from types import SimpleNamespace
 import pytest
 from langchain_core.documents import Document
 
-from rag.chunking import split_html_sections, split_pdf_clauses
-from rag.config import HTML_PATH, NOT_FOUND, PDF_PATH
-from rag.loaders import load_pdf
+from rag.chunking import load_laws
+from rag.config import LAWS_PATH, NOT_FOUND
 from rag.present import build_library, present
-from rag.search import Hit, chunk_id
+from rag.search import Hit
 
 REFUSED = {"refused": True, "parts": [], "cited": [], "consulted": [], "complete": True}
+A, B, C = "CRA Article 14(2)", "CRA Article 71(2)", "R155 paragraph 6.7"
+IDS = {A: "cra:14.2", B: "cra:71.2", C: "r155:6.7"}
 
 
 def result(text: str) -> SimpleNamespace:
-    docs = [
-        Document(page_content="", metadata={"source_type": "pdf", "clause_id": c, "citation": f"{c}, p. 1"})
-        for c in ("EIR-2.4", "EIR-5.6", "EIR-6.7")
-    ]
+    docs = [Document(page_content="", metadata={"unit_id": uid, "citation": label}) for label, uid in IDS.items()]
     return SimpleNamespace(text=text, sources=[Hit(d) for d in docs])
 
 
-def test_library_ids_match_the_ids_in_the_vector_store() -> None:
-    chunks = split_pdf_clauses(load_pdf(PDF_PATH)) + split_html_sections(HTML_PATH)
-    assert [item["id"] for item in build_library(PDF_PATH, HTML_PATH)] == [chunk_id(c) for c in chunks]
-
-
-def test_clause_is_split_into_number_title_and_body() -> None:
-    item = next(i for i in build_library(PDF_PATH, HTML_PATH) if i["id"] == "pdf:EIR-3.6")
-    assert (item["number"], item["title"], item["note"]) == ("3.6", "Embodied carbon", "New in Revision 3")
-    assert item["section"] == "Information Content"
-    assert item["body"][0].startswith("From the technical design stage")
-
-
-def test_every_library_item_has_a_title_and_text() -> None:
-    assert all(item["title"] and all(item["body"]) for item in build_library(PDF_PATH, HTML_PATH))
+def test_library_has_every_paragraph_with_its_place_and_words() -> None:
+    entries = load_laws(LAWS_PATH)
+    library = build_library(entries)
+    assert [item["id"] for item in library] == [e["id"] for e in entries]
+    item = next(i for i in library if i["id"] == "cra:14.2")
+    assert (item["label"], item["place"]) == ("CRA Article 14(2)", "Article 14(2)")
+    assert item["section"] == "Duties of manufacturers"
+    assert item["body"][1].startswith("(a) an early warning")
 
 
 def test_citation_becomes_a_part_and_the_full_stop_moves_in_front_of_it() -> None:
-    data = present(result("No, email is not accepted [EIR-2.4, p. 1]."))
-    assert data["parts"] == [{"text": "No, email is not accepted."}, {"cite": "pdf:EIR-2.4"}]
-    assert data["cited"] == ["pdf:EIR-2.4"]
-    assert data["consulted"] == ["pdf:EIR-5.6", "pdf:EIR-6.7"]
+    data = present(result(f"Within 24 hours [{A}]."))
+    assert data["parts"] == [{"text": "Within 24 hours."}, {"cite": "cra:14.2"}]
+    assert data["cited"] == ["cra:14.2"]
+    assert data["consulted"] == ["cra:71.2", "r155:6.7"]
+
+
+def test_a_cited_point_leads_to_its_paragraph() -> None:
+    assert present(result(f"Within 24 hours [{A}(a)]."))["cited"] == ["cra:14.2"]
 
 
 def test_adjacent_and_repeated_citations() -> None:
-    data = present(result("One [EIR-2.4, p. 1][EIR-5.6, p. 1]. Two [EIR-2.4, p. 1]."))
-    assert data["cited"] == ["pdf:EIR-2.4", "pdf:EIR-5.6"]
+    data = present(result(f"One [{A}][{B}]. Two [{A}]."))
+    assert data["cited"] == ["cra:14.2", "cra:71.2"]
     assert "".join(p.get("text", "|") for p in data["parts"]) == "One.|| Two.|"
 
 
 def test_a_label_that_was_not_retrieved_is_left_as_text() -> None:
-    data = present(result("Yes [EIR-9.9, p. 1]."))
-    assert data["parts"] == [{"text": "Yes [EIR-9.9, p. 1]."}]
+    data = present(result("Yes [CRA Article 99(9)]."))
+    assert data["parts"] == [{"text": "Yes [CRA Article 99(9)]."}]
     assert data["cited"] == []
 
 
-def test_refusal_carries_no_sources() -> None:
-    assert present(result(NOT_FOUND)) == REFUSED
-
-
-@pytest.mark.parametrize(
-    "text",
-    [
-        f'"{NOT_FOUND}"',
-        NOT_FOUND.rstrip("."),
-        NOT_FOUND.replace("'", "\u2019"),
-        f"{NOT_FOUND} However, doors usually need 30 minutes.",
-        f"{NOT_FOUND} [EIR-2.4, p. 1]",
-    ],
-)
-def test_a_near_refusal_is_a_refusal_and_its_additions_are_dropped(text: str) -> None:
+@pytest.mark.parametrize("text", [
+    NOT_FOUND,
+    f'"{NOT_FOUND}"',
+    NOT_FOUND.rstrip("."),
+    NOT_FOUND.replace("'", "\u2019"),
+    f"{NOT_FOUND} However, 256 bits are common.",
+    f"{NOT_FOUND} [{A}]",
+])
+def test_a_refusal_carries_no_sources_and_no_additions(text: str) -> None:
     assert present(result(text)) == REFUSED
 
 
-@pytest.mark.parametrize("label", ["EIR-2.4, p. 1; EIR-5.6, p. 1", "EIR-2.4, p. 1, EIR-5.6, p. 1", "EIR-2.4; EIR-5.6"])
-def test_two_clauses_in_one_bracket_are_both_cited(label: str) -> None:
-    assert present(result(f"Yes [{label}]."))["cited"] == ["pdf:EIR-2.4", "pdf:EIR-5.6"]
-
-
 def test_an_unknown_label_does_not_take_a_valid_one_down_with_it() -> None:
-    data = present(result("Yes [EIR-2.4, p. 1][EIR-9.9, p. 4]."))
-    assert data["cited"] == ["pdf:EIR-2.4"]
-    assert "[EIR-9.9, p. 4]" in data["parts"][0]["text"]
+    data = present(result(f"Yes [{A}][CRA Article 99(9)]."))
+    assert data["cited"] == ["cra:14.2"]
+    assert "[CRA Article 99(9)]" in data["parts"][0]["text"]
 
 
 def test_an_uncited_last_statement_is_flagged() -> None:
-    assert present(result("Email is not accepted [EIR-2.4, p. 1]."))["complete"]
-    assert not present(result("Email is not accepted [EIR-2.4, p. 1]. Contractors are fined 500 euro."))["complete"]
-    assert not present(result("Email is not accepted."))["complete"]
-
-
-def test_the_space_after_a_citation_survives() -> None:
-    parts = present(result("One [EIR-2.4, p. 1]. Two [EIR-5.6, p. 1]."))["parts"]
-    assert parts[2] == {"text": " Two."}
-
-
-def test_guide_lists_keep_each_label_in_front_of_its_text() -> None:
-    item = next(i for i in build_library(PDF_PATH, HTML_PATH) if i["title"] == "What an EIR usually contains")
-    assert item["body"][1].startswith("Information content: which properties")
+    assert present(result(f"Within 24 hours [{A}]."))["complete"]
+    assert not present(result(f"Within 24 hours [{A}]. Offenders are always caught."))["complete"]
+    assert not present(result("Within 24 hours."))["complete"]

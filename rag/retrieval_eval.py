@@ -6,7 +6,6 @@ import json
 from typing import TYPE_CHECKING
 
 from rag.search import search
-from rag.vectorstore import chunk_id
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -46,7 +45,7 @@ def evaluate_method(
     for item in questions:
         hits = search(store, item["question"], method=method, k=max_k, keyword_index=keyword_index)
         gold = set(item["gold"])
-        rank = next((i for i, h in enumerate(hits, 1) if chunk_id(h.doc) in gold), None)
+        rank = next((i for i, h in enumerate(hits, 1) if h.unit_id in gold), None)
         ranks["all"].append(rank)
         ranks.setdefault(item["category"], []).append(rank)
     return {key: _summarise(values) for key, values in ranks.items()}

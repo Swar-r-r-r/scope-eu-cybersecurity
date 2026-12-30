@@ -5,6 +5,8 @@ from __future__ import annotations
 from types import SimpleNamespace
 from typing import TYPE_CHECKING
 
+import pytest
+
 from rag.config import NOT_FOUND
 from rag.evaluation import (
     AnswerCache,
@@ -12,6 +14,7 @@ from rag.evaluation import (
     extract_citations,
     facts_present,
     is_refusal,
+    resolve_label,
     score_in_kb,
     score_out_of_kb,
 )
@@ -19,10 +22,11 @@ from rag.evaluation import (
 if TYPE_CHECKING:
     from pathlib import Path
 
-ITEM = {"id": "q1", "category": "paraphrase", "question": "Q?", "gold": ["pdf:EIR-3.2"], "facts": ["30", "60|sixty"]}
+ITEM = {"id": "q1", "category": "scope",
+        "question": "Q?", "gold": ["cra:3.2"], "facts": ["30", "60|sixty"]}
 SOURCES = [
-    {"citation": "EIR-3.2, p. 1", "chunk_id": "pdf:EIR-3.2"},
-    {"citation": "EIR-5.6, p. 2", "chunk_id": "pdf:EIR-5.6"},
+    {"citation": "CRA Article 3(2)", "unit_id": "cra:3.2"},
+    {"citation": "CRA Article 5(6)", "unit_id": "cra:5.6"},
 ]
 
 
@@ -38,12 +42,32 @@ def test_facts_match_whole_words_only() -> None:
 
 def test_a_phrase_that_reverses_the_rule_makes_the_answer_wrong() -> None:
     item = {**ITEM, "wrong": ["not required"]}
-    record = {"text": "30 and 60 are not required [EIR-3.2, p. 1]", "sources": SOURCES}
+    record = {"text": "30 and 60 are not required [CRA Article 3(2)]", "sources": SOURCES}
     assert not score_in_kb(item, record)["correct"]
 
 
 def test_citations_are_extracted_from_square_brackets() -> None:
-    assert extract_citations("Yes [EIR-2.4, p. 1]. Also [EIR-6.7, p. 3].") == ["EIR-2.4, p. 1", "EIR-6.7, p. 3"]
+    text = "Yes [CRA Article 2(4)]. Also [R155 paragraph 6.7]."
+    assert extract_citations(text) == ["CRA Article 2(4)", "R155 paragraph 6.7"]
+
+
+KNOWN = {"CRA Article 14(2)": "cra:14.2", "CRA Article 1": "cra:1",
+         "R155 paragraph 7.2": "r155:7.2",
+         "R155 paragraph 7.2.2": "r155:7.2.2"}
+
+
+@pytest.mark.parametrize(("label", "expected"), [
+    ("CRA Article 14(2)", ["cra:14.2"]),
+    ("CRA Article 14(2)(a)", ["cra:14.2"]),
+    ("CRA Article 14(2), point (a)", ["cra:14.2"]),
+    ("CRA Article 14(2); R155 paragraph 7.2.2", ["cra:14.2", "r155:7.2.2"]),
+    ("R155 paragraph 7.2.2(c)", ["r155:7.2.2"]),
+    ("CRA Article 15", []),  # not Article 1 with a 5 behind it
+    ("R155 paragraph 7.2.9", []),
+    ("name of manufacturer", None),
+])
+def test_labels_resolve_to_paragraphs(label: str, expected: list[str] | None) -> None:
+    assert resolve_label(label, KNOWN) == expected
 
 
 def test_refusal_must_be_the_exact_fallback_sentence() -> None:
@@ -52,9 +76,9 @@ def test_refusal_must_be_the_exact_fallback_sentence() -> None:
 
 
 def test_correct_answer_needs_facts_and_a_gold_citation() -> None:
-    good = score_in_kb(ITEM, {"text": "30 and 60 [EIR-3.2, p. 1]", "sources": SOURCES})
+    good = score_in_kb(ITEM, {"text": "30 and 60 [CRA Article 3(2)]", "sources": SOURCES})
     assert good["correct"]
-    wrong_clause = score_in_kb(ITEM, {"text": "30 and 60 [EIR-5.6, p. 2]", "sources": SOURCES})
+    wrong_clause = score_in_kb(ITEM, {"text": "30 and 60 [CRA Article 5(6)]", "sources": SOURCES})
     assert wrong_clause["cited_valid"]
     assert not wrong_clause["correct"]
     refused = score_in_kb(ITEM, {"text": NOT_FOUND, "sources": SOURCES})
@@ -63,7 +87,7 @@ def test_correct_answer_needs_facts_and_a_gold_citation() -> None:
 
 
 def test_invented_citation_label_is_not_valid() -> None:
-    score = score_in_kb(ITEM, {"text": "30 and 60 [EIR-9.9, p. 1]", "sources": SOURCES})
+    score = score_in_kb(ITEM, {"text": "30 and 60 [CRA Article 9(9)]", "sources": SOURCES})
     assert not score["cited_valid"]
 
 

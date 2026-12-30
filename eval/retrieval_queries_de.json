@@ -1,0 +1,776 @@
+{
+  "note": "The questions of retrieval_queries.json in German, with the same ids and the same correct paragraphs. Written before the system first ran in German. Set 2 was written after round 1 and first asked in round 2. Set 3 was written after round 2 and first asked in round 3, so its score is on questions that no setting or rule was made for.",
+  "in_kb": [
+    {
+      "id": "q01",
+      "category": "deadline",
+      "question": "Wie schnell muss ein Hersteller die Behörden informieren, wenn Hacker eine Schwachstelle bereits ausnutzen?",
+      "gold": [
+        "cra:14.2"
+      ],
+      "facts": [
+        "24 Stunden"
+      ]
+    },
+    {
+      "id": "q02",
+      "category": "deadline",
+      "question": "Wann ist der Abschlussbericht zu einem schwerwiegenden Sicherheitsvorfall fällig?",
+      "gold": [
+        "cra:14.4"
+      ],
+      "facts": [
+        "einen Monat|eines Monats|einem Monat|1 Monat"
+      ]
+    },
+    {
+      "id": "q03",
+      "category": "deadline",
+      "question": "Ab wann müssen Unternehmen ausgenutzte Schwachstellen melden?",
+      "gold": [
+        "cra:71.2"
+      ],
+      "facts": [
+        "11. September 2026"
+      ]
+    },
+    {
+      "id": "q04",
+      "category": "deadline",
+      "question": "Ab wann gilt die Cyberresilienz-Verordnung in vollem Umfang?",
+      "gold": [
+        "cra:71.2"
+      ],
+      "facts": [
+        "11. Dezember 2027"
+      ]
+    },
+    {
+      "id": "q05",
+      "category": "scope",
+      "question": "Gilt die Cyberresilienz-Verordnung für Autos?",
+      "gold": [
+        "cra:recital-27",
+        "cra:2.2"
+      ],
+      "facts": [
+        "nein|nicht|ausgenommen|keine"
+      ],
+      "wrong": [
+        "ja"
+      ]
+    },
+    {
+      "id": "q06",
+      "category": "scope",
+      "question": "Fallen Medizinprodukte unter die Cyberresilienz-Verordnung?",
+      "gold": [
+        "cra:recital-25",
+        "cra:2.2"
+      ],
+      "facts": [
+        "nein|nicht|ausgenommen|keine"
+      ],
+      "wrong": [
+        "ja"
+      ]
+    },
+    {
+      "id": "q07",
+      "category": "scope",
+      "question": "Fallen baugleiche Ersatzteile unter die Cyberresilienz-Verordnung?",
+      "gold": [
+        "cra:2.6",
+        "cra:recital-29"
+      ],
+      "facts": [
+        "nein|nicht|ausgenommen|keine"
+      ],
+      "wrong": [
+        "ja"
+      ]
+    },
+    {
+      "id": "q08",
+      "category": "scope",
+      "question": "Gilt die Verordnung auch für kostenlose Open-Source-Software, die niemand verkauft?",
+      "gold": [
+        "cra:recital-18",
+        "cra:recital-19"
+      ],
+      "facts": [
+        "Geschäftstätigkeit|geschäftlichen Tätigkeit|geschäftliche Tätigkeit|kommerziellen|kommerzielle"
+      ]
+    },
+    {
+      "id": "q09",
+      "category": "scope",
+      "question": "Mein Produkt wurde vor Dezember 2027 verkauft. Gelten die neuen Anforderungen auch dafür?",
+      "gold": [
+        "cra:69.2",
+        "cra:69.3"
+      ],
+      "facts": [
+        "wesentlichen Änderung|wesentliche Änderung|wesentlichen Änderungen|wesentlich geändert|wesentlich verändert|wesentliche Änderungen"
+      ]
+    },
+    {
+      "id": "q10",
+      "category": "scope",
+      "question": "Für welche Fahrzeuge gilt die UN-Regelung Nr. 155?",
+      "gold": [
+        "r155:1.1"
+      ],
+      "facts": [
+        "L",
+        "M",
+        "N",
+        "Steuergerät"
+      ]
+    },
+    {
+      "id": "q11",
+      "category": "scope",
+      "question": "Welche Vorschrift regelt Software-Updates in Autos?",
+      "gold": [
+        "r156:1.1",
+        "cra:recital-27",
+        "r156:5.1"
+      ],
+      "facts": [
+        "156|R156"
+      ]
+    },
+    {
+      "id": "q12",
+      "category": "money",
+      "question": "Welche Geldbuße droht höchstens bei einem Verstoß gegen die grundlegenden Cybersicherheitsanforderungen?",
+      "gold": [
+        "cra:64.2"
+      ],
+      "facts": [
+        "15 000 000|15.000.000|15 Millionen|15 Mio"
+      ]
+    },
+    {
+      "id": "q13",
+      "category": "money",
+      "question": "Droht einem kleinen Unternehmen eine Geldbuße, wenn es die 24-Stunden-Frist für die Frühwarnung versäumt?",
+      "gold": [
+        "cra:64.10"
+      ],
+      "facts": [
+        "nein|nicht|keine|ausgenommen"
+      ],
+      "wrong": [
+        "ja"
+      ]
+    },
+    {
+      "id": "q14",
+      "category": "duty",
+      "question": "Wie lange muss ein Sicherheitsupdate nach der Veröffentlichung verfügbar bleiben?",
+      "gold": [
+        "cra:13.9"
+      ],
+      "facts": [
+        "zehn Jahre|10 Jahre|zehn Jahren|10 Jahren"
+      ]
+    },
+    {
+      "id": "q15",
+      "category": "duty",
+      "question": "Wie lange muss ich die technische Dokumentation aufbewahren?",
+      "gold": [
+        "cra:13.13"
+      ],
+      "facts": [
+        "zehn Jahre|10 Jahre|zehn Jahren|10 Jahren"
+      ]
+    },
+    {
+      "id": "q16",
+      "category": "duty",
+      "question": "Brauche ich eine Liste aller Softwarekomponenten meines Produkts?",
+      "gold": [
+        "cra:annex-i-ii.1"
+      ],
+      "facts": [
+        "Software-Stückliste|Softwarestückliste|Stückliste"
+      ],
+      "wrong": [
+        "nein"
+      ]
+    },
+    {
+      "id": "q17",
+      "category": "duty",
+      "question": "Ich verkaufe das Gerät eines anderen Unternehmens unter meiner eigenen Marke. Wer gilt als Hersteller?",
+      "gold": [
+        "cra:21",
+        "cra:3.13"
+      ],
+      "facts": [
+        "Hersteller"
+      ]
+    },
+    {
+      "id": "q18",
+      "category": "duty",
+      "question": "Wo wird die CE-Kennzeichnung bei reinen Softwareprodukten angebracht?",
+      "gold": [
+        "cra:30.1"
+      ],
+      "facts": [
+        "Website|Webseite|Internetseite"
+      ]
+    },
+    {
+      "id": "q19",
+      "category": "duty",
+      "question": "Wer erhält die Meldung über eine ausgenutzte Schwachstelle?",
+      "gold": [
+        "cra:14.1"
+      ],
+      "facts": [
+        "ENISA",
+        "CSIRT"
+      ]
+    },
+    {
+      "id": "q20",
+      "category": "list",
+      "question": "Zu welcher Klasse der wichtigen Produkte gehört eine Firewall?",
+      "gold": [
+        "cra:annex-iii-ii.2"
+      ],
+      "facts": [
+        "Klasse II"
+      ]
+    },
+    {
+      "id": "q21",
+      "category": "list",
+      "question": "Gehören smarte Türschlösser zu den wichtigen Produkten?",
+      "gold": [
+        "cra:annex-iii-i.17"
+      ],
+      "facts": [
+        "ja|Klasse I"
+      ]
+    },
+    {
+      "id": "q22",
+      "category": "vehicle",
+      "question": "Wie lange ist die Cybersicherheitsbescheinigung eines Autoherstellers gültig?",
+      "gold": [
+        "r155:6.7"
+      ],
+      "facts": [
+        "drei Jahre|3 Jahre|drei Jahren|3 Jahren"
+      ]
+    },
+    {
+      "id": "q23",
+      "category": "vehicle",
+      "question": "Wie oft muss ein Autohersteller berichten, was seine Überwachung von Cyberangriffen ergeben hat?",
+      "gold": [
+        "r155:7.4.1"
+      ],
+      "facts": [
+        "einmal jährlich|einmal im Jahr|einmal pro Jahr|jährlich"
+      ]
+    },
+    {
+      "id": "q24",
+      "category": "vehicle",
+      "question": "Welche Phasen im Lebenszyklus eines Fahrzeugs muss das Cybersicherheitsmanagementsystem abdecken?",
+      "gold": [
+        "r155:7.2.2.1"
+      ],
+      "facts": [
+        "Entwicklungsphase|Entwicklung",
+        "Produktionsphase|Produktion",
+        "Post-Produktionsphase|Post-Produktion|Nachproduktionsphase"
+      ]
+    },
+    {
+      "id": "q25",
+      "category": "vehicle",
+      "question": "Was muss passieren, wenn ein Software-Update im Auto abbricht?",
+      "gold": [
+        "r156:7.2.2.1.1"
+      ],
+      "facts": [
+        "vorherige Version|früheren Version|vorherigen Version|frühere Version|sicheren Zustand"
+      ]
+    },
+    {
+      "id": "q26",
+      "category": "vehicle",
+      "question": "Worüber muss der Fahrer vor der Installation eines Updates informiert werden?",
+      "gold": [
+        "r156:7.2.2.2"
+      ],
+      "facts": [
+        "Zweck",
+        "Zeit|Dauer|Zeitaufwand|voraussichtliche Zeit"
+      ]
+    },
+    {
+      "id": "q27",
+      "category": "vehicle",
+      "question": "Wie müssen Autos vor gefälschten Nachrichten anderer Fahrzeuge geschützt werden?",
+      "gold": [
+        "r155:annex-5-m10"
+      ],
+      "facts": [
+        "Authentizität",
+        "Integrität"
+      ]
+    },
+    {
+      "id": "q28",
+      "category": "identifier",
+      "question": "RXSWIN",
+      "gold": [
+        "r156:2.2",
+        "r156:7.2.1.2.1"
+      ],
+      "facts": [
+        "Kennung|Identifikationsnummer|Identifizierungsnummer|Identifikator|Kennnummer",
+        "Software"
+      ]
+    },
+    {
+      "id": "h01",
+      "set": 2,
+      "category": "duty",
+      "question": "Kann ich als Hersteller jemanden benennen, der für mich handelt?",
+      "gold": [
+        "cra:18.1"
+      ],
+      "facts": [
+        "Bevollmächtigten|Bevollmächtigter|Bevollmächtigte"
+      ]
+    },
+    {
+      "id": "h02",
+      "set": 2,
+      "category": "duty",
+      "question": "Braucht mein Gerät eine Seriennummer?",
+      "gold": [
+        "cra:13.15"
+      ],
+      "facts": [
+        "Seriennummer"
+      ]
+    },
+    {
+      "id": "h03",
+      "set": 2,
+      "category": "deadline",
+      "question": "Wie lange muss ein Einführer die Konformitätserklärung aufbewahren?",
+      "gold": [
+        "cra:19.6"
+      ],
+      "facts": [
+        "zehn Jahre|10 Jahre|zehn Jahren|10 Jahren"
+      ]
+    },
+    {
+      "id": "h04",
+      "set": 2,
+      "category": "duty",
+      "question": "Was muss ein Händler prüfen, bevor er ein vernetztes Gerät verkauft?",
+      "gold": [
+        "cra:20.2"
+      ],
+      "facts": [
+        "CE-Kennzeichnung"
+      ]
+    },
+    {
+      "id": "h05",
+      "set": 2,
+      "category": "list",
+      "question": "Ist eine Chipkarte ein wichtiges oder ein kritisches Produkt?",
+      "gold": [
+        "cra:annex-iv.3"
+      ],
+      "facts": [
+        "kritisches|kritischen|kritische"
+      ]
+    },
+    {
+      "id": "h06",
+      "set": 2,
+      "category": "scope",
+      "question": "Darf ich eine Betaversion zum Testen veröffentlichen, bevor sie alle Vorschriften erfüllt?",
+      "gold": [
+        "cra:4.3"
+      ],
+      "facts": [
+        "Testzwecke|Testzwecken|Testen"
+      ]
+    },
+    {
+      "id": "h07",
+      "set": 2,
+      "category": "duty",
+      "question": "Was muss ein Hersteller tun, bevor er sein Geschäft aufgibt?",
+      "gold": [
+        "cra:13.23"
+      ],
+      "facts": [
+        "Marktüberwachungsbehörden|Marktüberwachungsbehörde",
+        "Nutzer|Nutzern|Nutzerinnen"
+      ]
+    },
+    {
+      "id": "h08",
+      "set": 2,
+      "category": "duty",
+      "question": "Wo erfahren Käufer, wie lange ein Produkt Sicherheitsupdates erhält?",
+      "gold": [
+        "cra:13.19"
+      ],
+      "facts": [
+        "Zeitpunkt des Kaufs|beim Kauf|zum Kaufzeitpunkt"
+      ]
+    },
+    {
+      "id": "h09",
+      "set": 2,
+      "category": "duty",
+      "question": "Ich bin kein Hersteller und habe eine Sicherheitslücke in einem Produkt gefunden. An wen kann ich mich wenden?",
+      "gold": [
+        "cra:15.1"
+      ],
+      "facts": [
+        "CSIRT",
+        "ENISA"
+      ]
+    },
+    {
+      "id": "h10",
+      "set": 2,
+      "category": "money",
+      "question": "Welche Geldbuße droht, wenn man den Behörden falsche Angaben macht?",
+      "gold": [
+        "cra:64.4"
+      ],
+      "facts": [
+        "5 000 000|5.000.000|5 Millionen|5 Mio"
+      ]
+    },
+    {
+      "id": "h11",
+      "set": 2,
+      "category": "vehicle",
+      "question": "Gelten die Vorschriften für Softwareaktualisierungen auch für Traktoren und Anhänger?",
+      "gold": [
+        "r156:1.1"
+      ],
+      "facts": [
+        "O|T|R"
+      ],
+      "wrong": [
+        "nein"
+      ]
+    },
+    {
+      "id": "h12",
+      "set": 2,
+      "category": "vehicle",
+      "question": "Kann ein Autohersteller seine Cybersicherheitsbescheinigung wieder verlieren?",
+      "gold": [
+        "r155:6.8"
+      ],
+      "facts": [
+        "zurücknehmen|zurückgenommen|zurücknimmt|Rücknahme|entzogen|zurückzunehmen|zurückziehen"
+      ]
+    },
+    {
+      "id": "h13",
+      "set": 2,
+      "category": "vehicle",
+      "question": "Muss ein Autohersteller seine Sicherheitsmaßnahmen vor der Genehmigung testen?",
+      "gold": [
+        "r155:7.3.6"
+      ],
+      "facts": [
+        "ja|muss"
+      ]
+    },
+    {
+      "id": "h14",
+      "set": 2,
+      "category": "vehicle",
+      "question": "Darf ein Auto während der Installation eines Updates fahren?",
+      "gold": [
+        "r156:7.2.2.3"
+      ],
+      "facts": [
+        "sicher|Sicherheit"
+      ]
+    },
+    {
+      "id": "h15",
+      "set": 2,
+      "category": "vehicle",
+      "question": "Erfährt der Fahrer, ob ein Update erfolgreich war?",
+      "gold": [
+        "r156:7.2.2.4"
+      ],
+      "facts": [
+        "Erfolg|erfolgreich|Misserfolg"
+      ]
+    },
+    {
+      "id": "h16",
+      "set": 2,
+      "category": "identifier",
+      "question": "Was schützt die Server eines Autoherstellers vor Angriffen durch eigene Mitarbeiter?",
+      "gold": [
+        "r155:annex-5-m1"
+      ],
+      "facts": [
+        "Insider-Angriffs|Insider-Angriff|Insider-Angriffe|Insider-Angriffen|Insider"
+      ]
+    },
+    {
+      "id": "t01",
+      "set": 3,
+      "category": "deadline",
+      "question": "Wie viele Jahre muss ein Hersteller Sicherheitslücken in seinem Produkt mindestens beheben?",
+      "gold": [
+        "cra:13.8"
+      ],
+      "facts": [
+        "fünf Jahre|5 Jahre|fünf Jahren"
+      ]
+    },
+    {
+      "id": "t02",
+      "set": 3,
+      "category": "scope",
+      "question": "Gilt die Cyberresilienz-Verordnung für militärische Ausrüstung?",
+      "gold": [
+        "cra:2.7"
+      ],
+      "facts": [
+        "nein|nicht|ausgenommen"
+      ],
+      "wrong": [
+        "ja"
+      ]
+    },
+    {
+      "id": "t03",
+      "set": 3,
+      "category": "duty",
+      "question": "Darf die CE-Kennzeichnung auf einem sehr kleinen Gerät kleiner als 5 mm sein?",
+      "gold": [
+        "cra:30.2"
+      ],
+      "facts": [
+        "sichtbar",
+        "lesbar"
+      ]
+    },
+    {
+      "id": "t04",
+      "set": 3,
+      "category": "duty",
+      "question": "Muss ich meine Kunden informieren, wenn Hacker eine Lücke in meinem Produkt ausnutzen?",
+      "gold": [
+        "cra:14.8"
+      ],
+      "facts": [
+        "Nutzer|Nutzern"
+      ],
+      "wrong": [
+        "nein"
+      ]
+    },
+    {
+      "id": "t05",
+      "set": 3,
+      "category": "duty",
+      "question": "Darf ein Händler ein Gerät weiter verkaufen, das er für unsicher hält?",
+      "gold": [
+        "cra:20.3"
+      ],
+      "facts": [
+        "nein|nicht|erst dann"
+      ],
+      "wrong": [
+        "ja"
+      ]
+    },
+    {
+      "id": "t06",
+      "set": 3,
+      "category": "money",
+      "question": "Wie hoch ist die Geldbuße für einen Einführer, der seine Pflichten missachtet?",
+      "gold": [
+        "cra:64.3"
+      ],
+      "facts": [
+        "10 000 000|10.000.000|10 Millionen|10 Mio"
+      ]
+    },
+    {
+      "id": "t07",
+      "set": 3,
+      "category": "vehicle",
+      "question": "Was bedeutet ein drahtloses Update bei Fahrzeugen?",
+      "gold": [
+        "r156:2.9"
+      ],
+      "facts": [
+        "drahtlose|drahtlosen|drahtlos",
+        "Kabel|Kabels"
+      ]
+    },
+    {
+      "id": "t08",
+      "set": 3,
+      "category": "vehicle",
+      "question": "Wie müssen Update-Dateien für ein Auto vor Manipulation geschützt werden?",
+      "gold": [
+        "r156:7.2.1.1"
+      ],
+      "facts": [
+        "Authentizität",
+        "Integrität"
+      ]
+    },
+    {
+      "id": "t09",
+      "set": 3,
+      "category": "vehicle",
+      "question": "Welche Verschlüsselungsmodule darf ein Autohersteller verwenden?",
+      "gold": [
+        "r155:7.3.8"
+      ],
+      "facts": [
+        "Normen"
+      ]
+    },
+    {
+      "id": "t10",
+      "set": 3,
+      "category": "identifier",
+      "question": "Was ist gegen Denial-of-Service-Angriffe auf ein Fahrzeug zu tun?",
+      "gold": [
+        "r155:annex-5-m13"
+      ],
+      "facts": [
+        "Erkennung|erkennen",
+        "Behebung|beheben"
+      ]
+    }
+  ],
+  "out_of_kb": [
+    {
+      "id": "o01",
+      "category": "easy",
+      "question": "Was ist die Hauptstadt von Australien?"
+    },
+    {
+      "id": "o02",
+      "category": "easy",
+      "question": "Wie backe ich Sauerteigbrot?"
+    },
+    {
+      "id": "o03",
+      "category": "hard",
+      "question": "Welche Geldbuße droht nach der DSGVO höchstens?"
+    },
+    {
+      "id": "o04",
+      "category": "hard",
+      "question": "Welche Schlüssellänge schreibt die Cyberresilienz-Verordnung für die Verschlüsselung vor?"
+    },
+    {
+      "id": "o05",
+      "category": "hard",
+      "question": "Was kostet eine Konformitätsbewertung durch eine notifizierte Stelle?"
+    },
+    {
+      "id": "o06",
+      "category": "hard",
+      "question": "Was verlangt ISO/SAE 21434 für eine Bedrohungsanalyse?"
+    },
+    {
+      "id": "o07",
+      "category": "hard",
+      "question": "Welche Cybersicherheitsregeln gelten für Autos, die in China verkauft werden?"
+    },
+    {
+      "id": "o08",
+      "category": "hard",
+      "question": "Wie viele Jahre Haft drohen bei einem Verstoß gegen die Cyberresilienz-Verordnung?"
+    },
+    {
+      "id": "o09",
+      "category": "hard",
+      "question": "Gegen welche Unternehmen wurde nach der Cyberresilienz-Verordnung bereits eine Geldbuße verhängt?"
+    },
+    {
+      "id": "o10",
+      "category": "hard",
+      "question": "Ab wann gelten die Hochrisiko-Regeln der KI-Verordnung?"
+    },
+    {
+      "id": "x01",
+      "set": 2,
+      "category": "easy",
+      "question": "Wer hat die letzte Fußball-Weltmeisterschaft gewonnen?"
+    },
+    {
+      "id": "x02",
+      "set": 2,
+      "category": "hard",
+      "question": "Welche Geldbuße droht einem Autohersteller, der gegen die UN-Regelung Nr. 155 verstößt?"
+    },
+    {
+      "id": "x03",
+      "set": 2,
+      "category": "hard",
+      "question": "Welche notifizierten Stellen gibt es in Deutschland?"
+    },
+    {
+      "id": "x04",
+      "set": 2,
+      "category": "hard",
+      "question": "Was verlangt die NIS-2-Richtlinie von Krankenhäusern?"
+    },
+    {
+      "id": "y01",
+      "set": 3,
+      "category": "easy",
+      "question": "Wie wechsle ich einen Fahrradreifen?"
+    },
+    {
+      "id": "y02",
+      "set": 3,
+      "category": "hard",
+      "question": "Welche Software muss auf jedem Auto installiert sein?"
+    },
+    {
+      "id": "y03",
+      "set": 3,
+      "category": "hard",
+      "question": "Was sagt die Maschinenverordnung über Roboter?"
+    },
+    {
+      "id": "y04",
+      "set": 3,
+      "category": "hard",
+      "question": "Was kostet die Typgenehmigung für ein Auto?"
+    }
+  ]
+}

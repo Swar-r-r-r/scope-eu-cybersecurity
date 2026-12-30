@@ -1,12 +1,11 @@
 [project]
-name = "eir-rag"
+name = "scope"
 version = "0.1.0"
-description = "Retrieval-augmented generation over BIM Employer's Information Requirements, with cited answers and a measured evaluation."
+description = "Ask which EU cybersecurity rules apply to a product. Cited answers from three laws, with a measured evaluation."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.11"
 dependencies = [
-    "beautifulsoup4>=4.12",
     "chromadb>=1.5,<2",
     "fastapi>=0.115",
     "gradio>=6,<7",
@@ -15,8 +14,6 @@ dependencies = [
     "langchain-huggingface>=1.2,<2",
     "langchain-openai>=1.7,<2",
     "langchain-text-splitters>=1.1,<2",
-    "lxml>=5",
-    "pypdf>=7.0.1,<7.1",  # text extraction differs between pypdf releases; chunking depends on it
     "python-dotenv>=1.0",
     "sentence-transformers>=5",
     "uvicorn>=0.30",
@@ -27,6 +24,7 @@ ollama = ["langchain-ollama>=0.3"]
 
 [dependency-groups]
 dev = ["httpx", "pytest", "ruff"]
+laws = ["beautifulsoup4>=4.12", "lxml>=5", "pdfplumber==0.11.11"]  # only to rebuild data/laws.json
 
 [tool.uv]
 package = false
@@ -41,7 +39,6 @@ ignore = ["D", "COM812", "CPY001", "T201"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101", "PLR2004"]
-"data/build_eir.py" = ["INP001"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

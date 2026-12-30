@@ -1,12 +1,12 @@
 # Design guide
 
-Black, one green, two typefaces. The interface borrows the restraint of fashion retail sites (large serif, small sans, square edges, no decoration) and uses it for a reference tool: the clause is the product.
+Cool graphite, one muted cyan, two typefaces. Large serif, small sans, square edges, no decoration. The law is the content.
 
 ## Two rules
 
-**Green is the documents.** On the start screen the green side lists what they contain. In a reply it holds the clause that answers. When the documents hold no answer, the green leaves.
+**Colour is the law.** On the start screen the coloured side names the three laws. In a reply it holds the paragraph that answers. When there is no answer, the colour leaves.
 
-**Large type goes to words people need.** Chapter names, clause titles and answers are set large. Clause numbers are references, so they stay small.
+**Large type goes to words people need.** Law names, chapter names, headings and answers are set large. Article numbers are references, so they stay small.
 
 ## Colour
 
@@ -14,22 +14,21 @@ Defined once in `web/app.css` under `:root`.
 
 | Token | Hex | Use |
 | --- | --- | --- |
-| `--black` | `#000000` | Page |
-| `--surface` | `#0E120A` | The empty source field, a clause pointed out in its chapter |
-| `--line` | `#2A3318` | Rules between clauses |
-| `--bone` | `#EDEFE6` | Text |
-| `--muted` | `#9AA088` | Secondary text |
-| `--green` | `#ADD83D` | The source field, citations, found words |
-| `--on-green` | `#0A0D05` | Text on green |
+| `--ground` | `#0D1216` | Page |
+| `--surface` | `#151C22` | The empty source field, a paragraph pointed out in its chapter |
+| `--line` | `#2B363F` | Rules between articles |
+| `--silver` | `#E6EBEE` | Text |
+| `--muted` | `#97A4AE` | Secondary text |
+| `--accent` | `#7FCCD8` | Citations and notes on the dark side |
+| `--field` | `#8BB6C1` | The source field, found words |
+| `--on-field` | `#071A20` | Text on the field |
 | `--error` | `#FF8A7F` | Failed requests only |
-
-Never set green text on white. A refusal or an error always says so in words.
 
 ## Type
 
-- **Bodoni Moda** for the wordmark, chapter names and clause titles. Below about 36 px set a lower optical size (`font-variation-settings: "opsz" 28`), otherwise the thin strokes disappear. Never for clause numbers at small sizes: 1.4 reads as 1.1.
+- **Libre Bodoni** for the wordmark, law names, chapters and headings. It keeps the Bodoni shapes with thin strokes sturdy enough for a dark background; finer cuts disappear there.
 - **Hanken Grotesk** for everything else. Body 17 px, nothing below 13 px.
-- Uppercase only on controls of up to four words. Labels, captions and sentences stay in sentence case.
+- Uppercase only on controls of up to four words.
 
 Both fonts are self-hosted in `web/fonts/` under the SIL Open Font License.
 
@@ -37,16 +36,15 @@ Both fonts are self-hosted in `web/fonts/` under the SIL Open Font License.
 
 - Seven columns of conversation, five of source. The source never changes place.
 - Square corners, no shadows, no icons, no cards. Space does the grouping.
-- The library shows one chapter at a time, index on the left, clauses in full on the right. Nothing has to be opened to be read.
-- Every chapter ends with questions to ask about it, and every answer offers questions from the chapter it cites.
+- The library shows one chapter at a time, grouped by law. A heading appears once, above its paragraphs. References between paragraphs are links.
 
 ## Motion
 
 - One signature: the source field wipes up in 800 ms.
 - The wordmark travels from the start screen to the corner in 640 ms where the browser supports view transitions.
-- A chapter change is a 320 ms fade. Everything else is faster. `prefers-reduced-motion` turns all of it off.
+- A chapter change is a 320 ms fade. `prefers-reduced-motion` turns all of it off.
 
 ## Words
 
-- Short and literal: Ask, Copy, Also checked, Show in chapter.
-- No exclamation marks, no system terms. The page says "No answer found in these documents", not "distance gate".
+- Plain first, legal second: "Fines and dates" for the chapters on penalties and entry into force.
+- The page never says a product is compliant. It shows what the law says.

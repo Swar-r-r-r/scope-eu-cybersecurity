@@ -1,102 +1,47 @@
 [
   {
-    "source": "pdf",
-    "strategy": "structure",
-    "chunk_size": null,
-    "overlap": null,
-    "chunks": 35,
-    "mean_chars": 166,
-    "max_chars": 356,
-    "intact_pct": 100.0
+    "strategy": "by paragraph",
+    "chunk_size": 900,
+    "overlap": 0,
+    "chunks": 797,
+    "mean_chars": 408,
+    "max_chars": 1027,
+    "whole_pct": 93.4
   },
   {
-    "source": "pdf",
     "strategy": "recursive",
     "chunk_size": 200,
     "overlap": 20,
-    "chunks": 38,
-    "mean_chars": 162,
-    "max_chars": 199,
-    "intact_pct": 55.9
+    "chunks": 1686,
+    "mean_chars": 163,
+    "max_chars": 200,
+    "whole_pct": 39.0
   },
   {
-    "source": "pdf",
     "strategy": "recursive",
     "chunk_size": 500,
     "overlap": 50,
-    "chunks": 15,
-    "mean_chars": 421,
-    "max_chars": 499,
-    "intact_pct": 85.3
+    "chunks": 710,
+    "mean_chars": 380,
+    "max_chars": 500,
+    "whole_pct": 80.5
   },
   {
-    "source": "pdf",
     "strategy": "recursive",
     "chunk_size": 1000,
     "overlap": 100,
-    "chunks": 8,
-    "mean_chars": 808,
-    "max_chars": 982,
-    "intact_pct": 97.1
+    "chunks": 350,
+    "mean_chars": 761,
+    "max_chars": 999,
+    "whole_pct": 94.2
   },
   {
-    "source": "pdf",
     "strategy": "recursive",
     "chunk_size": 500,
     "overlap": 150,
-    "chunks": 18,
-    "mean_chars": 431,
-    "max_chars": 485,
-    "intact_pct": 94.1
-  },
-  {
-    "source": "html",
-    "strategy": "structure",
-    "chunk_size": null,
-    "overlap": null,
-    "chunks": 8,
-    "mean_chars": 493,
-    "max_chars": 591,
-    "intact_pct": 100.0
-  },
-  {
-    "source": "html",
-    "strategy": "recursive",
-    "chunk_size": 200,
-    "overlap": 20,
-    "chunks": 32,
-    "mean_chars": 129,
-    "max_chars": 199,
-    "intact_pct": 0.0
-  },
-  {
-    "source": "html",
-    "strategy": "recursive",
-    "chunk_size": 500,
-    "overlap": 50,
-    "chunks": 11,
-    "mean_chars": 372,
-    "max_chars": 495,
-    "intact_pct": 0.0
-  },
-  {
-    "source": "html",
-    "strategy": "recursive",
-    "chunk_size": 1000,
-    "overlap": 100,
-    "chunks": 5,
-    "mean_chars": 832,
-    "max_chars": 976,
-    "intact_pct": 62.5
-  },
-  {
-    "source": "html",
-    "strategy": "recursive",
-    "chunk_size": 500,
-    "overlap": 150,
-    "chunks": 11,
-    "mean_chars": 405,
-    "max_chars": 495,
-    "intact_pct": 0.0
+    "chunks": 761,
+    "mean_chars": 400,
+    "max_chars": 500,
+    "whole_pct": 80.5
   }
 ]

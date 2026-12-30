@@ -1,10 +1,10 @@
 """Prompt templates. One entry per prompting strategy so they can be compared.
 
-zero_shot_basic: first version. It answered a question about another project with this project's rule.
-zero_shot:       adds a scope rule so questions about anything the documents do not cover get the fallback,
-                 and a yes/no rule so a clause that forbids or permits something answers "can I" questions,
-                 and a priority rule so a project clause beats the general guide.
-few_shot:        zero_shot plus three worked examples (a lookup, a two-clause answer, a refusal).
+zero_shot_basic: use the excerpts, cite them, refuse when they do not answer. No help with scope.
+zero_shot:       adds four rules: only these three laws, yes/no questions are answered by a rule that permits or
+                 forbids, exclusions and conditions count, and each answer names which law applies, because
+                 vehicles and other products differ.
+few_shot:        zero_shot plus three worked examples (a lookup, a two-paragraph answer, a refusal).
 cot:             chain-of-thought: short written reasoning first, then the final answer.
 tot:             tree-of-thought approximation in ONE call: weigh three candidate readings, discard the
                  unsupported ones, then answer. A full tree-of-thought would use several calls.
@@ -14,38 +14,47 @@ from __future__ import annotations
 
 from langchain_core.prompts import ChatPromptTemplate
 
-from rag.config import NOT_FOUND, PROJECT_NAME
+from rag.config import NOT_FOUND, NOT_FOUND_DE
 
 FINAL_MARKER = "Answer:"
 
-INTRO = """You answer questions about a construction project's Employer's Information Requirements (EIR).
-Use only the numbered context excerpts below."""
+INTRO = """You answer questions about three laws: the EU Cyber Resilience Act (labels starting with CRA), \
+UN Regulation 155 on vehicle cybersecurity (R155) and UN Regulation 156 on vehicle software updates (R156).
+Use only the labelled excerpts below."""
 
-RULE_USE = "Use only facts stated in the context. Do not use outside knowledge."
+RULE_USE = "Use only facts stated in the excerpts. Do not use outside knowledge."
 RULE_CITE = (
-    "After every claim, cite its source in square brackets with the excerpt's exact label, e.g. [EIR-3.2, p. 1]."
+    "After every claim, cite its source in square brackets with the excerpt's exact label, "
+    "e.g. [CRA Article 99(1)] or [R155 paragraph 99.1]."
 )
-RULE_NOT_FOUND = f'If the context does not contain the answer, reply exactly: "{NOT_FOUND}" and nothing else.'
+RULE_NOT_FOUND = f'If the excerpts do not contain the answer, reply exactly: "{NOT_FOUND}" and nothing else.'
 RULE_NOT_FOUND_FINAL = (
-    f'If the context does not contain the answer, the text after "{FINAL_MARKER}" must be exactly: "{NOT_FOUND}"'
+    f'If the excerpts do not contain the answer, the text after "{FINAL_MARKER}" must be exactly: "{NOT_FOUND}"'
 )
 RULE_SCOPE = (
-    f"The documents cover only the {PROJECT_NAME} project. If the question is about another project, place or "
-    f"standard, or asks for something the context does not state, reply with the sentence from rule 3."
+    "If the question asks what another law, standard or country requires, or for a detail the excerpts do not state, "
+    "reply with the sentence from rule 3."
 )
 RULE_YESNO = (
-    "A clause that permits or forbids what the question asks about answers it, even when its wording differs: "
-    'for a "can I" or "may I" question, answer yes or no and cite the clause. '
-    "This never applies to questions about another project or place."
+    "A rule that includes, excludes, permits or forbids what the question asks about answers it, even when its "
+    "wording differs: for a yes or no question, answer yes or no first, then give the rule and its condition."
 )
-RULE_PRIORITY = (
-    "Excerpts labelled EIR are this project's binding requirements; excerpts labelled Guide are general background. "
-    "If an EIR excerpt addresses the question, answer from it and cite it, not the Guide."
+RULE_LIMITS = (
+    "Check what each excerpt excludes: a sentence such as 'should not be subject to this Regulation' or 'does not "
+    "apply to' means no, even at the end of a long paragraph. If a rule holds only in some cases, say in which. "
+    "If the question is only a term or an abbreviation, say what the excerpts say it means."
 )
-RULE_SHORT = "Keep the answer short. Keep numbers, dates, property names and codes exactly as written."
+RULE_LAW = (
+    "Say which law a rule comes from. The three laws cover different products, so never apply a rule for vehicles "
+    "to other products, or the other way round."
+)
+RULE_SHORT = (
+    "Answer in at most three short sentences of plain language. Keep numbers, dates, deadlines and defined terms "
+    "exactly as written."
+)
 RULE_REASON = (
     f'Work in two parts. First write "Reasoning:" and, in at most four short lines, list the excerpts that matter '
-    f"and check that the question is about the project the documents cover. "
+    f"and check that they answer the question for this kind of product. "
     f'Then write "{FINAL_MARKER}" followed by only the final answer.'
 )
 RULE_TREE = (
@@ -54,30 +63,29 @@ RULE_TREE = (
     f'do not support. Then write "{FINAL_MARKER}" followed by only the final answer.'
 )
 
-HUMAN = "Context:\n{context}\n\nQuestion: {question}"
+HUMAN = "Excerpts:\n{context}\n\nQuestion: {question}"
 
-# Worked examples use an invented clause set that is NOT in the knowledge base.
+# Worked examples use invented paragraphs that are NOT in the three laws.
 EXAMPLES = [
     (
-        "[EIR-7.1, p. 4]\nEIR-7.1 Bicycle bays. Every bicycle bay shall be at least 2.0 m long.",
-        "How long must a bicycle bay be?",
-        "At least 2.0 m [EIR-7.1, p. 4].",
+        "[CRA Article 98(1)]\nCyber Resilience Act, Labels:\nLabels shall be at least 5 mm high.",
+        "How tall must the label be?",
+        "Under the Cyber Resilience Act, labels must be at least 5 mm high [CRA Article 98(1)].",
     ),
     (
         (
-            "[EIR-7.2, p. 4]\nEIR-7.2 Lift inspection. Lifts shall be inspected every 12 months.\n\n"
-            "[EIR-7.3, p. 5]\n"
-            "EIR-7.3 Inspection reports. Reports shall be uploaded within 5 working days."
+            "[R155 paragraph 98.1]\nUN Regulation 155, Audits:\nAudits shall take place every 12 months.\n\n"
+            "[R155 paragraph 98.2]\nUN Regulation 155, Audits:\nAudit reports shall be sent within 5 working days."
         ),
-        "How often are lifts inspected and when must the report be uploaded?",
+        "How often are car makers audited and when is the report due?",
         (
-            "Lifts are inspected every 12 months [EIR-7.2, p. 4]. "
-            "The report must be uploaded within 5 working days [EIR-7.3, p. 5]."
+            "Under UN Regulation 155, audits take place every 12 months [R155 paragraph 98.1]. "
+            "The report must be sent within 5 working days [R155 paragraph 98.2]."
         ),
     ),
     (
-        "[EIR-7.1, p. 4]\nEIR-7.1 Bicycle bays. Every bicycle bay shall be at least 2.0 m long.",
-        "How wide must a bicycle bay be in the Frankfurt project?",
+        "[CRA Article 98(1)]\nCyber Resilience Act, Labels:\nLabels shall be at least 5 mm high.",
+        "What colour must the label be in Japan?",
         NOT_FOUND,
     ),
 ]
@@ -92,14 +100,14 @@ def _template(system: str, *, shots: bool = False) -> ChatPromptTemplate:
     messages = [("system", system)]
     if shots:
         for context, question, reply in EXAMPLES:
-            messages += [("human", f"Context:\n{context}\n\nQuestion: {question}"), ("ai", reply)]
+            messages += [("human", f"Excerpts:\n{context}\n\nQuestion: {question}"), ("ai", reply)]
     return ChatPromptTemplate.from_messages([*messages, ("human", HUMAN)])
 
 
 _BASIC = _rules(RULE_USE, RULE_CITE, RULE_NOT_FOUND, RULE_SHORT)
-_SCOPED = _rules(RULE_USE, RULE_CITE, RULE_NOT_FOUND, RULE_SCOPE, RULE_YESNO, RULE_PRIORITY, RULE_SHORT)
+_SCOPED = _rules(RULE_USE, RULE_CITE, RULE_NOT_FOUND, RULE_SCOPE, RULE_YESNO, RULE_LIMITS, RULE_LAW, RULE_SHORT)
 
-_FINAL = (RULE_USE, RULE_CITE, RULE_NOT_FOUND_FINAL, RULE_SCOPE, RULE_YESNO, RULE_PRIORITY, RULE_SHORT)
+_FINAL = (RULE_USE, RULE_CITE, RULE_NOT_FOUND_FINAL, RULE_SCOPE, RULE_YESNO, RULE_LIMITS, RULE_LAW, RULE_SHORT)
 
 PROMPTS: dict[str, ChatPromptTemplate] = {
     "zero_shot_basic": _template(_BASIC),
@@ -108,6 +116,23 @@ PROMPTS: dict[str, ChatPromptTemplate] = {
     "cot": _template(_rules(*_FINAL, RULE_REASON)),
     "tot": _template(_rules(*_FINAL, RULE_TREE)),
 }
+
+# German: the production prompt with German labels, the German refusal sentence and one more rule.
+RULE_GERMAN = (
+    "Write the answer in German, whatever language the question is in. Compose it in German from the German excerpts; "
+    "do not think of an English sentence and translate it. Write formal, natural German as in a guidance note from a "
+    "German authority: the verb in its proper place, active verbs instead of chains of nouns, and the exact legal "
+    "terms of the excerpts, e.g. Hersteller, Schwachstelle, Geldbuße, in Verkehr bringen. "
+    'Use "Sie" only if the question is about the reader. Name the laws "Cyberresilienz-Verordnung", '
+    '"UN-Regelung Nr. 155" and "UN-Regelung Nr. 156".'
+)
+_GERMAN = _rules(
+    RULE_USE,
+    RULE_CITE.replace("CRA Article 99(1)", "CRA Artikel 99 Absatz 1").replace("paragraph", "Nummer"),
+    RULE_NOT_FOUND.replace(NOT_FOUND, NOT_FOUND_DE),
+    RULE_SCOPE, RULE_YESNO, RULE_LIMITS, RULE_LAW, RULE_SHORT, RULE_GERMAN,
+)
+PROMPTS_BY_LANGUAGE = {"en": PROMPTS, "de": {"zero_shot": _template(_GERMAN)}}
 
 
 def split_final(text: str) -> tuple[str, str]:

@@ -8,7 +8,8 @@ import pytest
 from fastapi.testclient import TestClient
 
 import app as web
-from rag.config import NOT_FOUND
+from rag.chunking import load_laws
+from rag.config import LAWS_PATH, NOT_FOUND
 
 
 @pytest.fixture
@@ -17,17 +18,17 @@ def client() -> TestClient:
 
 
 def test_page_and_its_files_are_served(client: TestClient) -> None:
-    assert "EIR assistant" in client.get("/").text
-    for name in ("app.css", "app.js", "fonts/bodoni-moda.woff2", "fonts/hanken-grotesk.woff2"):
+    assert "<title>Scope</title>" in client.get("/").text
+    for name in ("app.css", "app.js", "fonts/libre-bodoni.woff2", "fonts/hanken-grotesk.woff2"):
         assert client.get(f"/web/{name}").status_code == 200
 
 
-def test_library_lists_every_chunk(client: TestClient) -> None:
-    assert len(client.get("/api/library").json()) == 43
+def test_library_lists_every_paragraph(client: TestClient) -> None:
+    assert len(client.get("/api/library").json()) == len(load_laws(LAWS_PATH))
 
 
 def test_ask_returns_only_what_the_page_needs(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(web, "get_answerer", lambda: lambda _q: SimpleNamespace(text=NOT_FOUND, sources=[]))
+    monkeypatch.setattr(web, "get_answerer", lambda: lambda _q, _lang: SimpleNamespace(text=NOT_FOUND, sources=[]))
     response = client.post("/api/ask", json={"question": "Munich?"})
     assert response.json() == {"refused": True, "parts": [], "cited": [], "consulted": [], "complete": True}
 

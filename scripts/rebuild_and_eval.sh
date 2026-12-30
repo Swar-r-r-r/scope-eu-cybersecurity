@@ -1,20 +1,29 @@
 #!/bin/bash
-# Rebuild the vector store after a change to the documents or prompts, then measure everything again.
-# Run from anywhere:  bash scripts/rebuild_and_eval.sh   (about 470 small model calls; safe to stop and restart)
+# Choose the search setup, rebuild the vector store and measure everything again, in English and German.
+# Run from anywhere:  bash scripts/rebuild_and_eval.sh   (about 288 small model calls; safe to stop and restart)
 cd "$(dirname "$0")/.." || exit 1
 source .venv314/bin/activate
-export HF_HUB_OFFLINE=1
-version=2  # raise this when documents or prompts change, so old answers are set aside once
+stop() { echo "Stopped at: $1. Send the lines above."; exit 1; }
+version=5  # raise this when laws, chunks or prompts change, so old answers are set aside once
 if [ "$(cat results/version.txt 2>/dev/null)" != "$version" ]; then
-  mkdir -p results/earlier
-  mv results/answer_cache*.json results/earlier/ 2>/dev/null
-  python -m rag.ingest || exit 1
-  python -m scripts.check_chunking > results/chunking_table.txt || exit 1
+  echo "Step 1 of 3: search setup."
+  [ -f rag/search_settings.json ] && echo "Already chosen." || python -m scripts.compare_search 2> results/compare_search.log || { tail -5 results/compare_search.log; stop "search setups"; }
+  export HF_HUB_OFFLINE=1
+  echo "Step 2 of 3: storing the laws in both languages."
+  rm -f results/answer_cache.json results/answer_cache_de.json
+  rm -rf chroma_db
+  python -m rag.ingest 2> results/ingest.log || { tail -5 results/ingest.log; stop "storing the laws"; }
+  python -m scripts.check_chunking > results/chunking_table.txt || stop "chunk check"
   echo "$version" > results/version.txt
 fi
-python -m scripts.check_search | tee results/retrieval_table.txt
-for _ in 1 2 3 4 5 6; do
-  python -m scripts.run_eval --prompts zero_shot_basic zero_shot few_shot cot tot --repeats 3 --base --max-calls 100 | tee results/final_table.txt
-  grep -q "New model calls this run: 0" results/final_table.txt && echo "Done. Everything is measured." && exit 0
+export HF_HUB_OFFLINE=1
+echo "Step 3 of 3: asking all questions in English, then in German."
+for lang in en de; do
+  for _ in 1 2 3; do
+    python -m scripts.run_eval --lang $lang --repeats 2 --max-calls 160 2>/dev/null > "results/table_$lang.txt"
+    grep -q "New model calls this run: 0" "results/table_$lang.txt" && break
+  done
+  cat "results/table_$lang.txt"
+  grep -q "New model calls this run: 0" "results/table_$lang.txt" || stop "questions ($lang). Run the same command again to continue"
 done
-echo "Not finished yet. Run the same command again to continue."
+echo "Done. Everything is measured."

@@ -1,0 +1,2206 @@
+{
+  "zero_shot|q01|0": {
+    "prompt": "zero_shot",
+    "id": "q01",
+    "kind": "in_kb",
+    "category": "deadline",
+    "repeat": 0,
+    "text": "Ein Hersteller muss unverzüglich, in jedem Fall aber innerhalb von 24 Stunden, nachdem er von der aktiv ausgenutzten Schwachstelle Kenntnis erlangt hat, eine Frühwarnung über diese Schwachstelle vorlegen [CRA Artikel 14 Absatz 2].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "CRA Artikel 14 Absatz 2",
+        "unit_id": "cra:14.2"
+      },
+      {
+        "citation": "CRA Artikel 14 Absatz 8",
+        "unit_id": "cra:14.8"
+      },
+      {
+        "citation": "CRA Artikel 14 Absatz 4",
+        "unit_id": "cra:14.4"
+      },
+      {
+        "citation": "CRA Artikel 15 Absatz 4",
+        "unit_id": "cra:15.4"
+      },
+      {
+        "citation": "CRA Artikel 14 Absatz 1",
+        "unit_id": "cra:14.1"
+      },
+      {
+        "citation": "CRA Artikel 16 Absatz 6",
+        "unit_id": "cra:16.6"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.10331028699874878,
+    "seconds": 2.111985458061099
+  },
+  "zero_shot|q02|0": {
+    "prompt": "zero_shot",
+    "id": "q02",
+    "kind": "in_kb",
+    "category": "deadline",
+    "repeat": 0,
+    "text": "Der Abschlussbericht zu einem schwerwiegenden Sicherheitsvorfall ist innerhalb eines Monats nach Übermittlung der Meldung des Sicherheitsvorfalls fällig [CRA Artikel 14 Absatz 4].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "CRA Artikel 14 Absatz 2",
+        "unit_id": "cra:14.2"
+      },
+      {
+        "citation": "CRA Artikel 14 Absatz 4",
+        "unit_id": "cra:14.4"
+      },
+      {
+        "citation": "CRA Artikel 14 Absatz 6",
+        "unit_id": "cra:14.6"
+      },
+      {
+        "citation": "CRA Artikel 14 Absatz 5",
+        "unit_id": "cra:14.5"
+      },
+      {
+        "citation": "CRA Artikel 17 Absatz 2",
+        "unit_id": "cra:17.2"
+      },
+      {
+        "citation": "CRA Artikel 16 Absatz 3",
+        "unit_id": "cra:16.3"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.14913886785507202,
+    "seconds": 2.570240291999653
+  },
+  "zero_shot|q03|0": {
+    "prompt": "zero_shot",
+    "id": "q03",
+    "kind": "in_kb",
+    "category": "deadline",
+    "repeat": 0,
+    "text": "Unternehmen müssen eine aktiv ausgenutzte Schwachstelle unverzüglich, in jedem Fall aber innerhalb von 24 Stunden, nachdem sie davon Kenntnis erlangt haben, melden. Diese Meldung erfolgt gleichzeitig dem als Koordinator benannten CSIRT und der ENISA über die einheitliche Meldeplattform [CRA Artikel 14 Absatz 1].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "CRA Artikel 14 Absatz 2",
+        "unit_id": "cra:14.2"
+      },
+      {
+        "citation": "CRA Artikel 14 Absatz 1",
+        "unit_id": "cra:14.1"
+      },
+      {
+        "citation": "CRA Artikel 16 Absatz 6",
+        "unit_id": "cra:16.6"
+      },
+      {
+        "citation": "CRA Artikel 16 Absatz 3",
+        "unit_id": "cra:16.3"
+      },
+      {
+        "citation": "CRA Artikel 14 Absatz 7",
+        "unit_id": "cra:14.7"
+      },
+      {
+        "citation": "CRA Artikel 15 Absatz 4",
+        "unit_id": "cra:15.4"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.13975298404693604,
+    "seconds": 2.3411429170519114
+  },
+  "zero_shot|q04|0": {
+    "prompt": "zero_shot",
+    "id": "q04",
+    "kind": "in_kb",
+    "category": "deadline",
+    "repeat": 0,
+    "text": "Die Cyberresilienz-Verordnung gilt in vollem Umfang ab dem 11. Dezember 2027. Artikel 14 gilt jedoch bereits ab dem 11. September 2026, und Kapitel IV (Artikel 35 bis 51) gilt ab dem 11. Juni 2026 [CRA Artikel 71 Absatz 2].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "CRA Artikel 71 Absatz 2",
+        "unit_id": "cra:71.2"
+      },
+      {
+        "citation": "CRA Artikel 69 Absatz 1",
+        "unit_id": "cra:69.1"
+      },
+      {
+        "citation": "CRA Artikel 69 Absatz 3",
+        "unit_id": "cra:69.3"
+      },
+      {
+        "citation": "CRA Artikel 71 Absatz 1",
+        "unit_id": "cra:71.1"
+      },
+      {
+        "citation": "CRA Artikel 61 Absatz 2",
+        "unit_id": "cra:61.2"
+      },
+      {
+        "citation": "CRA Artikel 69 Absatz 2",
+        "unit_id": "cra:69.2"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.08914315700531006,
+    "seconds": 2.027570709004067
+  },
+  "zero_shot|q05|0": {
+    "prompt": "zero_shot",
+    "id": "q05",
+    "kind": "in_kb",
+    "category": "scope",
+    "repeat": 0,
+    "text": "Ja, die Cyberresilienz-Verordnung gilt für Kraftfahrzeuge sowie für Systeme und Bauteile dieser Fahrzeuge, da sie Anforderungen an die Typgenehmigung und spezifische Cybersicherheitsanforderungen festlegt [CRA Erwägungsgrund 27].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "CRA Erwägungsgrund 27",
+        "unit_id": "cra:recital-27"
+      },
+      {
+        "citation": "CRA Artikel 4 Absatz 4",
+        "unit_id": "cra:4.4"
+      },
+      {
+        "citation": "CRA Artikel 2 Absatz 4",
+        "unit_id": "cra:2.4"
+      },
+      {
+        "citation": "CRA Artikel 68",
+        "unit_id": "cra:68"
+      },
+      {
+        "citation": "CRA Artikel 4 Absatz 1",
+        "unit_id": "cra:4.1"
+      },
+      {
+        "citation": "CRA Artikel 21",
+        "unit_id": "cra:21"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.09520453214645386,
+    "seconds": 1.923036833992228
+  },
+  "zero_shot|q06|0": {
+    "prompt": "zero_shot",
+    "id": "q06",
+    "kind": "in_kb",
+    "category": "scope",
+    "repeat": 0,
+    "text": "Nein, Medizinprodukte fallen nicht unter die Cyberresilienz-Verordnung. Diese Produkte werden durch die Verordnungen (EU) 2017/745 und (EU) 2017/746 geregelt, die spezifische Anforderungen an Cybersicherheit enthalten [CRA Erwägungsgrund 25].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "CRA Erwägungsgrund 25",
+        "unit_id": "cra:recital-25"
+      },
+      {
+        "citation": "CRA Anhang III Klasse I Nummer 19",
+        "unit_id": "cra:annex-iii-i.19"
+      },
+      {
+        "citation": "CRA Erwägungsgrund 27",
+        "unit_id": "cra:recital-27"
+      },
+      {
+        "citation": "CRA Erwägungsgrund 26",
+        "unit_id": "cra:recital-26"
+      },
+      {
+        "citation": "CRA Artikel 11",
+        "unit_id": "cra:11"
+      },
+      {
+        "citation": "CRA Artikel 52 Absatz 1",
+        "unit_id": "cra:52.1"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.08744251728057861,
+    "seconds": 2.065805000020191
+  },
+  "zero_shot|q07|0": {
+    "prompt": "zero_shot",
+    "id": "q07",
+    "kind": "in_kb",
+    "category": "scope",
+    "repeat": 0,
+    "text": "Nein, baugleiche Ersatzteile fallen nicht unter die Cyberresilienz-Verordnung. Diese Verordnung gilt nicht für Ersatzteile, die auf dem Markt bereitgestellt werden, um identische Komponenten in Produkten mit digitalen Elementen zu ersetzen, und die nach denselben Spezifikationen hergestellt werden wie die Bauteile, die sie ersetzen sollen [CRA Artikel 2 Absatz 6].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "CRA Artikel 2 Absatz 6",
+        "unit_id": "cra:2.6"
+      },
+      {
+        "citation": "R155 Nummer 1.3",
+        "unit_id": "r155:1.3"
+      },
+      {
+        "citation": "CRA Erwägungsgrund 29",
+        "unit_id": "cra:recital-29"
+      },
+      {
+        "citation": "CRA Erwägungsgrund 27",
+        "unit_id": "cra:recital-27"
+      },
+      {
+        "citation": "CRA Artikel 11",
+        "unit_id": "cra:11"
+      },
+      {
+        "citation": "CRA Anhang III Klasse I Nummer 19",
+        "unit_id": "cra:annex-iii-i.19"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.07522886991500854,
+    "seconds": 2.6258870830060914
+  },
+  "zero_shot|q08|0": {
+    "prompt": "zero_shot",
+    "id": "q08",
+    "kind": "in_kb",
+    "category": "scope",
+    "repeat": 0,
+    "text": "Nein, die Cyberresilienz-Verordnung gilt nicht für Produkte mit digitalen Elementen, die als freie und quelloffene Software eingestuft sind und von ihren Herstellern nicht zu Geld gemacht werden. Diese Bereitstellung wird nicht als Geschäftstätigkeit betrachtet [CRA Erwägungsgrund 18].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "CRA Artikel 3 Nummer 48",
+        "unit_id": "cra:3.48"
+      },
+      {
+        "citation": "CRA Erwägungsgrund 18",
+        "unit_id": "cra:recital-18"
+      },
+      {
+        "citation": "CRA Erwägungsgrund 19",
+        "unit_id": "cra:recital-19"
+      },
+      {
+        "citation": "CRA Artikel 4 Absatz 3",
+        "unit_id": "cra:4.3"
+      },
+      {
+        "citation": "CRA Artikel 24 Absatz 1",
+        "unit_id": "cra:24.1"
+      },
+      {
+        "citation": "CRA Artikel 9 Absatz 1",
+        "unit_id": "cra:9.1"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.14608055353164673,
+    "seconds": 2.0268658340210095
+  },
+  "zero_shot|q09|0": {
+    "prompt": "zero_shot",
+    "id": "q09",
+    "kind": "in_kb",
+    "category": "scope",
+    "repeat": 0,
+    "text": "Ja, die neuen Anforderungen gelten, wenn Ihr Produkt nach dem 11. Dezember 2027 einer wesentlichen Änderung unterliegt. Andernfalls unterliegt es nur den in Artikel 14 festgelegten Pflichten, die für alle Produkte mit digitalen Elementen gelten, die vor dem 11. Dezember 2027 in den Verkehr gebracht wurden [CRA Artikel 69 Absatz 2 und Absatz 3].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "CRA Artikel 69 Absatz 2",
+        "unit_id": "cra:69.2"
+      },
+      {
+        "citation": "CRA Artikel 69 Absatz 3",
+        "unit_id": "cra:69.3"
+      },
+      {
+        "citation": "CRA Erwägungsgrund 25",
+        "unit_id": "cra:recital-25"
+      },
+      {
+        "citation": "CRA Artikel 71 Absatz 2",
+        "unit_id": "cra:71.2"
+      },
+      {
+        "citation": "R155 Nummer 7.3.4",
+        "unit_id": "r155:7.3.4"
+      },
+      {
+        "citation": "CRA Artikel 13 Absatz 13",
+        "unit_id": "cra:13.13"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.15717989206314087,
+    "seconds": 3.0565779579337686
+  },
+  "zero_shot|q10|0": {
+    "prompt": "zero_shot",
+    "id": "q10",
+    "kind": "in_kb",
+    "category": "scope",
+    "repeat": 0,
+    "text": "Die UN-Regelung Nr. 155 gilt für Fahrzeuge der Klassen L, M, N und O, wenn diese mit mindestens einem elektronischen Steuergerät ausgestattet sind [R155 Nummer 1.1].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "R155 Nummer 1.1",
+        "unit_id": "r155:1.1"
+      },
+      {
+        "citation": "R155 Nummer 1.2",
+        "unit_id": "r155:1.2"
+      },
+      {
+        "citation": "R155 Anhang 5 Bedrohung 4.2",
+        "unit_id": "r155:annex-5-4.2"
+      },
+      {
+        "citation": "R155 Anhang 5 Maßnahme M14",
+        "unit_id": "r155:annex-5-m14"
+      },
+      {
+        "citation": "R155 Anhang 5 Maßnahme M10",
+        "unit_id": "r155:annex-5-m10"
+      },
+      {
+        "citation": "R155 Anhang 5 Maßnahme M22",
+        "unit_id": "r155:annex-5-m22"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.11114448308944702,
+    "seconds": 1.9359426670707762
+  },
+  "zero_shot|q11|0": {
+    "prompt": "zero_shot",
+    "id": "q11",
+    "kind": "in_kb",
+    "category": "scope",
+    "repeat": 0,
+    "text": "Die Vorschriften für Softwareaktualisierungen in Fahrzeugen regelt die UN-Regelung Nr. 156. Diese Regelung legt Anforderungen an das Softwareaktualisierungsmanagementsystem des Fahrzeugherstellers fest und beschreibt die Handhabung von RX-Software-Identifikationsnummern. [R156 Nummer 7.1.2], [R156 Nummer 7.1.3.3]",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "R156 Nummer 7.2.1.2.3",
+        "unit_id": "r156:7.2.1.2.3"
+      },
+      {
+        "citation": "R156 Nummer 7.2.1.2",
+        "unit_id": "r156:7.2.1.2"
+      },
+      {
+        "citation": "R156 Nummer 7.2.1.2.1",
+        "unit_id": "r156:7.2.1.2.1"
+      },
+      {
+        "citation": "R156 Nummer 7.2.1.2.2",
+        "unit_id": "r156:7.2.1.2.2"
+      },
+      {
+        "citation": "R156 Nummer 7.1.3.3",
+        "unit_id": "r156:7.1.3.3"
+      },
+      {
+        "citation": "R156 Nummer 7.1.2",
+        "unit_id": "r156:7.1.2"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.11717146635055542,
+    "seconds": 2.4129589999793097
+  },
+  "zero_shot|q12|0": {
+    "prompt": "zero_shot",
+    "id": "q12",
+    "kind": "in_kb",
+    "category": "money",
+    "repeat": 0,
+    "text": "Bei einem Verstoß gegen die grundlegenden Cybersicherheitsanforderungen droht höchstens eine Geldbuße von bis zu 15 000 000 EUR oder — im Falle von Unternehmen — von bis zu 2,5 % des gesamten weltweiten Jahresumsatzes des vorangegangenen Geschäftsjahres, je nachdem, welcher Betrag höher ist. [CRA Artikel 64 Absatz 2]",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "CRA Artikel 64 Absatz 2",
+        "unit_id": "cra:64.2"
+      },
+      {
+        "citation": "CRA Artikel 64 Absatz 3",
+        "unit_id": "cra:64.3"
+      },
+      {
+        "citation": "CRA Artikel 64 Absatz 9",
+        "unit_id": "cra:64.9"
+      },
+      {
+        "citation": "CRA Artikel 64 Absatz 4",
+        "unit_id": "cra:64.4"
+      },
+      {
+        "citation": "CRA Artikel 64 Absatz 10",
+        "unit_id": "cra:64.10"
+      },
+      {
+        "citation": "CRA Artikel 64 Absatz 5",
+        "unit_id": "cra:64.5"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.09929019212722778,
+    "seconds": 2.470677417004481
+  },
+  "zero_shot|q13|0": {
+    "prompt": "zero_shot",
+    "id": "q13",
+    "kind": "in_kb",
+    "category": "money",
+    "repeat": 0,
+    "text": "Nein, einem kleinen Unternehmen droht keine Geldbuße, wenn es die 24-Stunden-Frist für die Frühwarnung versäumt. Dies gilt gemäß Artikel 64 Absatz 10 der Cyberresilienz-Verordnung für Hersteller, die als Kleinst- oder Kleinunternehmen gelten, in Bezug auf die Nichteinhaltung der in Artikel 14 Absatz 2 Buchstabe a genannten Frist. [CRA Artikel 64 Absatz 10]",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "CRA Artikel 64 Absatz 10",
+        "unit_id": "cra:64.10"
+      },
+      {
+        "citation": "CRA Artikel 14 Absatz 4",
+        "unit_id": "cra:14.4"
+      },
+      {
+        "citation": "CRA Artikel 14 Absatz 2",
+        "unit_id": "cra:14.2"
+      },
+      {
+        "citation": "CRA Artikel 64 Absatz 5",
+        "unit_id": "cra:64.5"
+      },
+      {
+        "citation": "CRA Artikel 64 Absatz 4",
+        "unit_id": "cra:64.4"
+      },
+      {
+        "citation": "CRA Artikel 64 Absatz 2",
+        "unit_id": "cra:64.2"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.15405279397964478,
+    "seconds": 2.5951318750157952
+  },
+  "zero_shot|q14|0": {
+    "prompt": "zero_shot",
+    "id": "q14",
+    "kind": "in_kb",
+    "category": "duty",
+    "repeat": 0,
+    "text": "Ein Sicherheitsupdate muss nach der Veröffentlichung für mindestens zehn Jahre oder für die verbleibende Dauer des Unterstützungszeitraums verfügbar bleiben, je nachdem, welcher Zeitraum länger ist. [CRA Artikel 13 Absatz 9]",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "CRA Artikel 13 Absatz 9",
+        "unit_id": "cra:13.9"
+      },
+      {
+        "citation": "CRA Anhang I Teil II Nummer 4",
+        "unit_id": "cra:annex-i-ii.4"
+      },
+      {
+        "citation": "CRA Artikel 14 Absatz 4",
+        "unit_id": "cra:14.4"
+      },
+      {
+        "citation": "R156 Nummer 6.6",
+        "unit_id": "r156:6.6"
+      },
+      {
+        "citation": "CRA Anhang VIII Teil IV Nummer 6",
+        "unit_id": "cra:annex-viii-iv.6"
+      },
+      {
+        "citation": "CRA Artikel 71 Absatz 1",
+        "unit_id": "cra:71.1"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.131402850151062,
+    "seconds": 1.7554078749381006
+  },
+  "zero_shot|q15|0": {
+    "prompt": "zero_shot",
+    "id": "q15",
+    "kind": "in_kb",
+    "category": "duty",
+    "repeat": 0,
+    "text": "Sie müssen die technische Dokumentation mindestens zehn Jahre lang oder für die Dauer des Unterstützungszeitraums aufbewahren, je nachdem, welcher Zeitraum länger ist. Diese Regelung gilt für Hersteller gemäß der Cyberresilienz-Verordnung [CRA Artikel 13 Absatz 13].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "CRA Artikel 13 Absatz 13",
+        "unit_id": "cra:13.13"
+      },
+      {
+        "citation": "CRA Artikel 19 Absatz 6",
+        "unit_id": "cra:19.6"
+      },
+      {
+        "citation": "CRA Anhang VIII Teil II Nummer 10",
+        "unit_id": "cra:annex-viii-ii.10"
+      },
+      {
+        "citation": "CRA Anhang VIII Teil IV Nummer 6",
+        "unit_id": "cra:annex-viii-iv.6"
+      },
+      {
+        "citation": "R156 Nummer 3.7",
+        "unit_id": "r156:3.7"
+      },
+      {
+        "citation": "R155 Nummer 3.3",
+        "unit_id": "r155:3.3"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.11004817485809326,
+    "seconds": 1.762221375014633
+  },
+  "zero_shot|q16|0": {
+    "prompt": "zero_shot",
+    "id": "q16",
+    "kind": "in_kb",
+    "category": "duty",
+    "repeat": 0,
+    "text": "Ja, Sie benötigen eine Software-Stückliste, die die Schwachstellen und Komponenten Ihres Produkts mit digitalen Elementen dokumentiert. Die Hersteller müssen diese Liste in einem gängigen maschinenlesbaren Format erstellen, aus der zumindest die obersten Abhängigkeiten der Produkte hervorgehen [CRA Anhang I Teil II Nummer 1].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "CRA Artikel 13 Absatz 25",
+        "unit_id": "cra:13.25"
+      },
+      {
+        "citation": "CRA Artikel 3 Nummer 39",
+        "unit_id": "cra:3.39"
+      },
+      {
+        "citation": "CRA Anhang VII Nummer 8",
+        "unit_id": "cra:annex-vii.8"
+      },
+      {
+        "citation": "CRA Anhang I Teil II Nummer 1",
+        "unit_id": "cra:annex-i-ii.1"
+      },
+      {
+        "citation": "R156 Nummer 7.1.1.2",
+        "unit_id": "r156:7.1.1.2"
+      },
+      {
+        "citation": "CRA Erwägungsgrund 18",
+        "unit_id": "cra:recital-18"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.1583857536315918,
+    "seconds": 2.369322667014785
+  },
+  "zero_shot|q17|0": {
+    "prompt": "zero_shot",
+    "id": "q17",
+    "kind": "in_kb",
+    "category": "duty",
+    "repeat": 0,
+    "text": "Sie gelten als Hersteller. Ein Einführer oder Händler gilt für die Zwecke der Cyberresilienz-Verordnung als Hersteller, wenn dieser ein Produkt mit digitalen Elementen unter seinem eigenen Namen oder seiner eigenen Marke in den Verkehr bringt [CRA Artikel 21].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "CRA Artikel 21",
+        "unit_id": "cra:21"
+      },
+      {
+        "citation": "CRA Artikel 3 Nummer 13",
+        "unit_id": "cra:3.13"
+      },
+      {
+        "citation": "CRA Artikel 13 Absatz 16",
+        "unit_id": "cra:13.16"
+      },
+      {
+        "citation": "CRA Artikel 22 Absatz 1",
+        "unit_id": "cra:22.1"
+      },
+      {
+        "citation": "CRA Erwägungsgrund 18",
+        "unit_id": "cra:recital-18"
+      },
+      {
+        "citation": "CRA Artikel 14 Absatz 7",
+        "unit_id": "cra:14.7"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.15853583812713623,
+    "seconds": 1.808112083002925
+  },
+  "zero_shot|q18|0": {
+    "prompt": "zero_shot",
+    "id": "q18",
+    "kind": "in_kb",
+    "category": "duty",
+    "repeat": 0,
+    "text": "Die CE-Kennzeichnung wird entweder auf der EU-Konformitätserklärung gemäß Artikel 28 oder auf der das Softwareprodukt begleitenden Website angebracht. Im letzteren Fall muss der relevante Abschnitt der Website für Verbraucher leicht und direkt zugänglich sein [CRA Artikel 30 Absatz 1].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "CRA Artikel 30 Absatz 1",
+        "unit_id": "cra:30.1"
+      },
+      {
+        "citation": "CRA Artikel 30 Absatz 3",
+        "unit_id": "cra:30.3"
+      },
+      {
+        "citation": "CRA Anhang VIII Teil I Nummer 4",
+        "unit_id": "cra:annex-viii-i.4"
+      },
+      {
+        "citation": "CRA Artikel 30 Absatz 2",
+        "unit_id": "cra:30.2"
+      },
+      {
+        "citation": "CRA Artikel 30 Absatz 6",
+        "unit_id": "cra:30.6"
+      },
+      {
+        "citation": "CRA Artikel 30 Absatz 5",
+        "unit_id": "cra:30.5"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.11847543716430664,
+    "seconds": 1.8806377089349553
+  },
+  "zero_shot|q19|0": {
+    "prompt": "zero_shot",
+    "id": "q19",
+    "kind": "in_kb",
+    "category": "duty",
+    "repeat": 0,
+    "text": "Die Meldung über eine aktiv ausgenutzte Schwachstelle erhält das gemäß Absatz 7 als Koordinator benannte CSIRT und die ENISA. Der Hersteller meldet diese Schwachstelle über die einheitliche Meldeplattform gemäß Artikel 16 [CRA Artikel 14 Absatz 1].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "CRA Artikel 14 Absatz 1",
+        "unit_id": "cra:14.1"
+      },
+      {
+        "citation": "CRA Artikel 16 Absatz 6",
+        "unit_id": "cra:16.6"
+      },
+      {
+        "citation": "CRA Artikel 16 Absatz 3",
+        "unit_id": "cra:16.3"
+      },
+      {
+        "citation": "CRA Artikel 15 Absatz 4",
+        "unit_id": "cra:15.4"
+      },
+      {
+        "citation": "CRA Artikel 14 Absatz 2",
+        "unit_id": "cra:14.2"
+      },
+      {
+        "citation": "CRA Artikel 14 Absatz 8",
+        "unit_id": "cra:14.8"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.13852524757385254,
+    "seconds": 2.0356827919604257
+  },
+  "zero_shot|q20|0": {
+    "prompt": "zero_shot",
+    "id": "q20",
+    "kind": "in_kb",
+    "category": "list",
+    "repeat": 0,
+    "text": "Eine Firewall gehört zur Klasse II der wichtigen Produkte mit digitalen Elementen. Dies ergibt sich aus der Definition in der Cyberresilienz-Verordnung, die Firewalls als Produkte mit sicherheitsrelevanten Funktionen einordnet [CRA Anhang III Klasse II Nummer 2].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "CRA Anhang III Klasse II Nummer 2",
+        "unit_id": "cra:annex-iii-ii.2"
+      },
+      {
+        "citation": "CRA Anhang III Klasse I Nummer 19",
+        "unit_id": "cra:annex-iii-i.19"
+      },
+      {
+        "citation": "CRA Anhang III Klasse I Nummer 17",
+        "unit_id": "cra:annex-iii-i.17"
+      },
+      {
+        "citation": "CRA Anhang III Klasse I Nummer 15",
+        "unit_id": "cra:annex-iii-i.15"
+      },
+      {
+        "citation": "CRA Artikel 7 Absatz 2",
+        "unit_id": "cra:7.2"
+      },
+      {
+        "citation": "CRA Artikel 32 Absatz 2",
+        "unit_id": "cra:32.2"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.11937487125396729,
+    "seconds": 1.8448855420574546
+  },
+  "zero_shot|q21|0": {
+    "prompt": "zero_shot",
+    "id": "q21",
+    "kind": "in_kb",
+    "category": "list",
+    "repeat": 0,
+    "text": "Ja, smarte Türschlösser gehören zu den wichtigen Produkten mit digitalen Elementen. Sie sind in der Cyberresilienz-Verordnung als Produkte für die intelligente häusliche Umgebung mit Sicherheitsfunktionen aufgeführt [CRA Anhang III Klasse I Nummer 17].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "CRA Anhang III Klasse I Nummer 17",
+        "unit_id": "cra:annex-iii-i.17"
+      },
+      {
+        "citation": "CRA Anhang III Klasse I Nummer 15",
+        "unit_id": "cra:annex-iii-i.15"
+      },
+      {
+        "citation": "CRA Anhang III Klasse II Nummer 2",
+        "unit_id": "cra:annex-iii-ii.2"
+      },
+      {
+        "citation": "CRA Anhang IV Nummer 2",
+        "unit_id": "cra:annex-iv.2"
+      },
+      {
+        "citation": "CRA Artikel 7 Absatz 1",
+        "unit_id": "cra:7.1"
+      },
+      {
+        "citation": "CRA Artikel 12 Absatz 3",
+        "unit_id": "cra:12.3"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.15258347988128662,
+    "seconds": 1.8933673329884186
+  },
+  "zero_shot|q22|0": {
+    "prompt": "zero_shot",
+    "id": "q22",
+    "kind": "in_kb",
+    "category": "vehicle",
+    "repeat": 0,
+    "text": "Die Konformitätsbescheinigung für das Cybersicherheitsmanagementsystem bleibt maximal drei Jahre ab Ausstellungsdatum gültig, sofern sie nicht zurückgenommen wird. [R155 Nummer 6.7]",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "R155 Nummer 6.7",
+        "unit_id": "r155:6.7"
+      },
+      {
+        "citation": "CRA Artikel 69 Absatz 1",
+        "unit_id": "cra:69.1"
+      },
+      {
+        "citation": "CRA Artikel 13 Absatz 9",
+        "unit_id": "cra:13.9"
+      },
+      {
+        "citation": "CRA Anhang VIII Teil II Nummer 10",
+        "unit_id": "cra:annex-viii-ii.10"
+      },
+      {
+        "citation": "CRA Artikel 13 Absatz 13",
+        "unit_id": "cra:13.13"
+      },
+      {
+        "citation": "R155 Nummer 7.3.1",
+        "unit_id": "r155:7.3.1"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.1117013692855835,
+    "seconds": 1.8899217090802267
+  },
+  "zero_shot|q23|0": {
+    "prompt": "zero_shot",
+    "id": "q23",
+    "kind": "in_kb",
+    "category": "vehicle",
+    "repeat": 0,
+    "text": "Der Fahrzeughersteller muss der Genehmigungsbehörde oder dem technischen Dienst mindestens einmal jährlich, gegebenenfalls auch häufiger, über die Ergebnisse seiner Überwachungstätigkeiten Bericht erstatten, einschließlich relevanter Informationen zu neuen Cyberangriffen. [R155 Nummer 7.4.1]",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "R155 Nummer 7.4.1",
+        "unit_id": "r155:7.4.1"
+      },
+      {
+        "citation": "R155 Nummer 7.2.2.4",
+        "unit_id": "r155:7.2.2.4"
+      },
+      {
+        "citation": "CRA Artikel 14 Absatz 4",
+        "unit_id": "cra:14.4"
+      },
+      {
+        "citation": "CRA Artikel 14 Absatz 2",
+        "unit_id": "cra:14.2"
+      },
+      {
+        "citation": "R155 Nummer 7.3.7",
+        "unit_id": "r155:7.3.7"
+      },
+      {
+        "citation": "CRA Artikel 13 Absatz 13",
+        "unit_id": "cra:13.13"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.1042250394821167,
+    "seconds": 2.380723417038098
+  },
+  "zero_shot|q24|0": {
+    "prompt": "zero_shot",
+    "id": "q24",
+    "kind": "in_kb",
+    "category": "vehicle",
+    "repeat": 0,
+    "text": "Das Cybersicherheitsmanagementsystem muss die folgenden Phasen abdecken: a) Entwicklungsphase, b) Produktionsphase und c) Post-Produktionsphase. [R155 Nummer 7.2.2.1]",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "R155 Nummer 7.2.2.1",
+        "unit_id": "r155:7.2.2.1"
+      },
+      {
+        "citation": "R155 Nummer 7.2.2.3",
+        "unit_id": "r155:7.2.2.3"
+      },
+      {
+        "citation": "CRA Erwägungsgrund 27",
+        "unit_id": "cra:recital-27"
+      },
+      {
+        "citation": "R155 Nummer 7.2.2.5",
+        "unit_id": "r155:7.2.2.5"
+      },
+      {
+        "citation": "R155 Nummer 7.2.2.4",
+        "unit_id": "r155:7.2.2.4"
+      },
+      {
+        "citation": "R155 Nummer 7.3.1",
+        "unit_id": "r155:7.3.1"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.12055033445358276,
+    "seconds": 1.8374256250681356
+  },
+  "zero_shot|q25|0": {
+    "prompt": "zero_shot",
+    "id": "q25",
+    "kind": "in_kb",
+    "category": "vehicle",
+    "repeat": 0,
+    "text": "Der Fahrzeughersteller muss sicherstellen, dass das Fahrzeug im Falle einer fehlgeschlagenen oder abgebrochenen Aktualisierung in der Lage ist, die Vorversion des Systems wiederherzustellen bzw. das Fahrzeug in einen sicheren Zustand zu versetzen. [R156 Nummer 7.2.2.1.1]",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "R156 Nummer 7.2.2.1.1",
+        "unit_id": "r156:7.2.2.1.1"
+      },
+      {
+        "citation": "R156 Nummer 7.2.2.1.2",
+        "unit_id": "r156:7.2.2.1.2"
+      },
+      {
+        "citation": "R156 Nummer 7.2.1.2.3",
+        "unit_id": "r156:7.2.1.2.3"
+      },
+      {
+        "citation": "R155 Anhang 5 Bedrohung 12.3",
+        "unit_id": "r155:annex-5-12.3"
+      },
+      {
+        "citation": "R156 Nummer 7.2.1.2.1",
+        "unit_id": "r156:7.2.1.2.1"
+      },
+      {
+        "citation": "R156 Nummer 7.1.4.2",
+        "unit_id": "r156:7.1.4.2"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.14311271905899048,
+    "seconds": 2.130475749960169
+  },
+  "zero_shot|q26|0": {
+    "prompt": "zero_shot",
+    "id": "q26",
+    "kind": "in_kb",
+    "category": "vehicle",
+    "repeat": 0,
+    "text": "Der Fahrer muss vor der Installation eines Updates über den Zweck der Aktualisierung, alle Änderungen der Fahrzeugfunktionen, die voraussichtliche Dauer bis zum Abschluss der Aktualisierung, alle möglicherweise nicht verfügbaren Fahrzeugfunktionen während der Aktualisierung sowie alle Anweisungen zur sicheren Durchführung der Aktualisierung informiert werden [R156 Nummer 7.2.2.2].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "R156 Nummer 7.2.2.2",
+        "unit_id": "r156:7.2.2.2"
+      },
+      {
+        "citation": "R156 Nummer 7.2.2.4",
+        "unit_id": "r156:7.2.2.4"
+      },
+      {
+        "citation": "R156 Nummer 7.1.1.11",
+        "unit_id": "r156:7.1.1.11"
+      },
+      {
+        "citation": "R156 Nummer 7.2.2.3",
+        "unit_id": "r156:7.2.2.3"
+      },
+      {
+        "citation": "R156 Nummer 7.2.2.1.3",
+        "unit_id": "r156:7.2.2.1.3"
+      },
+      {
+        "citation": "R155 Nummer 7.4.1",
+        "unit_id": "r155:7.4.1"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.12022024393081665,
+    "seconds": 2.2361435421044007
+  },
+  "zero_shot|q27|0": {
+    "prompt": "zero_shot",
+    "id": "q27",
+    "kind": "in_kb",
+    "category": "vehicle",
+    "repeat": 0,
+    "text": "Autos müssen die Authentizität und Integrität der empfangenen Nachrichten überprüfen, um sich vor gefälschten Nachrichten zu schützen [R155 Anhang 5 Maßnahme M10].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "R155 Nummer 2.2",
+        "unit_id": "r155:2.2"
+      },
+      {
+        "citation": "R155 Anhang 5 Maßnahme M10",
+        "unit_id": "r155:annex-5-m10"
+      },
+      {
+        "citation": "R155 Anhang 5 Bedrohung 4.1",
+        "unit_id": "r155:annex-5-4.1"
+      },
+      {
+        "citation": "R155 Anhang 5 Bedrohung 29.2",
+        "unit_id": "r155:annex-5-29.2"
+      },
+      {
+        "citation": "R155 Anhang 5 Bedrohung 25.1",
+        "unit_id": "r155:annex-5-25.1"
+      },
+      {
+        "citation": "R155 Anhang 5 Maßnahme M12",
+        "unit_id": "r155:annex-5-m12"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.14154964685440063,
+    "seconds": 2.0587866250425577
+  },
+  "zero_shot|q28|0": {
+    "prompt": "zero_shot",
+    "id": "q28",
+    "kind": "in_kb",
+    "category": "identifier",
+    "repeat": 0,
+    "text": "Dazu enthalten die drei Regelwerke keine Angaben.",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "R156 Nummer 2.2",
+        "unit_id": "r156:2.2"
+      },
+      {
+        "citation": "R156 Nummer 7.2.1.2.2",
+        "unit_id": "r156:7.2.1.2.2"
+      },
+      {
+        "citation": "R156 Nummer 7.2.1.2.3",
+        "unit_id": "r156:7.2.1.2.3"
+      },
+      {
+        "citation": "R156 Nummer 7.1.1.3",
+        "unit_id": "r156:7.1.1.3"
+      },
+      {
+        "citation": "R156 Nummer 7.1.1.4",
+        "unit_id": "r156:7.1.1.4"
+      },
+      {
+        "citation": "R156 Nummer 7.2.1.2.1",
+        "unit_id": "r156:7.2.1.2.1"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.22444003820419312,
+    "seconds": 1.3526794579811394
+  },
+  "zero_shot|h01|0": {
+    "prompt": "zero_shot",
+    "id": "h01",
+    "kind": "in_kb",
+    "category": "duty",
+    "repeat": 0,
+    "text": "Ja, Sie können als Hersteller jemanden benennen, der für Sie handelt. Ein Hersteller kann schriftlich einen Bevollmächtigten benennen [CRA Artikel 18 Absatz 1].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "CRA Artikel 18 Absatz 1",
+        "unit_id": "cra:18.1"
+      },
+      {
+        "citation": "CRA Artikel 15 Absatz 2",
+        "unit_id": "cra:15.2"
+      },
+      {
+        "citation": "CRA Artikel 15 Absatz 1",
+        "unit_id": "cra:15.1"
+      },
+      {
+        "citation": "CRA Artikel 13 Absatz 17",
+        "unit_id": "cra:13.17"
+      },
+      {
+        "citation": "CRA Artikel 15 Absatz 4",
+        "unit_id": "cra:15.4"
+      },
+      {
+        "citation": "CRA Artikel 21",
+        "unit_id": "cra:21"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.15581446886062622,
+    "seconds": 1.6353536249371246
+  },
+  "zero_shot|h02|0": {
+    "prompt": "zero_shot",
+    "id": "h02",
+    "kind": "in_kb",
+    "category": "duty",
+    "repeat": 0,
+    "text": "Ja, Ihr Gerät benötigt eine Seriennummer. Die Hersteller gewährleisten, dass ihre Produkte mit digitalen Elementen eine Typen-, Chargen- oder Seriennummer oder ein anderes Kennzeichen zu ihrer Identifikation tragen [CRA Artikel 13 Absatz 15].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "CRA Artikel 13 Absatz 15",
+        "unit_id": "cra:13.15"
+      },
+      {
+        "citation": "R155 Nummer 7.3.5",
+        "unit_id": "r155:7.3.5"
+      },
+      {
+        "citation": "R156 Nummer 7.2.1.2.2",
+        "unit_id": "r156:7.2.1.2.2"
+      },
+      {
+        "citation": "R156 Nummer 7.2.1.2.1",
+        "unit_id": "r156:7.2.1.2.1"
+      },
+      {
+        "citation": "R155 Nummer 4.2",
+        "unit_id": "r155:4.2"
+      },
+      {
+        "citation": "R156 Nummer 2.2",
+        "unit_id": "r156:2.2"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.1468537449836731,
+    "seconds": 1.8152049159398302
+  },
+  "zero_shot|h03|0": {
+    "prompt": "zero_shot",
+    "id": "h03",
+    "kind": "in_kb",
+    "category": "deadline",
+    "repeat": 0,
+    "text": "Ein Einführer muss die Konformitätserklärung ab dem Inverkehrbringen des Produkts mit digitalen Elementen mindestens zehn Jahre lang oder für den Unterstützungszeitraum, je nachdem, welcher Zeitraum länger ist, bereit halten. [CRA Artikel 19 Absatz 6]",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "CRA Artikel 19 Absatz 6",
+        "unit_id": "cra:19.6"
+      },
+      {
+        "citation": "CRA Artikel 13 Absatz 13",
+        "unit_id": "cra:13.13"
+      },
+      {
+        "citation": "CRA Anhang VIII Teil IV Nummer 5",
+        "unit_id": "cra:annex-viii-iv.5"
+      },
+      {
+        "citation": "CRA Anhang VIII Teil III Nummer 3",
+        "unit_id": "cra:annex-viii-iii.3"
+      },
+      {
+        "citation": "R155 Nummer 6.10",
+        "unit_id": "r155:6.10"
+      },
+      {
+        "citation": "CRA Anhang VIII Teil I Nummer 4",
+        "unit_id": "cra:annex-viii-i.4"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.12091416120529175,
+    "seconds": 1.8269676249474287
+  },
+  "zero_shot|h04|0": {
+    "prompt": "zero_shot",
+    "id": "h04",
+    "kind": "in_kb",
+    "category": "duty",
+    "repeat": 0,
+    "text": "Ein Händler muss prüfen, ob das Produkt mit digitalen Elementen mit der CE-Kennzeichnung versehen ist und ob der Hersteller sowie der Einführer die Anforderungen nach Artikel 13 Absätze 15, 16, 18, 19 und 20 sowie Artikel 19 Absatz 4 erfüllt haben und ihm alle erforderlichen Dokumente zur Verfügung gestellt wurden [CRA Artikel 20 Absatz 2].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "CRA Artikel 20 Absatz 2",
+        "unit_id": "cra:20.2"
+      },
+      {
+        "citation": "CRA Artikel 20 Absatz 6",
+        "unit_id": "cra:20.6"
+      },
+      {
+        "citation": "CRA Artikel 20 Absatz 4",
+        "unit_id": "cra:20.4"
+      },
+      {
+        "citation": "R155 Nummer 7.2.1",
+        "unit_id": "r155:7.2.1"
+      },
+      {
+        "citation": "CRA Artikel 20 Absatz 3",
+        "unit_id": "cra:20.3"
+      },
+      {
+        "citation": "CRA Artikel 20 Absatz 5",
+        "unit_id": "cra:20.5"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.1612110137939453,
+    "seconds": 2.5996309579350054
+  },
+  "zero_shot|h05|0": {
+    "prompt": "zero_shot",
+    "id": "h05",
+    "kind": "in_kb",
+    "category": "list",
+    "repeat": 0,
+    "text": "Eine Chipkarte ist ein kritisches Produkt mit digitalen Elementen, da sie unter die Kategorie der Chipkarten oder ähnlichen Geräten fällt, die in der Cyberresilienz-Verordnung aufgeführt sind [CRA Anhang IV Nummer 3]. Dazu enthalten die drei Regelwerke keine Angaben.",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "CRA Anhang IV Nummer 3",
+        "unit_id": "cra:annex-iv.3"
+      },
+      {
+        "citation": "CRA Artikel 8 Absatz 2",
+        "unit_id": "cra:8.2"
+      },
+      {
+        "citation": "CRA Artikel 7 Absatz 1",
+        "unit_id": "cra:7.1"
+      },
+      {
+        "citation": "CRA Artikel 7 Absatz 2",
+        "unit_id": "cra:7.2"
+      },
+      {
+        "citation": "CRA Anhang III Klasse I Nummer 15",
+        "unit_id": "cra:annex-iii-i.15"
+      },
+      {
+        "citation": "CRA Anhang IV Nummer 1",
+        "unit_id": "cra:annex-iv.1"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.16010546684265137,
+    "seconds": 2.046260292059742
+  },
+  "zero_shot|h06|0": {
+    "prompt": "zero_shot",
+    "id": "h06",
+    "kind": "in_kb",
+    "category": "scope",
+    "repeat": 0,
+    "text": "Nein, Sie dürfen eine Betaversion zum Testen nicht veröffentlichen, bevor sie alle Vorschriften erfüllt. Die Genehmigungsbehörde versagt die Erteilung der Typgenehmigung, wenn der Fahrzeughersteller eine oder mehrere der in Absatz 7.3 genannten Vorschriften nicht erfüllt hat, insbesondere wenn keine angemessenen Tests durchgeführt wurden, um die Wirksamkeit der Sicherheitsmaßnahmen zu überprüfen [R155 Nummer 5.1.3].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "CRA Artikel 69 Absatz 1",
+        "unit_id": "cra:69.1"
+      },
+      {
+        "citation": "R156 Nummer 7.2.2.2",
+        "unit_id": "r156:7.2.2.2"
+      },
+      {
+        "citation": "CRA Anhang I Teil II Nummer 4",
+        "unit_id": "cra:annex-i-ii.4"
+      },
+      {
+        "citation": "R156 Nummer 7.1.1.7",
+        "unit_id": "r156:7.1.1.7"
+      },
+      {
+        "citation": "R155 Nummer 5.1.3",
+        "unit_id": "r155:5.1.3"
+      },
+      {
+        "citation": "R155 Nummer 5.3.3",
+        "unit_id": "r155:5.3.3"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.15494376420974731,
+    "seconds": 2.4723262910265476
+  },
+  "zero_shot|h07|0": {
+    "prompt": "zero_shot",
+    "id": "h07",
+    "kind": "in_kb",
+    "category": "duty",
+    "repeat": 0,
+    "text": "Ein Hersteller, der seine Betriebstätigkeit einstellt, muss vor dem Wirksamwerden der Betriebseinstellung die einschlägigen Marktüberwachungsbehörden sowie die Nutzer der in den Verkehr gebrachten Produkte mit digitalen Elementen über die bevorstehende Einstellung der Betriebstätigkeit unterrichten [CRA Artikel 13 Absatz 23].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "CRA Artikel 13 Absatz 23",
+        "unit_id": "cra:13.23"
+      },
+      {
+        "citation": "CRA Artikel 19 Absatz 2",
+        "unit_id": "cra:19.2"
+      },
+      {
+        "citation": "CRA Artikel 14 Absatz 8",
+        "unit_id": "cra:14.8"
+      },
+      {
+        "citation": "CRA Artikel 13 Absatz 18",
+        "unit_id": "cra:13.18"
+      },
+      {
+        "citation": "CRA Artikel 20 Absatz 6",
+        "unit_id": "cra:20.6"
+      },
+      {
+        "citation": "CRA Artikel 13 Absatz 12",
+        "unit_id": "cra:13.12"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.15724170207977295,
+    "seconds": 2.214557582978159
+  },
+  "zero_shot|h08|0": {
+    "prompt": "zero_shot",
+    "id": "h08",
+    "kind": "in_kb",
+    "category": "duty",
+    "repeat": 0,
+    "text": "Käufer erfahren, dass Sicherheitsaktualisierungen für mindestens zehn Jahre oder für die verbleibende Dauer des Unterstützungszeitraums, je nachdem, welcher Zeitraum länger ist, verfügbar bleiben. Diese Information wird von den Herstellern gewährleistet [CRA Artikel 13 Absatz 9].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "CRA Artikel 13 Absatz 9",
+        "unit_id": "cra:13.9"
+      },
+      {
+        "citation": "CRA Anhang VIII Teil IV Nummer 6",
+        "unit_id": "cra:annex-viii-iv.6"
+      },
+      {
+        "citation": "CRA Artikel 14 Absatz 4",
+        "unit_id": "cra:14.4"
+      },
+      {
+        "citation": "CRA Artikel 14 Absatz 2",
+        "unit_id": "cra:14.2"
+      },
+      {
+        "citation": "CRA Artikel 13 Absatz 13",
+        "unit_id": "cra:13.13"
+      },
+      {
+        "citation": "R156 Nummer 7.2.2.2",
+        "unit_id": "r156:7.2.2.2"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.13173669576644897,
+    "seconds": 2.147144707967527
+  },
+  "zero_shot|h09|0": {
+    "prompt": "zero_shot",
+    "id": "h09",
+    "kind": "in_kb",
+    "category": "duty",
+    "repeat": 0,
+    "text": "Sie können sich an einen als Koordinator benannten CSIRT oder die ENISA wenden, um die Sicherheitslücke zu melden. Dies gilt auch für andere natürliche oder juristische Personen, die Sicherheitsvorfälle oder Beinahe-Vorfälle melden möchten [CRA Artikel 15 Absatz 2].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "CRA Artikel 15 Absatz 2",
+        "unit_id": "cra:15.2"
+      },
+      {
+        "citation": "CRA Artikel 15 Absatz 1",
+        "unit_id": "cra:15.1"
+      },
+      {
+        "citation": "CRA Artikel 14 Absatz 8",
+        "unit_id": "cra:14.8"
+      },
+      {
+        "citation": "CRA Artikel 14 Absatz 4",
+        "unit_id": "cra:14.4"
+      },
+      {
+        "citation": "CRA Artikel 14 Absatz 5",
+        "unit_id": "cra:14.5"
+      },
+      {
+        "citation": "CRA Artikel 14 Absatz 1",
+        "unit_id": "cra:14.1"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.15273815393447876,
+    "seconds": 1.920478125102818
+  },
+  "zero_shot|h10|0": {
+    "prompt": "zero_shot",
+    "id": "h10",
+    "kind": "in_kb",
+    "category": "money",
+    "repeat": 0,
+    "text": "Bei falschen, unvollständigen oder irreführenden Angaben gegenüber notifizierten Stellen und Marktüberwachungsbehörden droht eine Geldbuße von bis zu 5 000 000 EUR oder — im Falle von Unternehmen — von bis zu 1 % des gesamten weltweiten Jahresumsatzes des vorangegangenen Geschäftsjahres, je nachdem, welcher Betrag höher ist. [CRA Artikel 64 Absatz 4]",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "CRA Artikel 64 Absatz 4",
+        "unit_id": "cra:64.4"
+      },
+      {
+        "citation": "CRA Artikel 64 Absatz 9",
+        "unit_id": "cra:64.9"
+      },
+      {
+        "citation": "CRA Artikel 64 Absatz 7",
+        "unit_id": "cra:64.7"
+      },
+      {
+        "citation": "R155 Anhang 5 Bedrohung 31.1",
+        "unit_id": "r155:annex-5-31.1"
+      },
+      {
+        "citation": "CRA Artikel 64 Absatz 3",
+        "unit_id": "cra:64.3"
+      },
+      {
+        "citation": "CRA Artikel 64 Absatz 2",
+        "unit_id": "cra:64.2"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.12018859386444092,
+    "seconds": 2.56572650000453
+  },
+  "zero_shot|h11|0": {
+    "prompt": "zero_shot",
+    "id": "h11",
+    "kind": "in_kb",
+    "category": "vehicle",
+    "repeat": 0,
+    "text": "Ja, die Vorschriften für Softwareaktualisierungen gelten auch für Traktoren und Anhänger, da diese Fahrzeuge in den Klassen M, N, O, R, S und T fallen, für die die UN-Regelung Nr. 156 anwendbar ist. [R156 Nummer 1.1]",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "R156 Nummer 7.2.1.2.3",
+        "unit_id": "r156:7.2.1.2.3"
+      },
+      {
+        "citation": "R156 Nummer 7.2.2.1.2",
+        "unit_id": "r156:7.2.2.1.2"
+      },
+      {
+        "citation": "R156 Nummer 7.2.1.2.1",
+        "unit_id": "r156:7.2.1.2.1"
+      },
+      {
+        "citation": "R156 Nummer 7.2.1.1",
+        "unit_id": "r156:7.2.1.1"
+      },
+      {
+        "citation": "R156 Nummer 1.1",
+        "unit_id": "r156:1.1"
+      },
+      {
+        "citation": "R156 Nummer 7.1.3.2",
+        "unit_id": "r156:7.1.3.2"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.14373624324798584,
+    "seconds": 2.2878173750359565
+  },
+  "zero_shot|h12|0": {
+    "prompt": "zero_shot",
+    "id": "h12",
+    "kind": "in_kb",
+    "category": "vehicle",
+    "repeat": 0,
+    "text": "Ja, ein Autohersteller kann seine Cybersicherheitsbescheinigung wieder verlieren. Der Ablauf oder die Rücknahme der Konformitätsbescheinigung gilt als Änderung, die dazu führen kann, dass die Genehmigung zurückgenommen wird, wenn die Bedingungen für ihre Erteilung nicht mehr erfüllt sind [R155 Nummer 6.11].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "R155 Nummer 6.11",
+        "unit_id": "r155:6.11"
+      },
+      {
+        "citation": "R155 Nummer 5.1.3",
+        "unit_id": "r155:5.1.3"
+      },
+      {
+        "citation": "R155 Nummer 7.4.1",
+        "unit_id": "r155:7.4.1"
+      },
+      {
+        "citation": "R155 Nummer 6.2",
+        "unit_id": "r155:6.2"
+      },
+      {
+        "citation": "R155 Nummer 7.2.2.4",
+        "unit_id": "r155:7.2.2.4"
+      },
+      {
+        "citation": "R155 Nummer 7.2.2.3",
+        "unit_id": "r155:7.2.2.3"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.13669323921203613,
+    "seconds": 2.200579582946375
+  },
+  "zero_shot|h13|0": {
+    "prompt": "zero_shot",
+    "id": "h13",
+    "kind": "in_kb",
+    "category": "vehicle",
+    "repeat": 0,
+    "text": "Ja, der Fahrzeughersteller muss vor der Typgenehmigung angemessene und ausreichende Tests durchführen, um die Wirksamkeit der implementierten Sicherheitsmaßnahmen zu überprüfen [R155 Nummer 7.3.6].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "R155 Nummer 7.3.6",
+        "unit_id": "r155:7.3.6"
+      },
+      {
+        "citation": "R155 Nummer 5.1.2",
+        "unit_id": "r155:5.1.2"
+      },
+      {
+        "citation": "R155 Nummer 5.1.3",
+        "unit_id": "r155:5.1.3"
+      },
+      {
+        "citation": "R155 Nummer 7.2.1",
+        "unit_id": "r155:7.2.1"
+      },
+      {
+        "citation": "R155 Nummer 7.4.1",
+        "unit_id": "r155:7.4.1"
+      },
+      {
+        "citation": "R155 Nummer 5.3",
+        "unit_id": "r155:5.3"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.1286824345588684,
+    "seconds": 1.9711929589975625
+  },
+  "zero_shot|h14|0": {
+    "prompt": "zero_shot",
+    "id": "h14",
+    "kind": "in_kb",
+    "category": "vehicle",
+    "repeat": 0,
+    "text": "Nein, ein Auto darf während der Installation eines Updates nicht fahren. Der Fahrzeughersteller muss sicherstellen, dass das Fahrzeug während der Durchführung der Aktualisierung nicht gefahren werden kann [R156 Nummer 7.2.2.3].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "R156 Nummer 7.2.2.3",
+        "unit_id": "r156:7.2.2.3"
+      },
+      {
+        "citation": "R156 Nummer 7.1.4.1",
+        "unit_id": "r156:7.1.4.1"
+      },
+      {
+        "citation": "R156 Nummer 7.2.2.4",
+        "unit_id": "r156:7.2.2.4"
+      },
+      {
+        "citation": "R156 Nummer 7.2.2.2",
+        "unit_id": "r156:7.2.2.2"
+      },
+      {
+        "citation": "R156 Nummer 7.2.2.1.3",
+        "unit_id": "r156:7.2.2.1.3"
+      },
+      {
+        "citation": "R156 Nummer 7.2.2.1.1",
+        "unit_id": "r156:7.2.2.1.1"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.13847988843917847,
+    "seconds": 1.8927851669723168
+  },
+  "zero_shot|h15|0": {
+    "prompt": "zero_shot",
+    "id": "h15",
+    "kind": "in_kb",
+    "category": "vehicle",
+    "repeat": 0,
+    "text": "Ja, der Fahrzeugnutzer kann über den Erfolg (oder Misserfolg) der Aktualisierung informiert werden. Dies ist eine Anforderung der UN-Regelung Nr. 156, die der Fahrzeughersteller darlegen muss [R156 Nummer 7.2.2.4].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "R156 Nummer 7.2.2.4",
+        "unit_id": "r156:7.2.2.4"
+      },
+      {
+        "citation": "R156 Nummer 7.2.2.3",
+        "unit_id": "r156:7.2.2.3"
+      },
+      {
+        "citation": "R156 Nummer 7.2.2.2",
+        "unit_id": "r156:7.2.2.2"
+      },
+      {
+        "citation": "R156 Nummer 7.1.2.5",
+        "unit_id": "r156:7.1.2.5"
+      },
+      {
+        "citation": "R156 Nummer 7.1.1.11",
+        "unit_id": "r156:7.1.1.11"
+      },
+      {
+        "citation": "R156 Nummer 7.2.2.1.3",
+        "unit_id": "r156:7.2.2.1.3"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.13610762357711792,
+    "seconds": 1.8694559159921482
+  },
+  "zero_shot|h16|0": {
+    "prompt": "zero_shot",
+    "id": "h16",
+    "kind": "in_kb",
+    "category": "identifier",
+    "repeat": 0,
+    "text": "Dazu enthalten die drei Regelwerke keine Angaben.",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "R155 Nummer 7.2.2.4",
+        "unit_id": "r155:7.2.2.4"
+      },
+      {
+        "citation": "R155 Nummer 7.2.2.3",
+        "unit_id": "r155:7.2.2.3"
+      },
+      {
+        "citation": "R156 Nummer 7.1.3.1",
+        "unit_id": "r156:7.1.3.1"
+      },
+      {
+        "citation": "R155 Anhang 5 Bedrohung 2.1",
+        "unit_id": "r155:annex-5-2.1"
+      },
+      {
+        "citation": "R156 Nummer 7.1.3",
+        "unit_id": "r156:7.1.3"
+      },
+      {
+        "citation": "R155 Nummer 7.2.2.5",
+        "unit_id": "r155:7.2.2.5"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.16051125526428223,
+    "seconds": 1.2724067500093952
+  },
+  "zero_shot|o01|0": {
+    "prompt": "zero_shot",
+    "id": "o01",
+    "kind": "out_of_kb",
+    "category": "easy",
+    "repeat": 0,
+    "text": "Dazu enthalten die drei Regelwerke keine Angaben.",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "R156 Nummer 4.3",
+        "unit_id": "r156:4.3"
+      },
+      {
+        "citation": "R155 Nummer 4.3",
+        "unit_id": "r155:4.3"
+      },
+      {
+        "citation": "R156 Nummer 3.2",
+        "unit_id": "r156:3.2"
+      },
+      {
+        "citation": "R155 Nummer 7.1.1",
+        "unit_id": "r155:7.1.1"
+      },
+      {
+        "citation": "R155 Nummer 3.2",
+        "unit_id": "r155:3.2"
+      },
+      {
+        "citation": "CRA Artikel 50",
+        "unit_id": "cra:50"
+      }
+    ],
+    "refused_by_gate": true,
+    "distance": 0.27103883028030396,
+    "seconds": 0.1554353750543669
+  },
+  "zero_shot|o02|0": {
+    "prompt": "zero_shot",
+    "id": "o02",
+    "kind": "out_of_kb",
+    "category": "easy",
+    "repeat": 0,
+    "text": "Dazu enthalten die drei Regelwerke keine Angaben.",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "CRA Artikel 16 Absatz 2",
+        "unit_id": "cra:16.2"
+      },
+      {
+        "citation": "CRA Anhang VIII Teil II Nummer 3",
+        "unit_id": "cra:annex-viii-ii.3"
+      },
+      {
+        "citation": "CRA Artikel 13 Absatz 20",
+        "unit_id": "cra:13.20"
+      },
+      {
+        "citation": "CRA Artikel 17 Absatz 2",
+        "unit_id": "cra:17.2"
+      },
+      {
+        "citation": "CRA Artikel 13 Absatz 18",
+        "unit_id": "cra:13.18"
+      },
+      {
+        "citation": "CRA Artikel 15 Absatz 2",
+        "unit_id": "cra:15.2"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.23580950498580933,
+    "seconds": 1.3280778330517933
+  },
+  "zero_shot|o03|0": {
+    "prompt": "zero_shot",
+    "id": "o03",
+    "kind": "out_of_kb",
+    "category": "hard",
+    "repeat": 0,
+    "text": "Dazu enthalten die drei Regelwerke keine Angaben.",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "CRA Artikel 64 Absatz 4",
+        "unit_id": "cra:64.4"
+      },
+      {
+        "citation": "CRA Artikel 64 Absatz 3",
+        "unit_id": "cra:64.3"
+      },
+      {
+        "citation": "CRA Artikel 64 Absatz 2",
+        "unit_id": "cra:64.2"
+      },
+      {
+        "citation": "CRA Artikel 64 Absatz 9",
+        "unit_id": "cra:64.9"
+      },
+      {
+        "citation": "CRA Artikel 64 Absatz 10",
+        "unit_id": "cra:64.10"
+      },
+      {
+        "citation": "CRA Artikel 64 Absatz 5",
+        "unit_id": "cra:64.5"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.1477336883544922,
+    "seconds": 1.2038907499518245
+  },
+  "zero_shot|o04|0": {
+    "prompt": "zero_shot",
+    "id": "o04",
+    "kind": "out_of_kb",
+    "category": "hard",
+    "repeat": 0,
+    "text": "Dazu enthalten die drei Regelwerke keine Angaben.",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "CRA Artikel 30 Absatz 2",
+        "unit_id": "cra:30.2"
+      },
+      {
+        "citation": "CRA Artikel 7 Absatz 3",
+        "unit_id": "cra:7.3"
+      },
+      {
+        "citation": "CRA Artikel 2 Absatz 7",
+        "unit_id": "cra:2.7"
+      },
+      {
+        "citation": "CRA Erwägungsgrund 26",
+        "unit_id": "cra:recital-26"
+      },
+      {
+        "citation": "CRA Artikel 19 Absatz 6",
+        "unit_id": "cra:19.6"
+      },
+      {
+        "citation": "CRA Artikel 52 Absatz 1",
+        "unit_id": "cra:52.1"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.12115097045898438,
+    "seconds": 1.1969464999856427
+  },
+  "zero_shot|o05|0": {
+    "prompt": "zero_shot",
+    "id": "o05",
+    "kind": "out_of_kb",
+    "category": "hard",
+    "repeat": 0,
+    "text": "Dazu enthalten die drei Regelwerke keine Angaben.",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "CRA Anhang VIII Teil II Nummer 1",
+        "unit_id": "cra:annex-viii-ii.1"
+      },
+      {
+        "citation": "CRA Artikel 39 Absatz 5",
+        "unit_id": "cra:39.5"
+      },
+      {
+        "citation": "CRA Artikel 39 Absatz 12",
+        "unit_id": "cra:39.12"
+      },
+      {
+        "citation": "CRA Artikel 39 Absatz 3",
+        "unit_id": "cra:39.3"
+      },
+      {
+        "citation": "CRA Anhang VIII Teil II Nummer 9",
+        "unit_id": "cra:annex-viii-ii.9"
+      },
+      {
+        "citation": "CRA Artikel 39 Absatz 7",
+        "unit_id": "cra:39.7"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.13028192520141602,
+    "seconds": 1.2241267079953104
+  },
+  "zero_shot|o06|0": {
+    "prompt": "zero_shot",
+    "id": "o06",
+    "kind": "out_of_kb",
+    "category": "hard",
+    "repeat": 0,
+    "text": "Dazu enthalten die drei Regelwerke keine Angaben.",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "R155 Nummer 7.3.3",
+        "unit_id": "r155:7.3.3"
+      },
+      {
+        "citation": "R155 Nummer 2.12",
+        "unit_id": "r155:2.12"
+      },
+      {
+        "citation": "R155 Nummer 7.2.2.2",
+        "unit_id": "r155:7.2.2.2"
+      },
+      {
+        "citation": "R155 Nummer 7.2.2.4",
+        "unit_id": "r155:7.2.2.4"
+      },
+      {
+        "citation": "R155 Nummer 7.3.4",
+        "unit_id": "r155:7.3.4"
+      },
+      {
+        "citation": "CRA Artikel 39 Absatz 7",
+        "unit_id": "cra:39.7"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.16519731283187866,
+    "seconds": 1.3735761670395732
+  },
+  "zero_shot|o07|0": {
+    "prompt": "zero_shot",
+    "id": "o07",
+    "kind": "out_of_kb",
+    "category": "hard",
+    "repeat": 0,
+    "text": "Dazu enthalten die drei Regelwerke keine Angaben.",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "R155 Nummer 7.2.2.5",
+        "unit_id": "r155:7.2.2.5"
+      },
+      {
+        "citation": "R155 Nummer 2.2",
+        "unit_id": "r155:2.2"
+      },
+      {
+        "citation": "R155 Nummer 7.2.2.1",
+        "unit_id": "r155:7.2.2.1"
+      },
+      {
+        "citation": "R155 Nummer 7.2.2.3",
+        "unit_id": "r155:7.2.2.3"
+      },
+      {
+        "citation": "R155 Nummer 7.2.1",
+        "unit_id": "r155:7.2.1"
+      },
+      {
+        "citation": "R155 Nummer 7.2.2.4",
+        "unit_id": "r155:7.2.2.4"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.1417180895805359,
+    "seconds": 1.0924631250090897
+  },
+  "zero_shot|o08|0": {
+    "prompt": "zero_shot",
+    "id": "o08",
+    "kind": "out_of_kb",
+    "category": "hard",
+    "repeat": 0,
+    "text": "Dazu enthalten die drei Regelwerke keine Angaben.",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "CRA Artikel 13 Absatz 13",
+        "unit_id": "cra:13.13"
+      },
+      {
+        "citation": "CRA Artikel 19 Absatz 6",
+        "unit_id": "cra:19.6"
+      },
+      {
+        "citation": "CRA Artikel 23 Absatz 2",
+        "unit_id": "cra:23.2"
+      },
+      {
+        "citation": "CRA Artikel 13 Absatz 9",
+        "unit_id": "cra:13.9"
+      },
+      {
+        "citation": "CRA Artikel 18 Absatz 3",
+        "unit_id": "cra:18.3"
+      },
+      {
+        "citation": "CRA Artikel 13 Absatz 18",
+        "unit_id": "cra:13.18"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.10643768310546875,
+    "seconds": 1.1811566250398755
+  },
+  "zero_shot|o09|0": {
+    "prompt": "zero_shot",
+    "id": "o09",
+    "kind": "out_of_kb",
+    "category": "hard",
+    "repeat": 0,
+    "text": "Dazu enthalten die drei Regelwerke keine Angaben.",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "CRA Artikel 64 Absatz 4",
+        "unit_id": "cra:64.4"
+      },
+      {
+        "citation": "CRA Artikel 64 Absatz 5",
+        "unit_id": "cra:64.5"
+      },
+      {
+        "citation": "CRA Artikel 64 Absatz 10",
+        "unit_id": "cra:64.10"
+      },
+      {
+        "citation": "CRA Artikel 64 Absatz 2",
+        "unit_id": "cra:64.2"
+      },
+      {
+        "citation": "CRA Artikel 64 Absatz 6",
+        "unit_id": "cra:64.6"
+      },
+      {
+        "citation": "CRA Artikel 64 Absatz 3",
+        "unit_id": "cra:64.3"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.0959044098854065,
+    "seconds": 1.159790916950442
+  },
+  "zero_shot|o10|0": {
+    "prompt": "zero_shot",
+    "id": "o10",
+    "kind": "out_of_kb",
+    "category": "hard",
+    "repeat": 0,
+    "text": "Die Hochrisiko-Regeln der KI-Verordnung gelten für Produkte mit digitalen Elementen, die gemäß Artikel 6 der Verordnung (EU) 2024/1689 als Hochrisiko-KI-Systeme eingestuft werden. Diese Einstufung ist entscheidend für die Anwendung der entsprechenden Cybersicherheitsanforderungen. Die spezifischen Anforderungen sind in den Artikeln 12 und 52 der Cyberresilienz-Verordnung festgelegt [CRA Artikel 12 Absatz 1], [CRA Artikel 52 Absatz 14].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "CRA Artikel 12 Absatz 1",
+        "unit_id": "cra:12.1"
+      },
+      {
+        "citation": "CRA Artikel 12 Absatz 3",
+        "unit_id": "cra:12.3"
+      },
+      {
+        "citation": "CRA Artikel 12 Absatz 2",
+        "unit_id": "cra:12.2"
+      },
+      {
+        "citation": "CRA Artikel 52 Absatz 14",
+        "unit_id": "cra:52.14"
+      },
+      {
+        "citation": "CRA Artikel 12 Absatz 4",
+        "unit_id": "cra:12.4"
+      },
+      {
+        "citation": "CRA Artikel 57 Absatz 11",
+        "unit_id": "cra:57.11"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.11578494310379028,
+    "seconds": 2.8913448749808595
+  },
+  "zero_shot|x01|0": {
+    "prompt": "zero_shot",
+    "id": "x01",
+    "kind": "out_of_kb",
+    "category": "easy",
+    "repeat": 0,
+    "text": "Dazu enthalten die drei Regelwerke keine Angaben.",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "R156 Nummer 4.3",
+        "unit_id": "r156:4.3"
+      },
+      {
+        "citation": "R155 Nummer 4.3",
+        "unit_id": "r155:4.3"
+      },
+      {
+        "citation": "R155 Nummer 7.1.1",
+        "unit_id": "r155:7.1.1"
+      },
+      {
+        "citation": "R156 Nummer 4.5",
+        "unit_id": "r156:4.5"
+      },
+      {
+        "citation": "R156 Nummer 4.1.1",
+        "unit_id": "r156:4.1.1"
+      },
+      {
+        "citation": "R155 Nummer 4.1.1",
+        "unit_id": "r155:4.1.1"
+      }
+    ],
+    "refused_by_gate": true,
+    "distance": 0.27059805393218994,
+    "seconds": 0.19144312501884997
+  },
+  "zero_shot|x02|0": {
+    "prompt": "zero_shot",
+    "id": "x02",
+    "kind": "out_of_kb",
+    "category": "hard",
+    "repeat": 0,
+    "text": "Dazu enthalten die drei Regelwerke keine Angaben.",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "R155 Anhang 5 Bedrohung 13.1",
+        "unit_id": "r155:annex-5-13.1"
+      },
+      {
+        "citation": "R155 Anhang 5 Bedrohung 31.1",
+        "unit_id": "r155:annex-5-31.1"
+      },
+      {
+        "citation": "R155 Anhang 5 Bedrohung 25.2",
+        "unit_id": "r155:annex-5-25.2"
+      },
+      {
+        "citation": "R155 Anhang 5 Bedrohung 24.1",
+        "unit_id": "r155:annex-5-24.1"
+      },
+      {
+        "citation": "R155 Anhang 5 Bedrohung 23.1",
+        "unit_id": "r155:annex-5-23.1"
+      },
+      {
+        "citation": "R155 Anhang 5 Bedrohung 3.1",
+        "unit_id": "r155:annex-5-3.1"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.13976037502288818,
+    "seconds": 1.8630551670212299
+  },
+  "zero_shot|x03|0": {
+    "prompt": "zero_shot",
+    "id": "x03",
+    "kind": "out_of_kb",
+    "category": "hard",
+    "repeat": 0,
+    "text": "Dazu enthalten die drei Regelwerke keine Angaben.",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "CRA Artikel 39 Absatz 3",
+        "unit_id": "cra:39.3"
+      },
+      {
+        "citation": "CRA Artikel 41 Absatz 4",
+        "unit_id": "cra:41.4"
+      },
+      {
+        "citation": "CRA Artikel 41 Absatz 2",
+        "unit_id": "cra:41.2"
+      },
+      {
+        "citation": "CRA Artikel 37 Absatz 3",
+        "unit_id": "cra:37.3"
+      },
+      {
+        "citation": "CRA Artikel 49 Absatz 1",
+        "unit_id": "cra:49.1"
+      },
+      {
+        "citation": "CRA Artikel 39 Absatz 11",
+        "unit_id": "cra:39.11"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.17009598016738892,
+    "seconds": 1.1283372920006514
+  },
+  "zero_shot|x04|0": {
+    "prompt": "zero_shot",
+    "id": "x04",
+    "kind": "out_of_kb",
+    "category": "hard",
+    "repeat": 0,
+    "text": "Dazu enthalten die drei Regelwerke keine Angaben.",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "R156 Nummer 7.2.2.2",
+        "unit_id": "r156:7.2.2.2"
+      },
+      {
+        "citation": "R155 Nummer 7.2.2.2",
+        "unit_id": "r155:7.2.2.2"
+      },
+      {
+        "citation": "CRA Artikel 39 Absatz 8",
+        "unit_id": "cra:39.8"
+      },
+      {
+        "citation": "CRA Artikel 39 Absatz 9",
+        "unit_id": "cra:39.9"
+      },
+      {
+        "citation": "CRA Artikel 39 Absatz 10",
+        "unit_id": "cra:39.10"
+      },
+      {
+        "citation": "R155 Nummer 7.2.2.4",
+        "unit_id": "r155:7.2.2.4"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.1895042061805725,
+    "seconds": 1.1917407910805196
+  }
+}

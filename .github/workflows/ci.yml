@@ -13,7 +13,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install the packages the tests need (no embedding model or database)
-        run: pip install langchain-core langchain-text-splitters "pypdf>=7.0.1,<7.1" beautifulsoup4 lxml fastapi uvicorn httpx pytest ruff
+        run: pip install langchain-core langchain-text-splitters langchain-openai python-dotenv pdfplumber beautifulsoup4 lxml fastapi uvicorn httpx pytest ruff
       - name: Lint
         run: ruff check .
       - name: Test

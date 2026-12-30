@@ -3,61 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EIR assistant</title>
-<meta name="description" content="Ask about the information requirements of Spreeblick Office Campus, a fictional building project. Answers link to the text they cite.">
-<meta name="theme-color" content="#000000">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ADD83D' d='M0 0h16v16H0z'/%3E%3C/svg%3E">
-<link rel="preload" href="/web/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+<title>Scope</title>
+<meta name="description" content="Which EU cybersecurity rules apply to your product? Ask three laws in plain words and get the paragraph that answers.">
+<meta name="theme-color" content="#0d1216">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%238BB6C1' d='M0 0h16v16H0z'/%3E%3C/svg%3E">
+<link rel="preload" href="/web/fonts/libre-bodoni.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/web/app.css">
 </head>
 <body data-view="home">
 
-<a class="skip" href="#question">Skip to the question</a>
+<a class="skip" href="#question" data-word="skip">Skip to the question</a>
 
 <main>
   <div class="stage" id="ask">
-    <section class="talk" aria-label="Ask a question">
+    <section class="talk" aria-label="Ask a question" data-label="askSection">
       <header class="bar">
-        <h1 class="wordmark"><a href="/" data-home aria-label="EIR assistant, start page">EIR</a></h1>
-        <nav class="nav" aria-label="Main">
-          <a href="#requirements" data-section="Purpose and Scope">Requirements</a>
-          <a href="#requirements" data-section="Guide">Guide</a>
+        <h1 class="wordmark"><a href="/" data-home aria-label="Scope, start page" data-label="start">Scope</a></h1>
+        <nav class="nav" aria-label="Main" data-label="navigation">
+          <a href="#laws" data-section="What is covered" data-word="products">Products</a>
+          <a href="#laws" data-section="Vehicle cybersecurity" data-word="vehicles">Vehicles</a>
+          <span class="langs"><a href="?" data-lang="en" lang="en" hreflang="en" aria-label="English">EN</a><a href="?lang=de" data-lang="de" lang="de" hreflang="de" aria-label="Deutsch">DE</a></span>
         </nav>
       </header>
 
       <div class="reply" id="reply" aria-live="polite"></div>
 
       <form class="ask" id="ask-form">
-        <p class="lead">EIR stands for Employer’s Information Requirements: the client’s rules for what information a building team must hand over, how, and by when. Ask about the EIR for Spreeblick Office Campus, a fictional project.</p>
-        <label for="question">Your question</label>
+        <p class="lead" data-word="lead">Which EU cybersecurity rules apply to your product? Ask in your own words and get the paragraph that answers.</p>
+        <label for="question" data-word="yourQuestion">Your question</label>
         <div class="ask-line">
           <textarea id="question" name="question" rows="1" maxlength="400" required
-            placeholder="Can I send models by email?" enterkeyhint="send" autocomplete="off"></textarea>
-          <button type="submit" id="submit">Ask</button>
+            placeholder="Does this apply to cars?" enterkeyhint="send" autocomplete="off"></textarea>
+          <button type="submit" id="submit" data-word="ask">Ask</button>
         </div>
-        <ul class="tries" id="tries" aria-label="Questions to try"></ul>
+        <ul class="tries" id="tries" aria-label="Questions to try" data-label="tries"></ul>
       </form>
     </section>
 
-    <aside class="source" id="source" aria-label="Source"></aside>
+    <aside class="source" id="source" aria-label="Source" data-label="sourceSection"></aside>
   </div>
 
-  <section class="library" id="requirements" aria-labelledby="library-title">
+  <section class="library" id="laws" aria-labelledby="library-title">
     <div class="index">
-      <h2 id="library-title">Documents</h2>
+      <h2 id="library-title" data-word="laws">The laws</h2>
       <div class="find">
-        <label for="find">Find a word</label>
-        <input id="find" type="search" autocomplete="off" spellcheck="false" placeholder="IFC, email, naming">
+        <label for="find" data-word="find">Find a word</label>
+        <input id="find" type="search" autocomplete="off" spellcheck="false" placeholder="firewall, 24 hours, CE">
       </div>
-      <ul class="chapters" id="chapters" aria-label="Chapters"></ul>
+      <ul class="chapters" id="chapters" aria-label="Chapters" data-label="chaptersLabel"></ul>
     </div>
     <div class="chapter" id="chapter" aria-live="polite"></div>
   </section>
 </main>
 
 <footer class="foot">
-  <p>Spreeblick Office Campus is a fictional project. Its documents were written for this demonstration.</p>
-  <a href="#ask">Ask a question</a>
+  <p id="legal">Not legal advice. Law texts © European Union, <a class="plain" href="https://eur-lex.europa.eu">eur-lex.europa.eu</a>. Only the Official Journal is authentic.</p>
+  <a href="#ask" data-word="askLink">Ask a question</a>
 </footer>
 
 <noscript><p class="noscript">This page needs JavaScript to answer questions.</p></noscript>

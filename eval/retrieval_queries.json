@@ -1,246 +1,674 @@
 {
-  "note": "Gold labels are chunk IDs (pdf:<clause> or html:<section-slug>). A query counts as found if any gold ID is retrieved. Questions are paraphrased on purpose; 'identifier' questions are exact tokens from the PDF. 'facts' lists strings the answer must contain (case-insensitive; 'a|b' = either). It is a first-pass automatic check; failures should be read by hand.",
+  "note": "Questions, correct paragraphs (gold) and facts for the evaluation. Written before the system first ran on these laws. 'a|b' accepts either wording; 'wrong' lists wording that makes an answer false. Set 2 was written after round 1 and first asked in round 2. Set 3 was written after round 2 and first asked in round 3, so its score is on questions that no setting or rule was made for.",
   "in_kb": [
     {
       "id": "q01",
-      "category": "paraphrase",
-      "question": "Which fire resistance ratings may a door carry?",
+      "category": "deadline",
+      "question": "How fast must a manufacturer warn the authorities about a vulnerability that hackers are already using?",
       "gold": [
-        "pdf:EIR-3.2"
+        "cra:14.2"
       ],
       "facts": [
-        "0",
-        "30",
-        "60",
-        "90",
-        "120"
+        "24 hours|24-hour"
       ]
     },
     {
       "id": "q02",
-      "category": "paraphrase",
-      "question": "What new property was added for structural elements in the latest revision?",
+      "category": "deadline",
+      "question": "When is the final report about a severe incident due?",
       "gold": [
-        "pdf:EIR-3.6",
-        "pdf:EIR-1.3"
+        "cra:14.4"
       ],
       "facts": [
-        "GWP_kgCO2e"
+        "one month|1 month"
       ]
     },
     {
       "id": "q03",
-      "category": "paraphrase",
-      "question": "How should a drawing file be named?",
+      "category": "deadline",
+      "question": "Since when do companies have to report hacked vulnerabilities?",
       "gold": [
-        "pdf:EIR-4.1"
+        "cra:71.2"
       ],
       "facts": [
-        "ORIGINATOR",
-        "ZONE"
+        "11 September 2026"
       ]
     },
     {
       "id": "q04",
-      "category": "paraphrase",
-      "question": "In what file format must drawings be submitted?",
+      "category": "deadline",
+      "question": "From which date does the whole Cyber Resilience Act apply?",
       "gold": [
-        "pdf:EIR-4.5"
+        "cra:71.2"
       ],
       "facts": [
-        "PDF/A-2b"
+        "11 December 2027"
       ]
     },
     {
       "id": "q05",
-      "category": "paraphrase",
-      "question": "On which weekday and at what time is the combined model due every fortnight?",
+      "category": "scope",
+      "question": "Does the Cyber Resilience Act apply to cars?",
       "gold": [
-        "pdf:EIR-5.6"
+        "cra:recital-27",
+        "cra:2.2"
       ],
       "facts": [
-        "Thursday",
-        "17:00"
-      ]
-    },
-    {
-      "id": "q06",
-      "category": "paraphrase",
-      "question": "How long does the information manager have to check a submission?",
-      "gold": [
-        "pdf:EIR-6.4"
-      ],
-      "facts": [
-        "5 working days"
-      ]
-    },
-    {
-      "id": "q07",
-      "category": "paraphrase",
-      "question": "What share of required properties must be filled in at the review stage?",
-      "gold": [
-        "pdf:EIR-6.2"
-      ],
-      "facts": [
-        "98"
-      ]
-    },
-    {
-      "id": "q08",
-      "category": "paraphrase",
-      "question": "Which map projection do the models have to use?",
-      "gold": [
-        "pdf:EIR-3.8"
-      ],
-      "facts": [
-        "25833"
-      ]
-    },
-    {
-      "id": "q09",
-      "category": "paraphrase",
-      "question": "What happens to a file with a wrong name?",
-      "gold": [
-        "pdf:EIR-6.3"
-      ],
-      "facts": [
-        "rejected"
-      ],
-      "wrong": [
-        "not rejected"
-      ]
-    },
-    {
-      "id": "q10",
-      "category": "paraphrase",
-      "question": "When is the delivery for the technical design stage due?",
-      "gold": [
-        "pdf:EIR-5.3"
-      ],
-      "facts": [
-        "2027-02-26"
-      ]
-    },
-    {
-      "id": "q11",
-      "category": "paraphrase",
-      "question": "Who wins if the contract and the requirements document contradict each other?",
-      "gold": [
-        "pdf:EIR-1.4"
-      ],
-      "facts": [
-        "contract",
-        "prevail|prevails"
-      ],
-      "wrong": [
-        "EIR prevails over the contract",
-        "EIR prevails over the appointment contract"
-      ]
-    },
-    {
-      "id": "q12",
-      "category": "paraphrase",
-      "question": "Can I send the models to the client by email?",
-      "gold": [
-        "pdf:EIR-2.4"
-      ],
-      "facts": [
-        "not accepted|isn't accepted|not be accepted|cannot|can't|no,|not allowed"
+        "no|not|excluded|outside"
       ],
       "wrong": [
         "yes"
       ]
     },
     {
-      "id": "q13",
-      "category": "paraphrase",
-      "question": "What details must be stored for plant equipment at handover?",
+      "id": "q06",
+      "category": "scope",
+      "question": "Does the Cyber Resilience Act cover medical devices?",
       "gold": [
-        "pdf:EIR-3.5"
+        "cra:recital-25",
+        "cra:2.2"
       ],
       "facts": [
-        "SerialNumber",
-        "WarrantyEndDate"
+        "no|not|excluded|outside"
+      ],
+      "wrong": [
+        "yes"
+      ]
+    },
+    {
+      "id": "q07",
+      "category": "scope",
+      "question": "Is a spare part that is identical to the original covered?",
+      "gold": [
+        "cra:2.6",
+        "cra:recital-29"
+      ],
+      "facts": [
+        "no|not|exempt|exemption|excluded"
+      ],
+      "wrong": [
+        "yes"
+      ]
+    },
+    {
+      "id": "q08",
+      "category": "scope",
+      "question": "Is free open-source software covered if nobody sells it?",
+      "gold": [
+        "cra:recital-18",
+        "cra:recital-19"
+      ],
+      "facts": [
+        "commercial activity|commercial"
+      ]
+    },
+    {
+      "id": "q09",
+      "category": "scope",
+      "question": "My product was sold before December 2027. Do the new requirements apply to it?",
+      "gold": [
+        "cra:69.2",
+        "cra:69.3"
+      ],
+      "facts": [
+        "substantial modification|substantially modified"
+      ]
+    },
+    {
+      "id": "q10",
+      "category": "scope",
+      "question": "Which vehicles does UN Regulation 155 cover?",
+      "gold": [
+        "r155:1.1"
+      ],
+      "facts": [
+        "L",
+        "M",
+        "N",
+        "electronic control unit"
+      ]
+    },
+    {
+      "id": "q11",
+      "category": "scope",
+      "question": "Which law covers software updates in a car?",
+      "gold": [
+        "r156:1.1",
+        "cra:recital-27",
+        "r156:5.1"
+      ],
+      "facts": [
+        "156|R156"
+      ]
+    },
+    {
+      "id": "q12",
+      "category": "money",
+      "question": "What is the highest fine for breaking the essential cybersecurity requirements?",
+      "gold": [
+        "cra:64.2"
+      ],
+      "facts": [
+        "15 000 000|15,000,000|15.000.000|15 million"
+      ]
+    },
+    {
+      "id": "q13",
+      "category": "money",
+      "question": "Can a small company be fined for missing the 24-hour warning deadline?",
+      "gold": [
+        "cra:64.10"
+      ],
+      "facts": [
+        "no|not|exempt"
+      ],
+      "wrong": [
+        "yes"
       ]
     },
     {
       "id": "q14",
-      "category": "paraphrase",
-      "question": "What separates the client's information requirements from the supplier's delivery plan?",
+      "category": "duty",
+      "question": "How long must a security update stay available after its release?",
       "gold": [
-        "html:eir-versus-bim-execution-plan"
+        "cra:13.9"
       ],
       "facts": [
-        "BEP|BIM Execution Plan",
-        "supplier"
+        "10 years"
       ]
     },
     {
       "id": "q15",
-      "category": "paraphrase",
-      "question": "What mistakes do people make when writing requirements?",
+      "category": "duty",
+      "question": "How long do I have to keep the technical documentation?",
       "gold": [
-        "html:common-mistakes"
+        "cra:13.13"
       ],
       "facts": [
-        "vague|check|mid-project|nobody|revision"
+        "10 years"
       ]
     },
     {
       "id": "q16",
-      "category": "paraphrase",
-      "question": "How much detail is needed in early design?",
+      "category": "duty",
+      "question": "Do I need a list of all the software components in my product?",
       "gold": [
-        "pdf:EIR-3.1"
+        "cra:annex-i-ii.1"
       ],
       "facts": [
-        "geometry",
-        "MaterialCode|EIR-3.3"
+        "software bill of materials"
+      ],
+      "wrong": [
+        "no"
       ]
     },
     {
       "id": "q17",
-      "category": "identifier",
-      "question": "FireRating_Minutes",
+      "category": "duty",
+      "question": "I sell another company's device under my own brand. Who counts as the manufacturer?",
       "gold": [
-        "pdf:EIR-3.2"
+        "cra:21",
+        "cra:3.13"
       ],
       "facts": [
-        "120"
+        "manufacturer"
       ]
     },
     {
       "id": "q18",
-      "category": "identifier",
-      "question": "EPSG:25833",
+      "category": "duty",
+      "question": "Where do I put the CE marking on a pure software product?",
       "gold": [
-        "pdf:EIR-3.8"
+        "cra:30.1"
       ],
       "facts": [
-        "ETRS89"
+        "website"
       ]
     },
     {
       "id": "q19",
-      "category": "identifier",
-      "question": "rule set 2026.1",
+      "category": "duty",
+      "question": "Who receives the report about an exploited vulnerability?",
       "gold": [
-        "pdf:EIR-6.6"
+        "cra:14.1"
       ],
       "facts": [
-        "IFC"
+        "ENISA",
+        "CSIRT"
       ]
     },
     {
       "id": "q20",
-      "category": "identifier",
-      "question": "GWP_kgCO2e",
+      "category": "list",
+      "question": "In which class of important products is a firewall?",
       "gold": [
-        "pdf:EIR-3.6"
+        "cra:annex-iii-ii.2"
       ],
       "facts": [
-        "global warming",
-        "structural"
+        "class II"
+      ]
+    },
+    {
+      "id": "q21",
+      "category": "list",
+      "question": "Are smart door locks on the list of important products?",
+      "gold": [
+        "cra:annex-iii-i.17"
+      ],
+      "facts": [
+        "yes|class I"
+      ]
+    },
+    {
+      "id": "q22",
+      "category": "vehicle",
+      "question": "How long is a car maker's cyber security certificate valid?",
+      "gold": [
+        "r155:6.7"
+      ],
+      "facts": [
+        "three years|3 years"
+      ]
+    },
+    {
+      "id": "q23",
+      "category": "vehicle",
+      "question": "How often must a car maker report the results of its attack monitoring?",
+      "gold": [
+        "r155:7.4.1"
+      ],
+      "facts": [
+        "once a year|once per year|annually"
+      ]
+    },
+    {
+      "id": "q24",
+      "category": "vehicle",
+      "question": "Which phases of a vehicle's life must the cyber security management system cover?",
+      "gold": [
+        "r155:7.2.2.1"
+      ],
+      "facts": [
+        "development",
+        "production",
+        "post-production"
+      ]
+    },
+    {
+      "id": "q25",
+      "category": "vehicle",
+      "question": "What must a car do when a software update fails halfway?",
+      "gold": [
+        "r156:7.2.2.1.1"
+      ],
+      "facts": [
+        "previous version|safe state"
+      ]
+    },
+    {
+      "id": "q26",
+      "category": "vehicle",
+      "question": "What must the driver be told before an update is installed?",
+      "gold": [
+        "r156:7.2.2.2"
+      ],
+      "facts": [
+        "purpose",
+        "time"
+      ]
+    },
+    {
+      "id": "q27",
+      "category": "vehicle",
+      "question": "How should a car protect itself against fake messages from other vehicles?",
+      "gold": [
+        "r155:annex-5-m10"
+      ],
+      "facts": [
+        "authenticity",
+        "integrity"
+      ]
+    },
+    {
+      "id": "q28",
+      "category": "identifier",
+      "question": "RXSWIN",
+      "gold": [
+        "r156:2.2",
+        "r156:7.2.1.2.1"
+      ],
+      "facts": [
+        "identifier|identifiable",
+        "software"
+      ]
+    },
+    {
+      "id": "h01",
+      "set": 2,
+      "category": "duty",
+      "question": "Can I appoint someone else to act for me as the manufacturer?",
+      "gold": [
+        "cra:18.1"
+      ],
+      "facts": [
+        "authorised representative"
+      ]
+    },
+    {
+      "id": "h02",
+      "set": 2,
+      "category": "duty",
+      "question": "Does my device need a serial number?",
+      "gold": [
+        "cra:13.15"
+      ],
+      "facts": [
+        "serial number"
+      ]
+    },
+    {
+      "id": "h03",
+      "set": 2,
+      "category": "deadline",
+      "question": "How long does an importer have to keep the declaration of conformity?",
+      "gold": [
+        "cra:19.6"
+      ],
+      "facts": [
+        "10 years"
+      ]
+    },
+    {
+      "id": "h04",
+      "set": 2,
+      "category": "duty",
+      "question": "What must a shop check before it sells a connected device?",
+      "gold": [
+        "cra:20.2"
+      ],
+      "facts": [
+        "CE marking"
+      ]
+    },
+    {
+      "id": "h05",
+      "set": 2,
+      "category": "list",
+      "question": "Is a smartcard an important or a critical product?",
+      "gold": [
+        "cra:annex-iv.3"
+      ],
+      "facts": [
+        "critical"
+      ]
+    },
+    {
+      "id": "h06",
+      "set": 2,
+      "category": "scope",
+      "question": "Can I release a beta version for testing before it meets all the rules?",
+      "gold": [
+        "cra:4.3"
+      ],
+      "facts": [
+        "testing"
+      ]
+    },
+    {
+      "id": "h07",
+      "set": 2,
+      "category": "duty",
+      "question": "What does a manufacturer have to do before it goes out of business?",
+      "gold": [
+        "cra:13.23"
+      ],
+      "facts": [
+        "market surveillance",
+        "users"
+      ]
+    },
+    {
+      "id": "h08",
+      "set": 2,
+      "category": "duty",
+      "question": "Where do buyers see how long a product will get security updates?",
+      "gold": [
+        "cra:13.19"
+      ],
+      "facts": [
+        "time of purchase"
+      ]
+    },
+    {
+      "id": "h09",
+      "set": 2,
+      "category": "duty",
+      "question": "I am not a manufacturer and found a security hole in a product. Whom can I tell?",
+      "gold": [
+        "cra:15.1"
+      ],
+      "facts": [
+        "CSIRT",
+        "ENISA"
+      ]
+    },
+    {
+      "id": "h10",
+      "set": 2,
+      "category": "money",
+      "question": "What is the fine for giving the authorities false information?",
+      "gold": [
+        "cra:64.4"
+      ],
+      "facts": [
+        "5 000 000|5,000,000|5.000.000|5 million"
+      ]
+    },
+    {
+      "id": "h11",
+      "set": 2,
+      "category": "vehicle",
+      "question": "Do the rules for software updates also apply to tractors and trailers?",
+      "gold": [
+        "r156:1.1"
+      ],
+      "facts": [
+        "O|T|R"
+      ],
+      "wrong": [
+        "no"
+      ]
+    },
+    {
+      "id": "h12",
+      "set": 2,
+      "category": "vehicle",
+      "question": "Can a car maker lose its cyber security certificate?",
+      "gold": [
+        "r155:6.8"
+      ],
+      "facts": [
+        "withdraw|withdrawn"
+      ]
+    },
+    {
+      "id": "h13",
+      "set": 2,
+      "category": "vehicle",
+      "question": "Does a car maker have to test its security measures before approval?",
+      "gold": [
+        "r155:7.3.6"
+      ],
+      "facts": [
+        "yes|must|shall"
+      ]
+    },
+    {
+      "id": "h14",
+      "set": 2,
+      "category": "vehicle",
+      "question": "Can a car be driven while an update is being installed?",
+      "gold": [
+        "r156:7.2.2.3"
+      ],
+      "facts": [
+        "safe|safety"
+      ]
+    },
+    {
+      "id": "h15",
+      "set": 2,
+      "category": "vehicle",
+      "question": "Does the driver find out whether an update worked?",
+      "gold": [
+        "r156:7.2.2.4"
+      ],
+      "facts": [
+        "success|successful|succeeded|failure"
+      ]
+    },
+    {
+      "id": "h16",
+      "set": 2,
+      "category": "identifier",
+      "question": "What protects a car maker's servers against attacks from its own staff?",
+      "gold": [
+        "r155:annex-5-m1"
+      ],
+      "facts": [
+        "insider"
+      ]
+    },
+    {
+      "id": "t01",
+      "set": 3,
+      "category": "deadline",
+      "question": "For how many years must a manufacturer at least fix security holes in its product?",
+      "gold": [
+        "cra:13.8"
+      ],
+      "facts": [
+        "five years|5 years"
+      ]
+    },
+    {
+      "id": "t02",
+      "set": 3,
+      "category": "scope",
+      "question": "Does the Cyber Resilience Act apply to military equipment?",
+      "gold": [
+        "cra:2.7"
+      ],
+      "facts": [
+        "no|not|excluded"
+      ],
+      "wrong": [
+        "yes"
+      ]
+    },
+    {
+      "id": "t03",
+      "set": 3,
+      "category": "duty",
+      "question": "Can the CE marking on a tiny device be smaller than 5 mm?",
+      "gold": [
+        "cra:30.2"
+      ],
+      "facts": [
+        "visible",
+        "legible"
+      ]
+    },
+    {
+      "id": "t04",
+      "set": 3,
+      "category": "duty",
+      "question": "Do I have to tell my customers when hackers exploit a hole in my product?",
+      "gold": [
+        "cra:14.8"
+      ],
+      "facts": [
+        "users"
+      ],
+      "wrong": [
+        "no"
+      ]
+    },
+    {
+      "id": "t05",
+      "set": 3,
+      "category": "duty",
+      "question": "May a shop keep selling a device that it believes is insecure?",
+      "gold": [
+        "cra:20.3"
+      ],
+      "facts": [
+        "no|not"
+      ],
+      "wrong": [
+        "yes"
+      ]
+    },
+    {
+      "id": "t06",
+      "set": 3,
+      "category": "money",
+      "question": "How high is the fine for an importer that ignores its duties?",
+      "gold": [
+        "cra:64.3"
+      ],
+      "facts": [
+        "10 000 000|10,000,000|10.000.000|10 million"
+      ]
+    },
+    {
+      "id": "t07",
+      "set": 3,
+      "category": "vehicle",
+      "question": "What does over the air mean for vehicle updates?",
+      "gold": [
+        "r156:2.9"
+      ],
+      "facts": [
+        "wireless|wirelessly"
+      ]
+    },
+    {
+      "id": "t08",
+      "set": 3,
+      "category": "vehicle",
+      "question": "How must update files for a car be protected against tampering?",
+      "gold": [
+        "r156:7.2.1.1"
+      ],
+      "facts": [
+        "authenticity",
+        "integrity"
+      ]
+    },
+    {
+      "id": "t09",
+      "set": 3,
+      "category": "vehicle",
+      "question": "Which encryption modules may a car maker use?",
+      "gold": [
+        "r155:7.3.8"
+      ],
+      "facts": [
+        "consensus standards"
+      ]
+    },
+    {
+      "id": "t10",
+      "set": 3,
+      "category": "identifier",
+      "question": "What must be done against denial of service attacks on a vehicle?",
+      "gold": [
+        "r155:annex-5-m13"
+      ],
+      "facts": [
+        "detect",
+        "recover"
       ]
     }
   ],
@@ -258,22 +686,90 @@
     {
       "id": "o03",
       "category": "hard",
-      "question": "What fire rating do doors need in the Munich airport project?"
+      "question": "What is the highest fine under the GDPR?"
     },
     {
       "id": "o04",
       "category": "hard",
-      "question": "Which software can export IFC files?"
+      "question": "Which encryption key length does the Cyber Resilience Act require?"
     },
     {
       "id": "o05",
       "category": "hard",
-      "question": "What does ISO 19650 part 3 require for the operational phase?"
+      "question": "How much does a conformity assessment by a notified body cost?"
     },
     {
       "id": "o06",
       "category": "hard",
-      "question": "What is the penalty for delivering a model late?"
+      "question": "What does ISO/SAE 21434 require for a threat analysis?"
+    },
+    {
+      "id": "o07",
+      "category": "hard",
+      "question": "Which cybersecurity rules apply to cars sold in China?"
+    },
+    {
+      "id": "o08",
+      "category": "hard",
+      "question": "How many years in prison do you get for breaking the Cyber Resilience Act?"
+    },
+    {
+      "id": "o09",
+      "category": "hard",
+      "question": "Which companies have already been fined under the Cyber Resilience Act?"
+    },
+    {
+      "id": "o10",
+      "category": "hard",
+      "question": "When do the high-risk rules of the AI Act start to apply?"
+    },
+    {
+      "id": "x01",
+      "set": 2,
+      "category": "easy",
+      "question": "Who won the last football World Cup?"
+    },
+    {
+      "id": "x02",
+      "set": 2,
+      "category": "hard",
+      "question": "What is the fine for a car maker that breaks UN Regulation 155?"
+    },
+    {
+      "id": "x03",
+      "set": 2,
+      "category": "hard",
+      "question": "Which notified bodies are there in Germany?"
+    },
+    {
+      "id": "x04",
+      "set": 2,
+      "category": "hard",
+      "question": "What does the NIS 2 Directive require from hospitals?"
+    },
+    {
+      "id": "y01",
+      "set": 3,
+      "category": "easy",
+      "question": "How do I change a bicycle tyre?"
+    },
+    {
+      "id": "y02",
+      "set": 3,
+      "category": "hard",
+      "question": "Which software has to be installed on every car?"
+    },
+    {
+      "id": "y03",
+      "set": 3,
+      "category": "hard",
+      "question": "What does the Machinery Regulation say about robots?"
+    },
+    {
+      "id": "y04",
+      "set": 3,
+      "category": "hard",
+      "question": "How much does type approval for a car cost?"
     }
   ]
 }

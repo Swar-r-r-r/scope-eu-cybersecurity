@@ -1,178 +1,155 @@
-# EIR assistant: cited answers over BIM requirements documents
+# Scope: which EU cybersecurity rules apply to my product?
 
-A retrieval-augmented generation (RAG) system that answers questions about a construction project's Employer's Information Requirements (EIR) and cites the clause each answer comes from. If the documents don't contain the answer, it says so instead of guessing.
+Ask a question in your own words, in English or German. Scope answers from three real laws and shows the paragraph it used. If the laws don't contain the answer, it says so.
 
-The documents are synthetic: a made-up EIR for a fictional project, "Spreeblick Office Campus". ISO 19650 is named as the standard the EIR refers to; none of its text is copied.
+| Law | What it covers |
+| --- | --- |
+| [Cyber Resilience Act](https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng), Regulation (EU) 2024/2847 | Hardware and software sold in the EU that connects to a device or network |
+| [UN Regulation 155](https://eur-lex.europa.eu/eli/reg/2025/5/oj/eng) | Cybersecurity of road vehicles |
+| [UN Regulation 156](https://eur-lex.europa.eu/eli/reg/2021/388/oj/eng) | Software updates in vehicles |
 
-**Try it:** [swar-r-r-r.github.io/eir-assistant](https://swar-r-r-r.github.io/eir-assistant/). The online version replays the answers recorded in the evaluation, so it needs no server or API key. The full app answers new questions.
+Manufacturers have had to report exploited vulnerabilities since 11 September 2026. The whole Cyber Resilience Act applies from 11 December 2027.
 
-![The app: the question and a one-sentence answer on black, the clause it cites in full on green beside it](assets/demo.png)
+**Try it:** [swar-r-r-r.github.io/scope-eu-cybersecurity](https://swar-r-r-r.github.io/scope-eu-cybersecurity/). The online version replays the 144 answers recorded in the evaluation, so it needs no server or API key. The full app answers new questions.
 
-## Why this problem
+![The app: a question and its answer on the left, the paragraph of the law it cites in full on the right](assets/demo.png)
 
-A project's requirements are private and differ from project to project, so a general language model cannot know them. On the 20 test questions the documents can answer, the plain model without retrieval stated the right facts in 13% of its answers, mostly where the question itself gives them away. With retrieval that rises to 95%, with the source cited. The harder part is the opposite case: a question about a project the documents don't cover must be refused, not answered with this project's rules.
+Not legal advice.
 
-## Results at a glance
+## Results
 
-- **Answers:** the best prompt answers 19 of 20 in-scope questions correctly, with the right source cited, and refuses all 6 out-of-scope questions, in three out of three runs. The one miss is a refusal, not a wrong answer.
-- **Retrieval:** hybrid search (similarity plus keyword) puts the correct clause first for 90% of the questions and in the top 3 for 95%. Similarity alone manages 65% and 90%.
-- **Chunking:** one chunk per clause keeps every clause intact. The best size-based setting keeps 97%, but its chunks mix several clauses, which makes citations vague.
-- **Caveat:** several fixes were chosen after studying these same questions, so the numbers are not a held-out result. See [Limitations](#limitations).
+The last question set was written after every setting and rule was fixed, and asked once the system was final. That is the score to look at.
 
-## Three things that went wrong
+| Questions | English | German |
+| --- | --- | --- |
+| **Set 3: 10 unseen questions** | **9 of 10** | **8 of 10** |
+| Set 2: 16 questions, unseen in round 2 only | 11 of 16 | 12 of 16 |
+| Set 1: 28 questions, used to choose settings | 25 of 28 | 25 of 28 |
+| Questions the laws don't answer, refused | 18 of 18 | 18 of 18 |
 
-**"Can I send the models to the client by email?"** failed twice, for different reasons. Similarity search did not retrieve the answering clause (EIR-2.4, which says email is not accepted as a delivery). Keyword search found it immediately, so I added hybrid retrieval that fuses both rankings. The model then still refused, because my prompt said to refuse when the context "does not state" the answer, and the clause is phrased as a rule. A short prompt rule fixed that.
+An answer counts as correct only if it states the required facts, contains no known wrong wording and cites a correct paragraph. Ten questions is a small sample: one answer moves that score by 10 points.
 
-**"What fire rating do doors need in the Munich airport project?"** was answered with the Spreeblick clause by the first version of the prompt, as if the documents covered Munich. That is the failure that matters most in practice: a confident answer about the wrong project. I added a rule limiting answers to the one project the documents cover.
+All 144 final answers were also compared with the law one by one, by the AI assistant. Most answers scored as wrong are refusals, or correct statements that cite a different paragraph than expected. Three are worse: both languages answer "Since when do companies have to report?" with the 24-hour deadline instead of the start date, and the German version says a parts list is not required when it is.
 
-**My evaluation said 100%, and that was wrong.** "How much detail is needed in early design?" was answered from the general guide although a project clause (EIR-3.1) sets the actual requirement, and the scorer accepted it. An adversarial review found this, a contradiction between two clauses, and several ways a wrong answer could pass. I corrected the documents, made the scorer stricter, told the model that project clauses outrank the guide, and measured everything again. The question now fails openly: retrieval does not find EIR-3.1, and the system says it has no answer. I left it that way instead of tuning for one question.
+## What went wrong, and what I did about it
+
+**The first version could not find the right paragraph.** It scored 75% on set 1. "What must a car do when a software update fails halfway?" got no answer, although UN Regulation 156 has a paragraph on exactly that. The search now collects 30 paragraphs, and a second small model reads each one together with the question and keeps the best 6.
+
+**The second version said the Cyber Resilience Act applies to cars.** It does not. The score had gone up to 86%, and only reading the answers showed how bad this one was. Article 2(2) excludes cars, but only through the number of another regulation, so nothing in its text matched the question. That paragraph now carries a short reading note, marked as not being part of the law, and the prompt tells the model to look for exclusions.
+
+**A list was missing.** Building the German version showed it. Both languages must contain the same 723 paragraphs, and while checking that I found that the list of critical products (Annex IV) had been dropped from the English file. A test now compares the two files.
+
+**The language model was about to be switched off.** OpenAI ends `gpt-4o-mini` on 14 January 2027. Round 3 uses its suggested successor, `gpt-6-luna`.
 
 ## How it works
 
 ```
-PDF / HTML
-  -> loaders (pypdf, BeautifulSoup)
-  -> structure-aware chunking (one clause or section per chunk)
-  -> all-MiniLM-L6-v2 embeddings (local)
-  -> ChromaDB (cosine distance, citation metadata)
-  -> search: similarity, MMR, BM25 or hybrid, top-k configurable
-  -> distance gate (refuses clearly off-topic questions)
-  -> prompt (5 strategies) -> gpt-4o-mini, or a local Ollama model
-  -> answer with citations -> web app (FastAPI, plain HTML, CSS and JavaScript)
+EUR-Lex files (HTML, PDF), English and German
+  -> one entry per numbered paragraph, official corrections applied   scripts/prepare_laws.py
+  -> chunks of up to 900 characters, each with law, heading and label  rag/chunking.py
+  -> multilingual embeddings, stored in ChromaDB                       rag/vectorstore.py
+
+Question
+  -> hybrid search: embeddings + BM25 keywords, ranks fused            rag/search.py
+  -> second look at 30 paragraphs by a cross-encoder, best 6 kept      rag/rerank.py
+  -> off-topic questions refused by distance, without a model call     rag/chain.py
+  -> language model gets the whole paragraphs and must cite each claim rag/prompts.py
+  -> page shows the answer beside the paragraph it cites               app.py, web/
 ```
 
-| Source | Type | Content |
+Search models run locally. Only the last step calls an API.
+
+## Measurements
+
+### Three rounds
+
+| | Round 1 | Round 2 | Round 3 |
+| --- | --- | --- | --- |
+| Search | hybrid, English model | hybrid, multilingual model, second look | as round 2 |
+| Language model | gpt-4o-mini | gpt-4o-mini | gpt-6-luna |
+| Prompt | first version | the same | checks exclusions and conditions |
+| Set 1, English / German | 75% / not built | 86% / 86% | 89% / 91% |
+| Set 2, English / German | not written | 63% / 63% | 69% / 75% |
+| Set 3, English / German | not written | not written | 90% / 80% |
+
+Round 3 changed the model, the prompt and the reading note together, so the table does not show which of them helped. Each question was asked three times in round 1, once in round 2 and twice in round 3. All rounds are scored with the final, stricter scorer.
+
+### Search
+
+How often a correct paragraph is among the 6 that the language model gets to read. The setup was chosen by a fixed rule on set 1 only.
+
+| Search setup | Set 1 EN | Set 1 DE | Set 2 EN | Set 2 DE |
+| --- | --- | --- | --- | --- |
+| all-MiniLM-L6-v2 (round 1) | 23 of 28 | English only | 7 of 16 | English only |
+| multilingual-e5-small | 24 | 22 | 9 | 11 |
+| multilingual-e5-small + second look | 24 | 25 | 13 | 11 |
+| multilingual-e5-base | 25 | 22 | 9 | 12 |
+| **multilingual-e5-base + second look** | **26** | **26** | **12** | **12** |
+
+### Prompts
+
+Round 1, set 1, 38 questions asked three times each. "Base" is the language model without the laws.
+
+| Prompt | Correct | Trap questions refused | Same verdict every time | Seconds |
+| --- | --- | --- | --- | --- |
+| zero_shot | 75.0% | 100% | 100% | 1.4 |
+| few_shot | 75.0% | 100% | 100% | 1.3 |
+| tot (tree of thought in one call) | 75.0% | 100% | 100% | 2.3 |
+| zero_shot_basic | 71.4% | 100% | 100% | 1.3 |
+| cot (chain of thought) | 32.1% | 100% | 84.2% | 2.0 |
+| base | facts right in 27.4%, no sources | 0% | 100% | not measured |
+
+Chain of thought scored low mainly because only 44% of its answers cited their sources properly. Longer prompts did not beat the short one, so the app uses `zero_shot`.
+
+### Chunks
+
+| Method | Chunks | Paragraphs kept whole |
 | --- | --- | --- |
-| `data/Spreeblick_EIR_Rev3.pdf` | PDF/A-2b, 3 pages | 34 clauses, EIR-1.1 to EIR-6.7 |
-| `data/bim_eir_guide.html` | HTML | 8 sections, with navigation, sidebar and footer that the loader strips |
+| **By paragraph, up to 900 characters** | 797 | 93.4% |
+| Recursive, 200 characters, 20 overlap | 1,686 | 39.0% |
+| Recursive, 500, 50 | 710 | 80.5% |
+| Recursive, 500, 150 | 761 | 80.5% |
+| Recursive, 1000, 100 | 350 | 94.2% |
 
-After chunking, the store holds 43 chunks: 35 from the PDF (34 clauses plus a front-matter chunk) and 8 from the HTML guide. `data/build_eir.py` regenerates the PDF.
+Recursive 1000/100 keeps slightly more paragraphs whole, but it mixes several paragraphs in one chunk, so a citation would no longer point to one rule.
 
-## Setup
+## Run it
 
-Python 3.11 or newer. Developed on Python 3.14.
+Python 3.11 or newer, developed on 3.14.
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env      # then put your OpenAI key in .env
-python -m rag.ingest      # build the vector store in chroma_db/
+python -m rag.ingest      # first run downloads the search models
 python app.py             # open http://127.0.0.1:7860
 ```
 
-`python -m scripts.build_demo OUT_DIR` builds the static online version. `python -m scripts.lab` opens a second page on port 7861 where search method, prompt, k and distance cut-off can be changed. The app itself uses the best measured setting and shows none of this.
-
-Embeddings run locally. Only answer generation calls a model API.
-
-**Without an OpenAI key:** install [Ollama](https://ollama.com), run `ollama pull llama3.2`, then `pip install langchain-ollama` and set `LLM_PROVIDER=ollama` in `.env`. This path is implemented but I have not tested it end to end.
-
-## Reproducing the measurements
-
-```bash
-python -m scripts.check_chunking       # chunking experiments -> results/chunking_experiments.json
-python -m scripts.check_search         # compare the four search methods, no API calls
-bash scripts/rebuild_and_eval.sh       # rebuild the store and repeat the full evaluation (about 470 model calls)
-python -m pytest                       # unit tests, no API calls, no model download
-```
-
-`run_eval` caches every answer in `results/answer_cache.json`, so it can be stopped and resumed, and a rate limit never costs finished work. `scripts/` holds the other check scripts (`check_loaders`, `check_store`, `check_chain`, `check_one`, `check_misses`).
-
-## Layout
-
-| Path | Purpose |
+| Command | What it does |
 | --- | --- |
-| `data/` | The documents the system answers from, and the script that builds the PDF |
-| `rag/` | Loaders, chunking, vector store, search, prompts, chain, evaluation |
-| `eval/retrieval_queries.json` | 20 in-scope and 6 out-of-scope questions with gold chunk IDs and expected facts |
-| `scripts/` | Scripts that run and measure each stage |
-| `tests/` | Unit tests for loaders, chunking, search, scoring, prompts and the web app |
-| `results/` | Output of the experiments |
-| `app.py`, `web/` | The web app: a small FastAPI server and the page it serves |
-| `scripts/lab.py` | Developer console with every retrieval and prompt setting |
+| `python -m pytest` | 83 tests, no API calls and no model download |
+| `python -m scripts.compare_search` | Compares the search setups and saves the best one, no API calls |
+| `python -m scripts.run_eval --lang de --max-calls 160` | Asks the test questions; answers are cached, so it can stop and resume |
+| `python -m scripts.check_german` | Grammar and wording check of the German page and answers |
+| `python -m scripts.lab` | Second page with every search and prompt setting |
+| `bash scripts/get_laws.sh`, then `python -m scripts.prepare_laws` | Downloads the laws again and rebuilds `data/` |
 
-## Design decisions
+With `LLM_PROVIDER=ollama` in `.env` the app uses a local model instead of OpenAI. I have not tested that path.
 
-**Chunking follows document structure.** The PDF is split at clause boundaries (`EIR-3.2`) and the HTML at `h2` sections. Size-based splitting with `RecursiveCharacterTextSplitter` was tested at four settings and is kept as the baseline.
+## Limits
 
-**Four retrieval methods.** Cosine similarity, maximal marginal relevance (MMR), BM25 keyword search and a hybrid that fuses the similarity and keyword rankings with reciprocal rank fusion. They are compared on hit@1, hit@3, hit@5 and mean reciprocal rank.
+- An AI assistant wrote the test questions. None come from people who work with these laws.
+- Set 2 was used to find problems after round 2, so its round 3 score is no longer an unseen result.
+- Scoring is automatic and strict about the cited paragraph. It can also miss a misleading sentence in an answer that otherwise passes, which is why the answers were read as well.
+- After round 3, one fix let the program recognise law names written out in full inside a citation. No answer was generated again. It changed one of the 20 German set 3 results.
+- Only 8 of the Cyber Resilience Act's recitals are included, the ones that explain its scope. The forms in the annexes of the UN Regulations are left out.
+- One official correction (Article 67, a list number) was available in English only, so the German text still shows the old number.
+- The laws are a snapshot of December 2026. Later changes are not picked up automatically.
 
-**Two layers of "I don't know".** A distance gate (`MAX_DISTANCE = 0.75`) refuses questions whose best match is too far away, before any model call. The prompt also tells the model to answer only from the retrieved text. Keyword and MMR search return no distance, so only the prompt layer applies to them. Hybrid search takes the distance of its closest chunk by similarity, so the gate still works. The gate is weak on its own: it refuses 2 of the 6 out-of-scope test questions, because the hard ones sit at distances of 0.48-0.68, inside the in-scope range of 0.36-0.68. The prompt does most of the work.
+## Sources
 
-**The interface shows the cited source.** An answer sits next to the full text it cites. An answer without a citation is marked as such, and no clause is put beside it. Distances, methods and prompts stay in the developer console. When nothing in the documents answers, no clause is shown.
-
-**Five prompt strategies.** `zero_shot_basic`, `zero_shot` (adds a scope rule, a rule for "can I" questions and priority of project clauses over the guide), `few_shot`, `cot` (chain of thought) and `tot` (tree of thought, approximated in one call).
-
-**Loaders call `pypdf` and `beautifulsoup4` directly.** The `langchain_community` loaders are no longer actively maintained, and they were thin wrappers. The replacement produced identical chunks when it was introduced.
-
-## Results
-
-### Chunking
-
-Share of source units (PDF clauses, HTML sections) that stay whole in one chunk.
-
-| Document | Method | Setting (size/overlap) | Units kept whole |
-| --- | --- | --- | --- |
-| PDF | one chunk per clause | none | 100% |
-| PDF | recursive | 200/20 | 55.9% |
-| PDF | recursive | 500/50 | 85.3% |
-| PDF | recursive | 500/150 | 94.1% |
-| PDF | recursive | 1000/100 | 97.1% |
-| HTML | one chunk per section | none | 100% |
-| HTML | recursive | 200/20 | 0% |
-| HTML | recursive | 500/50 | 0% |
-| HTML | recursive | 500/150 | 0% |
-| HTML | recursive | 1000/100 | 62.5% |
-
-Recursive 1000/100 keeps most PDF clauses whole, but its chunks average 808 characters and often hold several clauses, which blurs what a citation points to.
-
-### Retrieval
-
-20 in-knowledge-base questions (16 paraphrased, 4 asking for an exact identifier), one gold chunk each.
-
-| Method | hit@1 | hit@3 | hit@5 | MRR |
-| --- | --- | --- | --- | --- |
-| similarity | 65.0 | 90.0 | 95.0 | 0.760 |
-| MMR | 65.0 | 80.0 | 80.0 | 0.725 |
-| keyword (BM25) | 60.0 | 90.0 | 95.0 | 0.746 |
-| hybrid | 90.0 | 95.0 | 95.0 | 0.917 |
-
-The two methods fail on different questions, which is why fusing them helps. The question hybrid search still misses is "How much detail is needed in early design?".
-
-### Answer quality
-
-26 questions (20 in the documents, 6 outside), five prompts and the plain model without retrieval, three answers per question: 468 answers. Retrieval is hybrid search throughout. "Stable" is the share of questions with the same verdict in all three runs.
-
-| Prompt | Facts right | Facts right and cited | Citations valid | Out-of-scope refused | Stable | Seconds |
-| --- | --- | --- | --- | --- | --- | --- |
-| zero_shot_basic (no scope or priority rule) | 90.0% | 90.0% | 100.0% | 100.0% | 100.0% | 1.3 |
-| zero_shot | 95.0% | 95.0% | 100.0% | 100.0% | 100.0% | 1.5 |
-| few_shot | 90.0% | 90.0% | 100.0% | 100.0% | 100.0% | 1.4 |
-| cot (chain of thought) | 88.3% | 88.3% | 100.0% | 100.0% | 96.2% | 1.9 |
-| tot (tree of thought, one call) | 85.0% | 85.0% | 100.0% | 100.0% | 88.5% | 2.2 |
-| base model, no documents | 13.3% | not possible | not possible | 0.0% | 100.0% | not measured |
-
-- **What counts as right.** The required facts must appear as whole words, known wrong phrasings must not, and a citation must point at a correct clause. The final `zero_shot` answers were also compared with the source text one by one: no unsupported statement was found.
-- **Prompt complexity.** Plain `zero_shot` scored highest. Chain of thought and tree of thought were slower and less stable, and often repeated a property code from the question without explaining it. With 26 questions, gaps of a few points are within noise.
-- **Scope.** In this round every prompt refused the Munich question, including the first one without the scope rule, so this table does not show the rule's effect. The wrong answer appeared in the first round, before the documents, chunks and prompt context were corrected.
-- **Base model.** It cannot know a private document and cannot cite it, so it is compared on facts only. It also never refuses. Some of its general answers, such as which software exports IFC, are not wrong, so 0% refused does not mean it hallucinated each time.
-
-## Limitations
-
-- The documents are synthetic and small (43 chunks). Results show how the methods compare here, not how they would perform on a large real document set.
-- The test questions were written during development with an AI assistant, and the hybrid search and several prompt rules were added after studying the questions they fix. A fairer test needs questions written by someone else, which is the next step.
-- Chunking depends on how `pypdf` extracts the PDF text, and that output differs between releases (7.0.1 works, and 7.2.0 broke the clause detection). The version is pinned.
-- Scoring is automatic: it looks for required facts, a few known wrong phrasings and a correct citation. It can miss an extra false claim in an otherwise right answer, so the final answers were also compared with the source.
-- Model output varies between runs even at temperature 0, so the answer evaluation repeats each question and reports stability.
-- With 26 questions, differences of two or three percentage points between prompts are within noise.
-- The Ollama option is implemented but untested.
-
-## Next steps
-
-- Add held-out test questions written by a second person and report them separately.
-- Add a third source type, a transcribed audio recording, to test retrieval across spoken and written text.
-- Host the full app, with a spending limit, so visitors can ask new questions.
+Law texts: © European Union, [eur-lex.europa.eu](https://eur-lex.europa.eu). Only the versions published in the Official Journal are authentic. The texts were split into paragraphs and official corrections were applied; nothing else was changed. Fonts: Libre Bodoni and Hanken Grotesk, SIL Open Font License.
 
 ## How this was built
 
-A solo project by Saif Dahab, vibe coded: I set the topic, the direction and the design, ran everything on my machine and decided what to change. An AI coding assistant wrote most of the code, the tests, the synthetic documents and this text.
+A solo project by Saif Dahab, vibe coded: I set the topic, the direction and the design, ran everything on my machine and decided what to change. An AI coding assistant wrote most of the code, the tests, the test questions and this text.

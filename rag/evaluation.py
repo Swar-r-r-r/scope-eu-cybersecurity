@@ -12,7 +12,7 @@ from collections import defaultdict
 from statistics import mean
 from typing import TYPE_CHECKING
 
-from rag.config import NOT_FOUND
+from rag.config import NOT_FOUND, NOT_FOUND_DE
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -20,6 +20,11 @@ if TYPE_CHECKING:
 
     from rag.chain import Answer
 
+REFUSALS = (NOT_FOUND, NOT_FOUND_DE)
+# The model sometimes writes a law's full name inside the brackets instead of the short label it was given.
+LONG_NAMES_RE = re.compile(
+    r"(?:UN[ -]Reg(?:ulation|elung) (?:No\.? |Nr\. )?(15[56])|Cyber Resilience Act|Cyberresilienz-Verordnung),?\s+",
+)
 CITATION_RE = re.compile(r"\[([^\[\]]+)\]")
 
 
@@ -43,6 +48,24 @@ def extract_citations(text: str) -> list[str]:
     return [c.strip() for c in CITATION_RE.findall(text)]
 
 
+def resolve_label(label: str, known: dict[str, str]) -> list[str] | None:
+    """Paragraph ids named inside one pair of brackets; [] if any was not retrieved, None if it names no law at all.
+
+    'CRA Article 14(2), point (a); R155 paragraph 7.3' names two paragraphs. A point belongs to its paragraph.
+    """
+    label = LONG_NAMES_RE.sub(lambda m: f"R{m[1]} " if m[1] else "CRA ", label)
+    names = [part.strip() for part in re.split(r"[;,]| and | und ", label) if re.match(r"\s*(?:CRA|R155|R156)\b", part)]
+    if not names:
+        return None
+    units = []
+    for name in names:
+        fits = [k for k in known if name.startswith(k) and re.match(r"[\d.]*\d", name[len(k):]) is None]
+        if not fits:
+            return []
+        units.append(known[max(fits, key=len)])
+    return units
+
+
 def facts_present(text: str, facts: list[str]) -> bool:
     """Every fact must appear as a whole word or phrase, ignoring case; 'a|b' means either alternative will do."""
     return all(any(_has_phrase(text, alt.strip()) for alt in fact.split("|")) for fact in facts)
@@ -59,28 +82,28 @@ def _plain(text: str) -> str:
 
 
 def is_refusal(text: str) -> bool:
-    return _plain(text) == _plain(NOT_FOUND)
+    return _plain(text) in {_plain(refusal) for refusal in REFUSALS}
 
 
 def starts_with_refusal(text: str) -> bool:
     """True also when the model adds something after the refusal; whatever it adds has no source."""
-    return _plain(text).startswith(_plain(NOT_FOUND))
+    return _plain(text).startswith(tuple(_plain(refusal) for refusal in REFUSALS))
 
 
 def score_in_kb(item: dict, record: dict) -> dict:
     """Score an answer to a question the documents can answer."""
     text = record["text"]
-    labels = {s["citation"]: s["chunk_id"] for s in record["sources"]}
-    cited = extract_citations(text)
+    known = {s["citation"]: s["unit_id"] for s in record["sources"]}
+    found = [units for label in extract_citations(text) if (units := resolve_label(label, known)) is not None]
     refused = is_refusal(text)
-    cited_valid = bool(cited) and all(c in labels for c in cited)
-    cited_gold = any(labels.get(c) in item["gold"] for c in cited)
+    cited_valid = bool(found) and all(found)
+    cited_gold = any(unit in item["gold"] for units in found for unit in units)
     wrong = any(_has_phrase(text, phrase) for phrase in item.get("wrong", []))
     facts_ok = facts_present(text, item["facts"]) and not wrong
     return {
         "refused": refused,
         "facts_ok": facts_ok,
-        "cited_valid": cited_valid,  # every [label] in the answer was one of the retrieved chunks
+        "cited_valid": cited_valid,  # every [label] in the answer was one of the retrieved paragraphs
         "cited_gold": cited_gold,  # at least one citation points at a correct clause
         "correct": (not refused) and facts_ok and cited_gold,
     }
@@ -125,7 +148,7 @@ def collect(  # noqa: PLR0913
                 result = ask_rag(item["question"], prompt)
                 text, reasoning, seconds = result.text, result.reasoning, result.seconds
                 gate, distance = result.refused_by_gate, result.best_distance
-                sources = [{"citation": h.doc.metadata["citation"], "chunk_id": h.chunk_id} for h in result.sources]
+                sources = [{"citation": h.doc.metadata["citation"], "unit_id": h.unit_id} for h in result.sources]
                 calls += 0 if gate else 1
         except Exception as exc:  # noqa: BLE001  (an API limit should stop the run, not lose the cache)
             print(f"Stopped after {calls} new calls: {type(exc).__name__}: {str(exc)[:140]}")
@@ -146,6 +169,8 @@ def summarise(queries: dict, cache: AnswerCache) -> list[dict]:
     items = {i["id"]: (kind, i) for kind in ("in_kb", "out_of_kb") for i in queries[kind]}
     by_prompt: dict[str, list[dict]] = defaultdict(list)
     for record in cache.records.values():
+        if record["id"] not in items:
+            continue
         by_prompt[record["prompt"]].append(record)
     rows = []
     for prompt, records in by_prompt.items():

@@ -1,0 +1,38 @@
+{
+  "set 1": [
+    {
+      "prompt": "zero_shot",
+      "runs": 76,
+      "in_kb_correct_pct": 91.1,
+      "in_kb_facts_pct": 94.6,
+      "cited_valid_pct": 100.0,
+      "out_of_kb_refused_pct": 100.0,
+      "stable_pct": 97.4,
+      "mean_seconds": 1.26
+    }
+  ],
+  "set 2": [
+    {
+      "prompt": "zero_shot",
+      "runs": 40,
+      "in_kb_correct_pct": 75.0,
+      "in_kb_facts_pct": 81.2,
+      "cited_valid_pct": 100.0,
+      "out_of_kb_refused_pct": 100.0,
+      "stable_pct": 100.0,
+      "mean_seconds": 1.13
+    }
+  ],
+  "set 3": [
+    {
+      "prompt": "zero_shot",
+      "runs": 28,
+      "in_kb_correct_pct": 80.0,
+      "in_kb_facts_pct": 80.0,
+      "cited_valid_pct": 100.0,
+      "out_of_kb_refused_pct": 100.0,
+      "stable_pct": 100.0,
+      "mean_seconds": 1.21
+    }
+  ]
+}

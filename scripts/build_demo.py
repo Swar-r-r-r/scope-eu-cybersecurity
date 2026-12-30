@@ -12,17 +12,15 @@ from pathlib import Path
 from types import SimpleNamespace
 from typing import TYPE_CHECKING
 
-from rag.chunking import split_html_sections, split_pdf_clauses
-from rag.config import HTML_PATH, PDF_PATH, QUERIES_PATH, RESULTS_DIR, ROOT
-from rag.loaders import load_pdf
+from rag.chunking import load_laws, split_laws
+from rag.config import LANGUAGES, RESULTS_DIR, ROOT
 from rag.present import build_library, present
-from rag.search import Hit, chunk_id
+from rag.search import Hit
 
 if TYPE_CHECKING:
     from langchain_core.documents import Document
 
 PROMPT = "zero_shot"  # the prompt the app uses
-CACHE = RESULTS_DIR / "answer_cache.json"
 
 
 def recorded_answers(queries: dict, cache: dict, chunks: dict[str, Document]) -> dict[str, dict]:
@@ -30,7 +28,7 @@ def recorded_answers(queries: dict, cache: dict, chunks: dict[str, Document]) ->
     answers = {}
     for item in queries["in_kb"] + queries["out_of_kb"]:
         record = cache[f"{PROMPT}|{item['id']}|0"]
-        sources = [Hit(chunks[s["chunk_id"]]) for s in record["sources"]]
+        sources = [Hit(chunks[s["unit_id"]]) for s in record["sources"]]
         answers[item["question"]] = present(SimpleNamespace(text=record["text"], sources=sources))
     return answers
 
@@ -45,18 +43,22 @@ def static_page(html: str) -> str:
 
 
 def build(out: Path) -> int:
-    chunks = {chunk_id(c): c for c in split_pdf_clauses(load_pdf(PDF_PATH)) + split_html_sections(HTML_PATH)}
-    queries = json.loads(QUERIES_PATH.read_text(encoding="utf-8"))
-    answers = recorded_answers(queries, json.loads(CACHE.read_text(encoding="utf-8")), chunks)
-
     out.mkdir(parents=True, exist_ok=True)
     shutil.copytree(ROOT / "web", out / "web", dirs_exist_ok=True, ignore=shutil.ignore_patterns("index.html", ".*"))
     page = static_page((ROOT / "web/index.html").read_text(encoding="utf-8"))
     (out / "index.html").write_text(page, encoding="utf-8")
-    for name, data in (("library", build_library(PDF_PATH, HTML_PATH)), ("answers", answers)):
-        (out / f"{name}.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    total = 0
+    for lang, language in LANGUAGES.items():
+        suffix = "" if lang == "en" else f"-{lang}"
+        entries = load_laws(language.laws)
+        chunks = {chunk.metadata["unit_id"]: chunk for chunk in split_laws(entries)}
+        cache = json.loads((RESULTS_DIR / f"answer_cache{suffix.replace('-', '_')}.json").read_text(encoding="utf-8"))
+        answers = recorded_answers(json.loads(language.queries.read_text(encoding="utf-8")), cache, chunks)
+        for name, data in (("library", build_library(entries, lang)), ("answers", answers)):
+            (out / f"{name}{suffix}.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        total += len(answers)
     (out / ".nojekyll").touch()  # GitHub Pages: serve the files as they are
-    return len(answers)
+    return total
 
 
 if __name__ == "__main__":

@@ -1,55 +1,67 @@
-"""Structure-aware chunking: one chunk per clause (PDF) and per h2 section (HTML)."""
+"""The laws file is complete and correct, and chunks keep rules readable and traceable."""
 
 from __future__ import annotations
 
 import pytest
-from langchain_core.documents import Document
 
-from rag.chunking import CLAUSE_RE, split_html_sections, split_pdf_clauses
-from rag.config import HTML_PATH, PDF_PATH
-from rag.loaders import load_pdf
+from rag.chunking import compare_chunking, full_text, load_laws, split_laws
+from rag.config import LAWS_PATH, MAX_CHUNK_CHARS
 
-
-def page(text: str, number: int = 1) -> Document:
-    return Document(page_content=text, metadata={"file": "x.pdf", "page_number": number, "source_type": "pdf"})
+ENTRIES = load_laws(LAWS_PATH)
+BY_ID = {e["id"]: e for e in ENTRIES}
 
 
-def test_real_pdf_gives_one_chunk_per_clause_plus_front_matter() -> None:
-    chunks = split_pdf_clauses(load_pdf(PDF_PATH))
-    ids = [c.metadata["clause_id"] for c in chunks]
-    assert len(ids) == len(set(ids)) == 35
-    assert ids.count("front-matter") == 1
-    assert {"EIR-1.1", "EIR-2.4", "EIR-6.7"} <= set(ids)
+def test_every_article_of_the_cyber_resilience_act_is_there() -> None:
+    articles = {int(i.removeprefix("cra:").split(".")[0]) for i in BY_ID
+                if i.startswith("cra:") and i[4].isdigit()}
+    assert articles == set(range(1, 72))
 
 
-def test_every_chunk_carries_a_citation() -> None:
-    chunks = split_pdf_clauses(load_pdf(PDF_PATH)) + split_html_sections(HTML_PATH)
-    assert len(chunks) == 43
-    for chunk in chunks:
-        assert chunk.metadata["source_type"] in {"pdf", "html"}
-        assert chunk.page_content.strip()
-    for chunk in chunks[:-8]:
-        assert chunk.metadata["citation"].startswith(chunk.metadata["clause_id"])
+@pytest.mark.parametrize(("uid", "words"), [
+    ("cra:14.2", "within 24 hours"),
+    ("cra:71.2", "11 December 2027"),
+    ("cra:64.2", "EUR 15 000 000"),
+    ("cra:annex-iii-ii.2", "Firewalls"),
+    ("r155:6.7", "maximum of three years"),
+    ("r155:annex-5-m10", "authenticity and integrity"),
+    ("r156:7.2.2.1.1", "previous version"),
+])
+def test_known_rules_sit_under_their_own_number(uid: str, words: str) -> None:
+    assert words in full_text(BY_ID[uid])
 
 
-def test_real_html_gives_eight_sections() -> None:
-    chunks = split_html_sections(HTML_PATH)
-    assert len(chunks) == 8
-    assert all(c.metadata["section"] for c in chunks)
-    assert not any("Subscribe" in c.page_content for c in chunks)
+def test_official_corrections_are_applied() -> None:
+    assert "from paragraphs 2 to 9" in full_text(BY_ID["cra:64.10"])
+    assert "72." in full_text(BY_ID["cra:67"])
 
 
-def test_clause_pattern_ignores_a_reference_in_running_text() -> None:
-    assert CLAUSE_RE.match("EIR-3.5 Asset data for handover. Every item shall...")
-    assert CLAUSE_RE.match("EIR-3.5 is due within 60 days") is None
+def test_ids_and_labels_are_unique_and_nothing_is_empty() -> None:
+    assert len(BY_ID) == len(ENTRIES)
+    assert len({e["label"] for e in ENTRIES}) == len(ENTRIES)
+    assert all(full_text(e) and e["heading"] and e["chapter"] for e in ENTRIES)
 
 
-def test_clauses_out_of_order_are_rejected() -> None:
-    text = "1. Scope\nEIR-1.2 Second thing. Body.\nEIR-1.1 First thing. Body."
-    with pytest.raises(ValueError, match="out of order"):
-        split_pdf_clauses([page(text)])
+def test_chunks_fit_the_embedding_model_and_name_their_paragraph() -> None:
+    chunks = split_laws(ENTRIES)
+    header = 160  # law, heading and label in front of the text
+    assert all(len(c.page_content) <= MAX_CHUNK_CHARS + header for c in chunks)
+    assert all(c.metadata["citation"] in c.page_content for c in chunks)
+    assert {c.metadata["unit_id"] for c in chunks} == set(BY_ID)
+    assert len({c.metadata["chunk_id"] for c in chunks}) == len(chunks)
 
 
-def test_text_outside_a_clause_is_rejected() -> None:
-    with pytest.raises(ValueError, match="outside a clause"):
-        split_pdf_clauses([page("1. Scope\nstray words before any clause")])
+def test_a_long_paragraph_is_cut_between_its_points_with_the_opening_repeated() -> None:
+    parts = [c.page_content for c in split_laws([BY_ID["cra:14.2"]])]
+    assert len(parts) > 1
+    assert all("the manufacturer shall submit:" in part for part in parts)
+
+
+def test_no_text_is_lost_when_a_paragraph_is_cut() -> None:
+    for entry in ENTRIES:
+        joined = " ".join(c.page_content for c in split_laws([entry]))
+        assert set(full_text(entry).split()) <= set(joined.split())
+
+
+def test_fixed_size_chunks_break_more_paragraphs() -> None:
+    ours, small = compare_chunking(ENTRIES, [(200, 20)])
+    assert ours["whole_pct"] > small["whole_pct"]
