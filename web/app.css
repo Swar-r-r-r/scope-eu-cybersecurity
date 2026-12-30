@@ -70,7 +70,7 @@ button {
 }
 
 /* The one label voice: navigation, buttons and filters. Four words at most. */
-.nav a, .ask button[type="submit"], .foot a, .actions button, .field-top button {
+.nav a, .ask button[type="submit"], .foot a:not(.plain), .actions button, .field-top button {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -278,6 +278,7 @@ mark { background: var(--green); color: var(--on-green); }
 
 .foot { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px var(--edge); color: var(--muted); font-size: var(--text-small); }
 .foot a { color: var(--bone); }
+.foot .plain { text-underline-offset: 0.2em; }
 
 .noscript { padding: var(--edge); }
 .error { color: var(--error); }

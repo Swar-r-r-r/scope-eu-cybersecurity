@@ -4,6 +4,8 @@ A retrieval-augmented generation (RAG) system that answers questions about a con
 
 The documents are synthetic: a made-up EIR for a fictional project, "Spreeblick Office Campus". ISO 19650 is named as the standard the EIR refers to; none of its text is copied.
 
+**Try it:** [swar-r-r-r.github.io/eir-assistant](https://swar-r-r-r.github.io/eir-assistant/). The online version replays the answers recorded in the evaluation, so it needs no server or API key. The full app answers new questions.
+
 ![The app: the question and a one-sentence answer on black, the clause it cites in full on green beside it](assets/demo.png)
 
 ## Why this problem
@@ -59,7 +61,7 @@ python -m rag.ingest      # build the vector store in chroma_db/
 python app.py             # open http://127.0.0.1:7860
 ```
 
-`python -m scripts.lab` opens a second page on port 7861 where search method, prompt, k and distance cut-off can be changed. The app itself uses the best measured setting and shows none of this.
+`python -m scripts.build_demo OUT_DIR` builds the static online version. `python -m scripts.lab` opens a second page on port 7861 where search method, prompt, k and distance cut-off can be changed. The app itself uses the best measured setting and shows none of this.
 
 Embeddings run locally. Only answer generation calls a model API.
 
@@ -169,7 +171,7 @@ The two methods fail on different questions, which is why fusing them helps. The
 
 - Add held-out test questions written by a second person and report them separately.
 - Add a third source type, a transcribed audio recording, to test retrieval across spoken and written text.
-- Host a demo with a spending limit.
+- Host the full app, with a spending limit, so visitors can ask new questions.
 
 ## How this was built
 

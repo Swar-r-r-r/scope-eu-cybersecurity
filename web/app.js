@@ -42,6 +42,10 @@ const CHAPTERS = new Map([
   }],
 ]);
 const STARTERS = ["When is the delivery for the technical design stage due?", "Which fire resistance ratings may a door carry?", "What happens to a file with a wrong name?"];
+// The online demo has no server: it replays the answers recorded in the evaluation.
+const recorded = "recorded" in body.dataset;
+const startPage = location.pathname;
+const placeholder = recorded ? "Ask about email, deadlines or fire ratings" : "Can I send models by email?";
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const replies = new Map(); // question -> reply, so Back never asks twice
 let library = [];
@@ -208,6 +212,31 @@ function render(question, data) {
   } else renderAnswer(question, data);
 }
 
+/** The recorded answer to this very question, whatever its capitals and punctuation. */
+function sameWords(question) {
+  const plain = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  return [...replies].find(([known]) => plain(known) === plain(question))?.[1];
+}
+
+/** Recorded questions that share the most words with this one, counting their answers too. */
+function closest(question) {
+  const words = (text) => new Set((text.toLowerCase().match(/[a-z0-9]{4,}/g) ?? []).map((word) => word.slice(0, 5)));
+  const common = words("what when which does should must have with that this from they there about your need needed project");
+  const asked = [...words(question)].filter((word) => !common.has(word));
+  return [...replies].map(([known, data]) => {
+    const inQuestion = words(known);
+    const inAnswer = words(data.parts.map((part) => part.text ?? "").join(" "));
+    return { known, score: asked.reduce((sum, word) => sum + (inQuestion.has(word) ? 2 : inAnswer.has(word) ? 1 : 0), 0) };
+  }).filter(({ score }) => score > 0).sort((a, b) => b.score - a.score).slice(0, 3).map(({ known }) => known);
+}
+
+function renderNotRecorded(question) {
+  const near = closest(question);
+  renderNothing(question, "This question was not recorded",
+    `This online version replays real answers to ${replies.size} test questions. The full app, linked below, answers new ones. ${near.length ? "The closest recorded questions are below." : "Try one of the questions below."}`);
+  if (near.length) $("tries").replaceChildren(...near.map(questionItem));
+}
+
 function renderWaiting(question) {
   const status = el("p", { className: "note" }, "Reading the documents");
   reply.replaceChildren(el("p", { className: "asked" }, question), el("div", { className: "waiting" }), status);
@@ -227,12 +256,14 @@ async function ask(question, { push = true } = {}) {
   fit();
   scrollTo({ top: 0, behavior: "auto" });
 
-  const known = replies.get(question);
+  const known = replies.get(question) ?? (recorded ? sameWords(question) : undefined);
   await transition(() => {
     body.dataset.view = "reply";
     if (!known) renderWaiting(question);
   });
   if (known) return render(question, known);
+
+  if (recorded) return renderNotRecorded(question);
 
   submit.disabled = true;
   try {
@@ -256,14 +287,14 @@ function home() {
   run += 1;
   submit.disabled = false;
   document.title = "EIR assistant";
-  input.placeholder = "Can I send models by email?";
+  input.placeholder = placeholder;
   transition(() => { body.dataset.view = "home"; reply.replaceChildren(); });
   show(contents());
   suggest();
 }
 
 function goHome() {
-  history.pushState({}, "", "/");
+  history.pushState({}, "", startPage);
   home();
   scrollTo({ top: 0, behavior: "auto" });
   input.focus({ preventScroll: true });
@@ -375,7 +406,14 @@ addEventListener("popstate", () => {
 
 async function start() {
   try {
-    library = await (await fetch("/api/library")).json();
+    library = await (await fetch(recorded ? "library.json" : "/api/library")).json();
+    if (recorded) {
+      for (const [question, data] of Object.entries(await (await fetch("answers.json")).json())) replies.set(question, data);
+      document.querySelector("label[for=question]").textContent = `Pick a question, or search the ${replies.size} recorded ones`;
+      document.querySelector(".foot").prepend(el("p", {}, `Online version with ${replies.size} recorded answers. `,
+        el("a", { className: "plain", href: "https://github.com/Swar-r-r-r/eir-assistant" }, "Get the full app on GitHub")));
+    }
+    input.placeholder = placeholder;
   } catch {
     reply.replaceChildren(el("p", { className: "note error" }, "The documents did not load. Reload the page."));
     return;
