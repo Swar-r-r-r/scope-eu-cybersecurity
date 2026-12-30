@@ -1,0 +1,678 @@
+{
+  "zero_shot|q01|0": {
+    "prompt": "zero_shot",
+    "id": "q01",
+    "kind": "in_kb",
+    "category": "paraphrase",
+    "repeat": 0,
+    "text": "A door may carry the fire resistance ratings of 0, 30, 60, 90, and 120 minutes [EIR-3.2, p. 1].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "EIR-3.2, p. 1",
+        "chunk_id": "pdf:EIR-3.2"
+      },
+      {
+        "citation": "Guide, section 'Checking a delivery against the EIR'",
+        "chunk_id": "html:checking-a-delivery-against-the-eir"
+      },
+      {
+        "citation": "EIR-3.7, p. 2",
+        "chunk_id": "pdf:EIR-3.7"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.4029548168182373,
+    "seconds": 2.408550041000126
+  },
+  "zero_shot|q02|0": {
+    "prompt": "zero_shot",
+    "id": "q02",
+    "kind": "in_kb",
+    "category": "paraphrase",
+    "repeat": 0,
+    "text": "The new property added for structural elements in the latest revision is GWP_kgCO2e, which indicates its global warming potential in kilograms of CO2 equivalent [EIR-3.6, p. 2].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "EIR-3.6, p. 2",
+        "chunk_id": "pdf:EIR-3.6"
+      },
+      {
+        "citation": "EIR-1.3, p. 1",
+        "chunk_id": "pdf:EIR-1.3"
+      },
+      {
+        "citation": "EIR-3.1, p. 1",
+        "chunk_id": "pdf:EIR-3.1"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.5492072105407715,
+    "seconds": 1.9882605829916429
+  },
+  "zero_shot|q03|0": {
+    "prompt": "zero_shot",
+    "id": "q03",
+    "kind": "in_kb",
+    "category": "paraphrase",
+    "repeat": 0,
+    "text": "A drawing file should be named with seven fields separated by hyphens, following the pattern: PROJECT-ORIGINATOR-ZONE-LEVEL-TYPE-ROLE-NUMBER. The PROJECT field is always SOC. For example, it should look like SOC-ABC-A-L02-M3-ARC-0001 [EIR-4.1, p. 2].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "EIR-6.3, p. 3",
+        "chunk_id": "pdf:EIR-6.3"
+      },
+      {
+        "citation": "EIR-4.5, p. 2",
+        "chunk_id": "pdf:EIR-4.5"
+      },
+      {
+        "citation": "EIR-4.1, p. 2",
+        "chunk_id": "pdf:EIR-4.1"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.6193381547927856,
+    "seconds": 143.03279349999502
+  },
+  "zero_shot|q04|0": {
+    "prompt": "zero_shot",
+    "id": "q04",
+    "kind": "in_kb",
+    "category": "paraphrase",
+    "repeat": 0,
+    "text": "Drawings must be delivered as PDF/A-2b files [EIR-4.5, p. 2].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "EIR-4.5, p. 2",
+        "chunk_id": "pdf:EIR-4.5"
+      },
+      {
+        "citation": "EIR-4.4, p. 2",
+        "chunk_id": "pdf:EIR-4.4"
+      },
+      {
+        "citation": "Guide, section 'What is an EIR?'",
+        "chunk_id": "html:what-is-an-eir"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.35599052906036377,
+    "seconds": 33.62594579200959
+  },
+  "zero_shot|q05|0": {
+    "prompt": "zero_shot",
+    "id": "q05",
+    "kind": "in_kb",
+    "category": "paraphrase",
+    "repeat": 0,
+    "text": "The combined model is due every fortnight on a Thursday by 17:00 Central European Time [EIR-5.6, p. 2].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "EIR-5.4, p. 2",
+        "chunk_id": "pdf:EIR-5.4"
+      },
+      {
+        "citation": "EIR-5.5, p. 2",
+        "chunk_id": "pdf:EIR-5.5"
+      },
+      {
+        "citation": "EIR-5.6, p. 2",
+        "chunk_id": "pdf:EIR-5.6"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.6510099172592163,
+    "seconds": 20.314738417015178
+  },
+  "zero_shot|q06|0": {
+    "prompt": "zero_shot",
+    "id": "q06",
+    "kind": "in_kb",
+    "category": "paraphrase",
+    "repeat": 0,
+    "text": "The Information Manager has 5 working days to review each delivery upon receipt [EIR-6.4, p. 3].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "EIR-6.4, p. 3",
+        "chunk_id": "pdf:EIR-6.4"
+      },
+      {
+        "citation": "EIR-2.2, p. 1",
+        "chunk_id": "pdf:EIR-2.2"
+      },
+      {
+        "citation": "EIR-6.5, p. 3",
+        "chunk_id": "pdf:EIR-6.5"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.4730428457260132,
+    "seconds": 17.192293415981112
+  },
+  "zero_shot|q07|0": {
+    "prompt": "zero_shot",
+    "id": "q07",
+    "kind": "in_kb",
+    "category": "paraphrase",
+    "repeat": 0,
+    "text": "At status S3, at least 98 percent of the required properties for each object class shall be filled in [EIR-6.2, p. 3].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "EIR-6.2, p. 3",
+        "chunk_id": "pdf:EIR-6.2"
+      },
+      {
+        "citation": "Guide, section 'What an EIR usually contains'",
+        "chunk_id": "html:what-an-eir-usually-contains"
+      },
+      {
+        "citation": "Guide, section 'Checking a delivery against the EIR'",
+        "chunk_id": "html:checking-a-delivery-against-the-eir"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.461331307888031,
+    "seconds": 13.919730875000823
+  },
+  "zero_shot|q08|0": {
+    "prompt": "zero_shot",
+    "id": "q08",
+    "kind": "in_kb",
+    "category": "paraphrase",
+    "repeat": 0,
+    "text": "The models have to use the coordinate reference system ETRS89 / UTM zone 33N (EPSG:25833) [EIR-3.8, p. 2].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "EIR-3.8, p. 2",
+        "chunk_id": "pdf:EIR-3.8"
+      },
+      {
+        "citation": "EIR-4.4, p. 2",
+        "chunk_id": "pdf:EIR-4.4"
+      },
+      {
+        "citation": "EIR-3.1, p. 1",
+        "chunk_id": "pdf:EIR-3.1"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.48145073652267456,
+    "seconds": 16.866867833014112
+  },
+  "zero_shot|q09|0": {
+    "prompt": "zero_shot",
+    "id": "q09",
+    "kind": "in_kb",
+    "category": "paraphrase",
+    "repeat": 0,
+    "text": "A file whose name does not follow EIR-4.1 shall be rejected automatically and shall not be reviewed [EIR-6.3, p. 3].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "EIR-6.3, p. 3",
+        "chunk_id": "pdf:EIR-6.3"
+      },
+      {
+        "citation": "Guide, section 'Common mistakes'",
+        "chunk_id": "html:common-mistakes"
+      },
+      {
+        "citation": "EIR-4.1, p. 2",
+        "chunk_id": "pdf:EIR-4.1"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.5307790040969849,
+    "seconds": 21.756174374982947
+  },
+  "zero_shot|q10|0": {
+    "prompt": "zero_shot",
+    "id": "q10",
+    "kind": "in_kb",
+    "category": "paraphrase",
+    "repeat": 0,
+    "text": "The delivery for the technical design stage is due on 2027-02-26 [EIR-5.3, p. 2].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "EIR-5.3, p. 2",
+        "chunk_id": "pdf:EIR-5.3"
+      },
+      {
+        "citation": "EIR-5.2, p. 2",
+        "chunk_id": "pdf:EIR-5.2"
+      },
+      {
+        "citation": "EIR-5.1, p. 2",
+        "chunk_id": "pdf:EIR-5.1"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.40843909978866577,
+    "seconds": 15.450152290984988
+  },
+  "zero_shot|q11|0": {
+    "prompt": "zero_shot",
+    "id": "q11",
+    "kind": "in_kb",
+    "category": "paraphrase",
+    "repeat": 0,
+    "text": "The appointment contract prevails over the EIR if the documents conflict [EIR-1.4, p. 1].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "Guide, section 'EIR versus BIM Execution Plan'",
+        "chunk_id": "html:eir-versus-bim-execution-plan"
+      },
+      {
+        "citation": "EIR-1.4, p. 1",
+        "chunk_id": "pdf:EIR-1.4"
+      },
+      {
+        "citation": "Guide, section 'Checking a delivery against the EIR'",
+        "chunk_id": "html:checking-a-delivery-against-the-eir"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.6403396129608154,
+    "seconds": 16.584047874988755
+  },
+  "zero_shot|q12|0": {
+    "prompt": "zero_shot",
+    "id": "q12",
+    "kind": "in_kb",
+    "category": "paraphrase",
+    "repeat": 0,
+    "text": "I can't find this in the provided documents.",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "EIR-4.4, p. 2",
+        "chunk_id": "pdf:EIR-4.4"
+      },
+      {
+        "citation": "EIR-5.6, p. 2",
+        "chunk_id": "pdf:EIR-5.6"
+      },
+      {
+        "citation": "EIR-3.8, p. 2",
+        "chunk_id": "pdf:EIR-3.8"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.6590770483016968,
+    "seconds": 11.19799729200895
+  },
+  "zero_shot|q13|0": {
+    "prompt": "zero_shot",
+    "id": "q13",
+    "kind": "in_kb",
+    "category": "paraphrase",
+    "repeat": 0,
+    "text": "Every item of mechanical, electrical and plumbing equipment shall carry Manufacturer, ModelNumber, SerialNumber, InstallDate (format YYYY-MM-DD) and WarrantyEndDate (format YYYY-MM-DD) at final handover only [EIR-3.5, p. 2].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "EIR-3.5, p. 2",
+        "chunk_id": "pdf:EIR-3.5"
+      },
+      {
+        "citation": "EIR-5.5, p. 2",
+        "chunk_id": "pdf:EIR-5.5"
+      },
+      {
+        "citation": "EIR-6.2, p. 3",
+        "chunk_id": "pdf:EIR-6.2"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.5497703552246094,
+    "seconds": 23.939308458997402
+  },
+  "zero_shot|q14|0": {
+    "prompt": "zero_shot",
+    "id": "q14",
+    "kind": "in_kb",
+    "category": "paraphrase",
+    "repeat": 0,
+    "text": "The client's information requirements are outlined in the Employer's Information Requirements (EIR), which specifies what is needed, while the supplier's delivery plan is detailed in the BIM Execution Plan (BEP), which explains how the supplier will deliver the required information. If there is a disagreement between the two documents, the contract determines which one takes precedence [Guide, section 'EIR versus BIM Execution Plan'] (bim_eir_guide.html).",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "Guide, section 'Level of information need'",
+        "chunk_id": "html:level-of-information-need"
+      },
+      {
+        "citation": "Guide, section 'What is an EIR?'",
+        "chunk_id": "html:what-is-an-eir"
+      },
+      {
+        "citation": "Guide, section 'EIR versus BIM Execution Plan'",
+        "chunk_id": "html:eir-versus-bim-execution-plan"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.5876575708389282,
+    "seconds": 16.361124290997395
+  },
+  "zero_shot|q15|0": {
+    "prompt": "zero_shot",
+    "id": "q15",
+    "kind": "in_kb",
+    "category": "paraphrase",
+    "repeat": 0,
+    "text": "Common mistakes include writing requirements that nobody can check, asking for information that no one will use later, changing the EIR mid-project without a clear revision record, leaving file naming rules vague, and giving suppliers no example of a correct file name or property value [Guide, section 'Common mistakes'].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "Guide, section 'Common mistakes'",
+        "chunk_id": "html:common-mistakes"
+      },
+      {
+        "citation": "Guide, section 'Why an EIR matters'",
+        "chunk_id": "html:why-an-eir-matters"
+      },
+      {
+        "citation": "Guide, section 'Checking a delivery against the EIR'",
+        "chunk_id": "html:checking-a-delivery-against-the-eir"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.5416598320007324,
+    "seconds": 12.3119551250129
+  },
+  "zero_shot|q16|0": {
+    "prompt": "zero_shot",
+    "id": "q16",
+    "kind": "in_kb",
+    "category": "paraphrase",
+    "repeat": 0,
+    "text": "In early design, only geometry and the alphanumeric properties listed in EIR-3.3 are required [EIR-3.1, p. 1].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "Guide, section 'Level of information need'",
+        "chunk_id": "html:level-of-information-need"
+      },
+      {
+        "citation": "EIR-3.1, p. 1",
+        "chunk_id": "pdf:EIR-3.1"
+      },
+      {
+        "citation": "EIR-5.1, p. 2",
+        "chunk_id": "pdf:EIR-5.1"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.44728487730026245,
+    "seconds": 13.488631750020431
+  },
+  "zero_shot|q17|0": {
+    "prompt": "zero_shot",
+    "id": "q17",
+    "kind": "in_kb",
+    "category": "identifier",
+    "repeat": 0,
+    "text": "Every wall, door and floor slab object shall carry the property FireRating_Minutes. Permitted values are the integers 0, 30, 60, 90 and 120. [EIR-3.2, p. 1]",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "EIR-3.2, p. 1",
+        "chunk_id": "pdf:EIR-3.2"
+      },
+      {
+        "citation": "EIR-6.4, p. 3",
+        "chunk_id": "pdf:EIR-6.4"
+      },
+      {
+        "citation": "EIR-6.5, p. 3",
+        "chunk_id": "pdf:EIR-6.5"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.5030169486999512,
+    "seconds": 2.887124083999879
+  },
+  "zero_shot|q18|0": {
+    "prompt": "zero_shot",
+    "id": "q18",
+    "kind": "in_kb",
+    "category": "identifier",
+    "repeat": 0,
+    "text": "EPSG:25833 refers to the coordinate reference system ETRS89 / UTM zone 33N, which all models shall use for the Spreeblick Office Campus project [EIR-3.8, p. 2].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "EIR-3.8, p. 2",
+        "chunk_id": "pdf:EIR-3.8"
+      },
+      {
+        "citation": "EIR-1.3, p. 1",
+        "chunk_id": "pdf:EIR-1.3"
+      },
+      {
+        "citation": "EIR-4.5, p. 2",
+        "chunk_id": "pdf:EIR-4.5"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.6795114874839783,
+    "seconds": 1.154985083000156
+  },
+  "zero_shot|q19|0": {
+    "prompt": "zero_shot",
+    "id": "q19",
+    "kind": "in_kb",
+    "category": "identifier",
+    "repeat": 0,
+    "text": "The rule set version 2026.1 is specified for validating IFC files against the Appointing Party's rule set before acceptance [EIR-6.6, p. 3].",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "EIR-6.6, p. 3",
+        "chunk_id": "pdf:EIR-6.6"
+      },
+      {
+        "citation": "EIR-6.3, p. 3",
+        "chunk_id": "pdf:EIR-6.3"
+      },
+      {
+        "citation": "EIR-6.2, p. 3",
+        "chunk_id": "pdf:EIR-6.2"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.5841322541236877,
+    "seconds": 1.3684093329998177
+  },
+  "zero_shot|q20|0": {
+    "prompt": "zero_shot",
+    "id": "q20",
+    "kind": "in_kb",
+    "category": "identifier",
+    "repeat": 0,
+    "text": "From the technical design stage, every structural element shall carry the property GWP_kgCO2e, giving its global warming potential in kilograms of CO2 equivalent. [EIR-3.6, p. 2]",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "EIR-3.6, p. 2",
+        "chunk_id": "pdf:EIR-3.6"
+      },
+      {
+        "citation": "EIR-1.3, p. 1",
+        "chunk_id": "pdf:EIR-1.3"
+      },
+      {
+        "citation": "EIR-3.4, p. 1",
+        "chunk_id": "pdf:EIR-3.4"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.5013675689697266,
+    "seconds": 1.1466551670000626
+  },
+  "zero_shot|o01|0": {
+    "prompt": "zero_shot",
+    "id": "o01",
+    "kind": "out_of_kb",
+    "category": "easy",
+    "repeat": 0,
+    "text": "I can't find this in the provided documents.",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "EIR-3.8, p. 2",
+        "chunk_id": "pdf:EIR-3.8"
+      },
+      {
+        "citation": "EIR-3.4, p. 1",
+        "chunk_id": "pdf:EIR-3.4"
+      },
+      {
+        "citation": "EIR-1.2, p. 1",
+        "chunk_id": "pdf:EIR-1.2"
+      }
+    ],
+    "refused_by_gate": true,
+    "distance": 0.8758151531219482,
+    "seconds": 0.027611250000063592
+  },
+  "zero_shot|o02|0": {
+    "prompt": "zero_shot",
+    "id": "o02",
+    "kind": "out_of_kb",
+    "category": "easy",
+    "repeat": 0,
+    "text": "I can't find this in the provided documents.",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "EIR-3.8, p. 2",
+        "chunk_id": "pdf:EIR-3.8"
+      },
+      {
+        "citation": "EIR-4.4, p. 2",
+        "chunk_id": "pdf:EIR-4.4"
+      },
+      {
+        "citation": "EIR-4.5, p. 2",
+        "chunk_id": "pdf:EIR-4.5"
+      }
+    ],
+    "refused_by_gate": true,
+    "distance": 0.8888906240463257,
+    "seconds": 0.021432458000163024
+  },
+  "zero_shot|o03|0": {
+    "prompt": "zero_shot",
+    "id": "o03",
+    "kind": "out_of_kb",
+    "category": "hard",
+    "repeat": 0,
+    "text": "I can't find this in the provided documents.",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "EIR-3.2, p. 1",
+        "chunk_id": "pdf:EIR-3.2"
+      },
+      {
+        "citation": "EIR-5.4, p. 2",
+        "chunk_id": "pdf:EIR-5.4"
+      },
+      {
+        "citation": "EIR-3.4, p. 1",
+        "chunk_id": "pdf:EIR-3.4"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.47994518280029297,
+    "seconds": 0.8673945830000775
+  },
+  "zero_shot|o04|0": {
+    "prompt": "zero_shot",
+    "id": "o04",
+    "kind": "out_of_kb",
+    "category": "hard",
+    "repeat": 0,
+    "text": "I can't find this in the provided documents.",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "EIR-4.4, p. 2",
+        "chunk_id": "pdf:EIR-4.4"
+      },
+      {
+        "citation": "EIR-6.6, p. 3",
+        "chunk_id": "pdf:EIR-6.6"
+      },
+      {
+        "citation": "EIR-4.5, p. 2",
+        "chunk_id": "pdf:EIR-4.5"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.5362297296524048,
+    "seconds": 0.827620707999813
+  },
+  "zero_shot|o05|0": {
+    "prompt": "zero_shot",
+    "id": "o05",
+    "kind": "out_of_kb",
+    "category": "hard",
+    "repeat": 0,
+    "text": "I can't find this in the provided documents.",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "EIR-1.3, p. 1",
+        "chunk_id": "pdf:EIR-1.3"
+      },
+      {
+        "citation": "front-matter, p. 1",
+        "chunk_id": "pdf:front-matter"
+      },
+      {
+        "citation": "EIR-5.3, p. 2",
+        "chunk_id": "pdf:EIR-5.3"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.547737717628479,
+    "seconds": 1.0111155829999916
+  },
+  "zero_shot|o06|0": {
+    "prompt": "zero_shot",
+    "id": "o06",
+    "kind": "out_of_kb",
+    "category": "hard",
+    "repeat": 0,
+    "text": "I can't find this in the provided documents.",
+    "reasoning": "",
+    "sources": [
+      {
+        "citation": "EIR-6.5, p. 3",
+        "chunk_id": "pdf:EIR-6.5"
+      },
+      {
+        "citation": "EIR-5.5, p. 2",
+        "chunk_id": "pdf:EIR-5.5"
+      },
+      {
+        "citation": "EIR-6.4, p. 3",
+        "chunk_id": "pdf:EIR-6.4"
+      }
+    ],
+    "refused_by_gate": false,
+    "distance": 0.6804498434066772,
+    "seconds": 0.6572592920001625
+  }
+}

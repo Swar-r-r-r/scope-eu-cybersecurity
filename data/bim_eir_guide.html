@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A Plain-Language Guide to Employer's Information Requirements (EIR)</title>
+<meta name="description" content="Original explainer written for a university RAG project. Fictional examples only.">
+</head>
+<body>
+<header>
+  <nav><a href="#">Home</a> | <a href="#">Guides</a> | <a href="#">Contact</a></nav>
+  <h1>A Plain-Language Guide to Employer's Information Requirements (EIR)</h1>
+  <p><em>Original explainer written for a university RAG project. Examples are fictional. ISO 19650 is mentioned by name only.</em></p>
+</header>
+
+<main>
+<section id="what-is-an-eir">
+  <h2>What is an EIR?</h2>
+  <p>An Employer's Information Requirements document, usually shortened to EIR, is a rulebook written by the client of a building project. It says what digital information the project team must hand over, in what format, and by when. Under ISO 19650 the same idea is called exchange information requirements, and the client is called the appointing party. Many teams still say EIR, so both names appear in practice.</p>
+  <p>Think of it as the assignment sheet for a group project. It does not say how to do the work. It says what the finished work must contain and how it will be checked.</p>
+</section>
+
+<section id="why-it-matters">
+  <h2>Why an EIR matters</h2>
+  <p>Without clear information requirements, teams deliver models that look fine on screen but lack the data the owner needs later. A wall may be drawn correctly yet have no fire rating stored in it. Missing data is found late, when fixing it is expensive.</p>
+  <p>An EIR moves that discussion to the start of the project. Each supplier reads the same requirements, answers them in a plan, and is checked against the same rules.</p>
+</section>
+
+<section id="eir-and-bep">
+  <h2>EIR versus BIM Execution Plan</h2>
+  <p>The EIR is written by the client and says what is needed. The BIM Execution Plan, or BEP, is written by the supplier and says how the supplier will deliver it. A supplier usually submits a BEP in the tender, and a more detailed one after the appointment.</p>
+  <p>If the two documents disagree, the project's order of precedence decides. Each project states its own, so always check the document itself.</p>
+</section>
+
+<section id="typical-contents">
+  <h2>What an EIR usually contains</h2>
+  <p>Most EIRs cover five areas:</p>
+  <ul>
+    <li><strong>Information content:</strong> which properties each object must carry, such as fire rating, material or room area.</li>
+    <li><strong>Naming and formats:</strong> how files are named and which file types are accepted, for example IFC for model exchange.</li>
+    <li><strong>Roles:</strong> who manages information, who coordinates models, and who approves deliveries.</li>
+    <li><strong>Milestones:</strong> the dates and project stages at which information is due.</li>
+    <li><strong>Quality checks:</strong> how deliveries are tested, such as clash detection and property completeness checks.</li>
+  </ul>
+</section>
+
+<section id="level-of-information-need">
+  <h2>Level of information need</h2>
+  <p>Not every object needs the same detail at every stage. Early in design, geometry and a few key properties may be enough. Later, each object may need full technical data. The level of information need describes how much geometry and data is required at each stage, so teams do not model more than is useful.</p>
+  <p>Older documents used the terms level of detail and level of development. Many projects still use them, but the ISO 19650 series prefers the single idea of level of information need.</p>
+</section>
+
+<section id="common-data-environment">
+  <h2>The common data environment</h2>
+  <p>Project information is normally exchanged through a common data environment, or CDE. This is a shared platform where each file has a status, a revision and an owner. Using one platform avoids the problem of different team members holding different versions of the same drawing.</p>
+  <p>Typical status ideas include work in progress, shared for coordination, published, and archived. Exact codes differ between projects, so a requirements document should always define the codes it uses.</p>
+</section>
+
+<section id="checking-deliveries">
+  <h2>Checking a delivery against the EIR</h2>
+  <p>Checking has two parts. The first is a rules check on structured data: does each wall have a fire rating, and is the value one of the permitted numbers? Software can test this automatically. The second is a reading check: what does the requirement actually say, and which clause applies? This second part needs people to find and interpret the right text, which is where search and question-answering tools can help.</p>
+  <p>Because each client writes a different EIR, a tool for the second part must work from the specific document, not from general knowledge.</p>
+</section>
+
+<section id="common-mistakes">
+  <h2>Common mistakes</h2>
+  <ol>
+    <li>Writing requirements that nobody can check, such as "models must be of high quality".</li>
+    <li>Asking for information that no one will use later.</li>
+    <li>Changing the EIR mid-project without a clear revision record.</li>
+    <li>Leaving file naming rules vague, which makes automatic checking impossible.</li>
+    <li>Giving suppliers no example of a correct file name or property value.</li>
+  </ol>
+</section>
+</main>
+
+<aside>
+  <h3>Related guides</h3>
+  <ul><li><a href="#">What is IFC?</a></li><li><a href="#">BIM for beginners</a></li></ul>
+</aside>
+
+<footer>
+  <p>&copy; Synthetic teaching material. Subscribe to our newsletter. Privacy | Terms | Cookies</p>
+</footer>
+</body>
+</html>

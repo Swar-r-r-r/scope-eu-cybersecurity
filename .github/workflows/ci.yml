@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the packages the tests need (no embedding model or database)
+        run: pip install langchain-core langchain-text-splitters "pypdf>=7.0.1,<7.1" beautifulsoup4 lxml fastapi uvicorn httpx pytest ruff
+      - name: Lint
+        run: ruff check .
+      - name: Test
+        run: python -m pytest

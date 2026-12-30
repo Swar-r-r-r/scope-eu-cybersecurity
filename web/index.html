@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EIR assistant</title>
+<meta name="description" content="Ask about the information requirements of Spreeblick Office Campus, a fictional building project. Answers link to the text they cite.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ADD83D' d='M0 0h16v16H0z'/%3E%3C/svg%3E">
+<link rel="preload" href="/web/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/web/app.css">
+</head>
+<body data-view="home">
+
+<a class="skip" href="#question">Skip to the question</a>
+
+<main>
+  <div class="stage" id="ask">
+    <section class="talk" aria-label="Ask a question">
+      <header class="bar">
+        <h1 class="wordmark"><a href="/" data-home aria-label="EIR assistant, start page">EIR</a></h1>
+        <nav class="nav" aria-label="Main">
+          <a href="#requirements" data-section="Purpose and Scope">Requirements</a>
+          <a href="#requirements" data-section="Guide">Guide</a>
+        </nav>
+      </header>
+
+      <div class="reply" id="reply" aria-live="polite"></div>
+
+      <form class="ask" id="ask-form">
+        <p class="lead">EIR stands for Employer’s Information Requirements: the client’s rules for what information a building team must hand over, how, and by when. Ask about the EIR for Spreeblick Office Campus, a fictional project.</p>
+        <label for="question">Your question</label>
+        <div class="ask-line">
+          <textarea id="question" name="question" rows="1" maxlength="400" required
+            placeholder="Can I send models by email?" enterkeyhint="send" autocomplete="off"></textarea>
+          <button type="submit" id="submit">Ask</button>
+        </div>
+        <ul class="tries" id="tries" aria-label="Questions to try"></ul>
+      </form>
+    </section>
+
+    <aside class="source" id="source" aria-label="Source"></aside>
+  </div>
+
+  <section class="library" id="requirements" aria-labelledby="library-title">
+    <div class="index">
+      <h2 id="library-title">Documents</h2>
+      <div class="find">
+        <label for="find">Find a word</label>
+        <input id="find" type="search" autocomplete="off" spellcheck="false" placeholder="IFC, email, naming">
+      </div>
+      <ul class="chapters" id="chapters" aria-label="Chapters"></ul>
+    </div>
+    <div class="chapter" id="chapter" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Spreeblick Office Campus is a fictional project. Its documents were written for this demonstration.</p>
+  <a href="#ask">Ask a question</a>
+</footer>
+
+<noscript><p class="noscript">This page needs JavaScript to answer questions.</p></noscript>
+<script type="module" src="/web/app.js"></script>
+</body>
+</html>

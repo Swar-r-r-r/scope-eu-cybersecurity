@@ -1,0 +1,279 @@
+{
+  "note": "Gold labels are chunk IDs (pdf:<clause> or html:<section-slug>). A query counts as found if any gold ID is retrieved. Questions are paraphrased on purpose; 'identifier' questions are exact tokens from the PDF. 'facts' lists strings the answer must contain (case-insensitive; 'a|b' = either). It is a first-pass automatic check; failures should be read by hand.",
+  "in_kb": [
+    {
+      "id": "q01",
+      "category": "paraphrase",
+      "question": "Which fire resistance ratings may a door carry?",
+      "gold": [
+        "pdf:EIR-3.2"
+      ],
+      "facts": [
+        "0",
+        "30",
+        "60",
+        "90",
+        "120"
+      ]
+    },
+    {
+      "id": "q02",
+      "category": "paraphrase",
+      "question": "What new property was added for structural elements in the latest revision?",
+      "gold": [
+        "pdf:EIR-3.6",
+        "pdf:EIR-1.3"
+      ],
+      "facts": [
+        "GWP_kgCO2e"
+      ]
+    },
+    {
+      "id": "q03",
+      "category": "paraphrase",
+      "question": "How should a drawing file be named?",
+      "gold": [
+        "pdf:EIR-4.1"
+      ],
+      "facts": [
+        "ORIGINATOR",
+        "ZONE"
+      ]
+    },
+    {
+      "id": "q04",
+      "category": "paraphrase",
+      "question": "In what file format must drawings be submitted?",
+      "gold": [
+        "pdf:EIR-4.5"
+      ],
+      "facts": [
+        "PDF/A-2b"
+      ]
+    },
+    {
+      "id": "q05",
+      "category": "paraphrase",
+      "question": "On which weekday and at what time is the combined model due every fortnight?",
+      "gold": [
+        "pdf:EIR-5.6"
+      ],
+      "facts": [
+        "Thursday",
+        "17:00"
+      ]
+    },
+    {
+      "id": "q06",
+      "category": "paraphrase",
+      "question": "How long does the information manager have to check a submission?",
+      "gold": [
+        "pdf:EIR-6.4"
+      ],
+      "facts": [
+        "5 working days"
+      ]
+    },
+    {
+      "id": "q07",
+      "category": "paraphrase",
+      "question": "What share of required properties must be filled in at the review stage?",
+      "gold": [
+        "pdf:EIR-6.2"
+      ],
+      "facts": [
+        "98"
+      ]
+    },
+    {
+      "id": "q08",
+      "category": "paraphrase",
+      "question": "Which map projection do the models have to use?",
+      "gold": [
+        "pdf:EIR-3.8"
+      ],
+      "facts": [
+        "25833"
+      ]
+    },
+    {
+      "id": "q09",
+      "category": "paraphrase",
+      "question": "What happens to a file with a wrong name?",
+      "gold": [
+        "pdf:EIR-6.3"
+      ],
+      "facts": [
+        "rejected"
+      ],
+      "wrong": [
+        "not rejected"
+      ]
+    },
+    {
+      "id": "q10",
+      "category": "paraphrase",
+      "question": "When is the delivery for the technical design stage due?",
+      "gold": [
+        "pdf:EIR-5.3"
+      ],
+      "facts": [
+        "2027-02-26"
+      ]
+    },
+    {
+      "id": "q11",
+      "category": "paraphrase",
+      "question": "Who wins if the contract and the requirements document contradict each other?",
+      "gold": [
+        "pdf:EIR-1.4"
+      ],
+      "facts": [
+        "contract",
+        "prevail|prevails"
+      ],
+      "wrong": [
+        "EIR prevails over the contract",
+        "EIR prevails over the appointment contract"
+      ]
+    },
+    {
+      "id": "q12",
+      "category": "paraphrase",
+      "question": "Can I send the models to the client by email?",
+      "gold": [
+        "pdf:EIR-2.4"
+      ],
+      "facts": [
+        "not accepted|isn't accepted|not be accepted|cannot|can't|no,|not allowed"
+      ],
+      "wrong": [
+        "yes"
+      ]
+    },
+    {
+      "id": "q13",
+      "category": "paraphrase",
+      "question": "What details must be stored for plant equipment at handover?",
+      "gold": [
+        "pdf:EIR-3.5"
+      ],
+      "facts": [
+        "SerialNumber",
+        "WarrantyEndDate"
+      ]
+    },
+    {
+      "id": "q14",
+      "category": "paraphrase",
+      "question": "What separates the client's information requirements from the supplier's delivery plan?",
+      "gold": [
+        "html:eir-versus-bim-execution-plan"
+      ],
+      "facts": [
+        "BEP|BIM Execution Plan",
+        "supplier"
+      ]
+    },
+    {
+      "id": "q15",
+      "category": "paraphrase",
+      "question": "What mistakes do people make when writing requirements?",
+      "gold": [
+        "html:common-mistakes"
+      ],
+      "facts": [
+        "vague|check|mid-project|nobody|revision"
+      ]
+    },
+    {
+      "id": "q16",
+      "category": "paraphrase",
+      "question": "How much detail is needed in early design?",
+      "gold": [
+        "pdf:EIR-3.1"
+      ],
+      "facts": [
+        "geometry",
+        "MaterialCode|EIR-3.3"
+      ]
+    },
+    {
+      "id": "q17",
+      "category": "identifier",
+      "question": "FireRating_Minutes",
+      "gold": [
+        "pdf:EIR-3.2"
+      ],
+      "facts": [
+        "120"
+      ]
+    },
+    {
+      "id": "q18",
+      "category": "identifier",
+      "question": "EPSG:25833",
+      "gold": [
+        "pdf:EIR-3.8"
+      ],
+      "facts": [
+        "ETRS89"
+      ]
+    },
+    {
+      "id": "q19",
+      "category": "identifier",
+      "question": "rule set 2026.1",
+      "gold": [
+        "pdf:EIR-6.6"
+      ],
+      "facts": [
+        "IFC"
+      ]
+    },
+    {
+      "id": "q20",
+      "category": "identifier",
+      "question": "GWP_kgCO2e",
+      "gold": [
+        "pdf:EIR-3.6"
+      ],
+      "facts": [
+        "global warming",
+        "structural"
+      ]
+    }
+  ],
+  "out_of_kb": [
+    {
+      "id": "o01",
+      "category": "easy",
+      "question": "What is the capital of Australia?"
+    },
+    {
+      "id": "o02",
+      "category": "easy",
+      "question": "How do I bake sourdough bread?"
+    },
+    {
+      "id": "o03",
+      "category": "hard",
+      "question": "What fire rating do doors need in the Munich airport project?"
+    },
+    {
+      "id": "o04",
+      "category": "hard",
+      "question": "Which software can export IFC files?"
+    },
+    {
+      "id": "o05",
+      "category": "hard",
+      "question": "What does ISO 19650 part 3 require for the operational phase?"
+    },
+    {
+      "id": "o06",
+      "category": "hard",
+      "question": "What is the penalty for delivering a model late?"
+    }
+  ]
+}
