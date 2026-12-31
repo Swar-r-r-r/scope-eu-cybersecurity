@@ -8,5 +8,4 @@ __pycache__/
 results/*.txt
 docs/
 data/laws/
-results/first_topic/
 results/*.log

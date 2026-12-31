@@ -5,7 +5,7 @@ mmr:        embedding search with maximal-marginal-relevance re-ranking, which t
             relevance for diversity so the top k are not near-duplicates (no score is returned).
 keyword:    BM25 over the same chunks. No embeddings, so exact identifiers match exactly.
 hybrid:     reciprocal rank fusion of similarity and keyword rankings, so a chunk that either method
-            ranks high survives (no score is returned, so the distance gate does not apply).
+            ranks high survives (no score is returned; chain.py asks for the closest distance separately).
 """
 
 from __future__ import annotations

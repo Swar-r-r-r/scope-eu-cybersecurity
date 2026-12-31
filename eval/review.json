@@ -1,0 +1,115 @@
+{
+  "note": "Corrections found by comparing the recorded answers with the laws. The online version shows them under the answer. They do not change any score.",
+  "en": {
+    "q03": {
+      "text": "Since 11 September 2026.",
+      "cite": "cra:71.2"
+    },
+    "h01": {
+      "text": "Core duties, such as secure design, stay with the manufacturer.",
+      "cite": "cra:18.2"
+    },
+    "h02": {
+      "text": "It does not have to be a serial number. A type or batch number or another identifying element will do.",
+      "cite": "cra:13.15"
+    },
+    "h08": {
+      "text": "At the time of purchase, in an easily accessible place and, where applicable, on the product, its packaging or digitally. At least the month and year must be given.",
+      "cite": "cra:13.19"
+    },
+    "h09": {
+      "text": "You can also tell ENISA. Reporting is voluntary.",
+      "cite": "cra:15.1"
+    },
+    "h11": {
+      "text": "Yes, if they permit software updates. The regulation covers categories T (tractors), R (agricultural trailers) and O (trailers).",
+      "cite": "r156:1.1"
+    },
+    "h12": {
+      "text": "The authority must withdraw the certificate when the requirements are no longer met.",
+      "cite": "r155:6.8"
+    },
+    "h16": {
+      "text": "Security controls on the back-end systems that minimise the risk of an insider attack.",
+      "cite": "r155:annex-5-m1"
+    },
+    "q08": {
+      "text": "Not being sold is not enough. The software is outside the Act only if its maker does not monetise it in any other way either.",
+      "cite": "cra:recital-18"
+    },
+    "t02": {
+      "text": "Only products made or modified exclusively for defence or national security, or designed to process classified information, are exempt. Other products that the military uses can be covered.",
+      "cite": "cra:2.7"
+    },
+    "q13": {
+      "text": "This also applies to microenterprises.",
+      "cite": "cra:64.10"
+    },
+    "q11": {
+      "text": "The scope is set out in paragraph 1.1.",
+      "cite": "r156:1.1"
+    }
+  },
+  "de": {
+    "q03": {
+      "text": "Seit dem 11. September 2026.",
+      "cite": "cra:71.2"
+    },
+    "q16": {
+      "text": "Ja. Hersteller müssen eine Software-Stückliste erstellen, die zumindest die obersten Abhängigkeiten ausweist.",
+      "cite": "cra:annex-i-ii.1"
+    },
+    "q15": {
+      "text": "Bei Fahrzeugen bewahrt die Genehmigungsbehörde oder ihr technischer Dienst die förmliche Dokumentation auf. Für zusätzliches Material, das bei der Typgenehmigung offengelegt wurde, gilt dieselbe Frist für den Hersteller.",
+      "cite": "r155:3.3"
+    },
+    "h01": {
+      "text": "Kernpflichten wie die sichere Konzeption bleiben beim Hersteller.",
+      "cite": "cra:18.2"
+    },
+    "h02": {
+      "text": "Es muss keine Seriennummer sein. Eine Typen- oder Chargennummer oder ein anderes Kennzeichen genügt.",
+      "cite": "cra:13.15"
+    },
+    "h06": {
+      "text": "Ja, für begrenzte Zeit zu Testzwecken und mit einer sichtbaren Kennzeichnung, dass die Software die Verordnung nicht erfüllt.",
+      "cite": "cra:4.3"
+    },
+    "h08": {
+      "text": "Beim Kauf an leicht zugänglicher Stelle und gegebenenfalls auf dem Produkt, der Verpackung oder digital. Anzugeben sind mindestens Monat und Jahr.",
+      "cite": "cra:13.19"
+    },
+    "h12": {
+      "text": "Die Genehmigungsbehörde muss die Bescheinigung zurücknehmen, wenn die Anforderungen nicht mehr erfüllt sind.",
+      "cite": "r155:6.8"
+    },
+    "h14": {
+      "text": "Das Verbot gilt nur, wenn die Aktualisierung während der Fahrt möglicherweise nicht sicher ist.",
+      "cite": "r156:7.2.2.3"
+    },
+    "h16": {
+      "text": "Sicherheitsmaßnahmen auf den Back-End-Systemen, die das Risiko eines Insider-Angriffs minimieren.",
+      "cite": "r155:annex-5-m1"
+    },
+    "t01": {
+      "text": "Mindestens fünf Jahre, es sei denn, das Produkt wird voraussichtlich kürzer genutzt.",
+      "cite": "cra:13.8"
+    },
+    "q08": {
+      "text": "Dass niemand die Software verkauft, genügt nicht. Sie fällt nur dann nicht unter die Verordnung, wenn der Hersteller sie auch nicht auf andere Weise zu Geld macht.",
+      "cite": "cra:recital-18"
+    },
+    "t02": {
+      "text": "Ausgenommen ist nur, was ausschließlich für Zwecke der Verteidigung oder der nationalen Sicherheit entwickelt oder geändert wurde oder speziell für Verschlusssachen konzipiert ist. Andere Produkte, die das Militär nutzt, können unter die Verordnung fallen.",
+      "cite": "cra:2.7"
+    },
+    "q13": {
+      "text": "Das gilt auch für Kleinstunternehmen.",
+      "cite": "cra:64.10"
+    },
+    "q11": {
+      "text": "Den Anwendungsbereich regelt Nummer 1.1.",
+      "cite": "r156:1.1"
+    }
+  }
+}

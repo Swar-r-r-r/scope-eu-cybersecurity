@@ -782,7 +782,7 @@
    ]
   ],
   "end": "",
-  "chapter": "What is covered"
+  "chapter": "Security requirements"
  },
  {
   "id": "cra:7.1",
@@ -793,7 +793,7 @@
   "text": "Products with digital elements which have the core functionality of a product category set out in Annex III shall be considered to be important products with digital elements and shall be subject to the conformity assessment procedures referred to in Article 32(2) and (3). The integration of a product with digital elements which has the core functionality of a product category set out in Annex III shall not in itself render the product in which it is integrated subject to the conformity assessment procedures referred to in Article 32(2) and (3).",
   "points": [],
   "end": "",
-  "chapter": "What is covered"
+  "chapter": "Important and critical products"
  },
  {
   "id": "cra:7.2",
@@ -813,7 +813,7 @@
    ]
   ],
   "end": "",
-  "chapter": "What is covered"
+  "chapter": "Important and critical products"
  },
  {
   "id": "cra:7.3",
@@ -824,7 +824,7 @@
   "text": "The Commission is empowered to adopt delegated acts in accordance with Article 61 to amend Annex III by including in the list a new category within each class of the categories of products with digital elements and specifying its definition, moving a category of products from one class to the other or withdrawing an existing category from that list. When assessing the need to amend the list set out in Annex III, the Commission shall take into account the cybersecurity-related functionalities or the function and the level of cybersecurity risk posed by the products with digital elements as set out by the criteria referred to in paragraph 2 of this Article. The delegated acts referred to in the first subparagraph of this paragraph shall, where appropriate, provide for a minimum transitional period of 12 months, in particular where a new category of important products with digital elements is added to class I or II or is moved from class I to II as set out in Annex III, before the relevant conformity assessment procedures as referred to in Article 32(2) and (3) start applying, unless a shorter transitional period is justified on imperative grounds of urgency.",
   "points": [],
   "end": "",
-  "chapter": "What is covered"
+  "chapter": "Important and critical products"
  },
  {
   "id": "cra:7.4",
@@ -835,7 +835,7 @@
   "text": "By 11 December 2025, the Commission shall adopt an implementing act specifying the technical description of the categories of products with digital elements under classes I and II as set out in Annex III and the technical description of the categories of products with digital elements as set out in Annex IV. That implementing act shall be adopted in accordance with the examination procedure referred to in Article 62(2).",
   "points": [],
   "end": "",
-  "chapter": "What is covered"
+  "chapter": "Important and critical products"
  },
  {
   "id": "cra:8.1",
@@ -846,7 +846,7 @@
   "text": "The Commission is empowered to adopt delegated acts in accordance with Article 61 to supplement this Regulation to determine which products with digital elements that have the core functionality of a product category that is set out in Annex IV to this Regulation are to be required to obtain a European cybersecurity certificate at assurance level at least ‘substantial’ under a European cybersecurity certification scheme adopted pursuant to Regulation (EU) 2019/881, to demonstrate conformity with the essential cybersecurity requirements set out in Annex I to this Regulation or parts thereof, provided that a European cybersecurity certification scheme covering those categories of products with digital elements has been adopted pursuant to Regulation (EU) 2019/881 and is available to manufacturers. Those delegated acts shall specify the required assurance level that shall be proportionate to the level of cybersecurity risk associated with the products with digital elements and shall take account of their intended purpose, including the critical dependency on them by essential entities as referred to in Article 3(1) of Directive (EU) 2022/2555. Before adopting such delegated acts, the Commission shall carry out an assessment of the potential market impact of the envisaged measures and shall carry out consultations with relevant stakeholders, including the European Cybersecurity Certification Group established under Regulation (EU) 2019/881. The assessment shall take into account the readiness and the capacity level of the Member States for the implementation of the relevant European cybersecurity certification scheme. Where no delegated acts as referred to in the first subparagraph of this paragraph have been adopted, products with digital elements which have the core functionality of a product category as set out in Annex IV shall be subject to the conformity assessment procedures referred to in Article 32(3). The delegated acts referred to in the first subparagraph shall provide for a minimum transitional period of six months, unless a shorter transitional period is justified for imperative reasons of urgency.",
   "points": [],
   "end": "",
-  "chapter": "What is covered"
+  "chapter": "Important and critical products"
  },
  {
   "id": "cra:8.2",
@@ -866,7 +866,7 @@
    ]
   ],
   "end": "Before adopting such delegated acts, the Commission shall carry out an assessment of the type referred to in paragraph 1. The delegated acts referred to in the first subparagraph shall provide for a minimum transitional period of six months, unless a shorter transitional period is justified for imperative reasons of urgency.",
-  "chapter": "What is covered"
+  "chapter": "Important and critical products"
  },
  {
   "id": "cra:9.1",
@@ -890,7 +890,7 @@
    ]
   ],
   "end": "",
-  "chapter": "What is covered"
+  "chapter": "Fines and dates"
  },
  {
   "id": "cra:9.2",
@@ -901,7 +901,7 @@
   "text": "The Commission shall organise regular consultation and information sessions, at least once a year, to gather the views of the stakeholders referred to in paragraph 1 on the implementation of this Regulation.",
   "points": [],
   "end": "",
-  "chapter": "What is covered"
+  "chapter": "Fines and dates"
  },
  {
   "id": "cra:10",
@@ -921,7 +921,7 @@
    ]
   ],
   "end": "",
-  "chapter": "What is covered"
+  "chapter": "Fines and dates"
  },
  {
   "id": "cra:11",
@@ -1971,7 +1971,7 @@
   "text": "In order to facilitate implementation and ensure the consistency of such implementation, the Commission shall publish guidance to assist economic operators in applying this Regulation, with a particular focus on facilitating compliance by microenterprises and small and medium-sized enterprises.",
   "points": [],
   "end": "",
-  "chapter": "Importers, sellers and open source"
+  "chapter": "Fines and dates"
  },
  {
   "id": "cra:26.2",
@@ -1999,7 +1999,7 @@
    ]
   ],
   "end": "The Commission shall also maintain an easy-to-access list of the delegated and implementing acts adopted pursuant to this Regulation.",
-  "chapter": "Importers, sellers and open source"
+  "chapter": "Fines and dates"
  },
  {
   "id": "cra:26.3",
@@ -2010,7 +2010,7 @@
   "text": "When preparing the guidance pursuant to this Article, the Commission shall consult relevant stakeholders.",
   "points": [],
   "end": "",
-  "chapter": "Importers, sellers and open source"
+  "chapter": "Fines and dates"
  },
  {
   "id": "cra:27.1",

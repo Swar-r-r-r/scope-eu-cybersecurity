@@ -18,7 +18,7 @@ from bisect import bisect_right
 
 import language_tool_python
 
-from rag.config import LANGUAGES, NOT_FOUND_DE, RESULTS_DIR, ROOT
+from rag.config import EVAL_DIR, LANGUAGES, NOT_FOUND_DE, RESULTS_DIR, ROOT
 from rag.notes import NOTES
 from rag.present import CORRECTED
 
@@ -41,7 +41,7 @@ TRANSLATED = {
 # Sentences with a number in them are functions on the page: call them, so that they are checked whole.
 LIST_WORDS = """
 const { WORDS } = await import(process.argv[1]);
-const { tag, title, common, reference, article, chapters, lawList, ...rest } = WORDS.de;
+const { tag, title, common, reference, article, chapters, lawList, sameMeaning, ...rest } = WORDS.de;
 const flat = (v) => typeof v === "string" ? [v] : typeof v === "function" ? [v(38, 60), v(38, 0)]
   : Array.isArray(v) ? v.flatMap(flat) : [];
 console.log(JSON.stringify([...Object.values(rest).flatMap(flat), ...Object.values(chapters).flatMap(flat),
@@ -63,6 +63,8 @@ def texts() -> dict[str, str]:
     out = page_texts()
     out |= {q["id"]: q["question"] for kind in ("in_kb", "out_of_kb") for q in questions[kind]}
     out |= {"refusal": NOT_FOUND_DE, "corrected": CORRECTED["de"], **{k: v for k, v in NOTES.items() if "Artikel" in k}}
+    reviews = json.loads((EVAL_DIR / "review.json").read_text(encoding="utf-8"))
+    out |= {f"correction {key}": review["text"] for key, review in reviews["de"].items()}
     if ANSWERS.exists():
         records = json.loads(ANSWERS.read_text(encoding="utf-8"))
         out |= {f"answer {key}": re.sub(r"\s*\[[^\]]*\]", "", r["text"]) for key, r in records.items()}
@@ -79,7 +81,8 @@ def main() -> None:
     with language_tool_python.LanguageTool("de-DE") as tool:
         for m in tool.check(joined):
             word = joined[m.offset : m.offset + m.error_length]
-            if any(known in word for known in KNOWN):
+            # Texts from different places stand next to each other here, so repetition between them means nothing.
+            if any(known in word for known in KNOWN) or "aufeinanderfolgende" in m.message:
                 continue
             problems += 1
             name = names[bisect_right(starts, m.offset) - 1]

@@ -369,6 +369,10 @@ CRA_CHAPTERS = [  # last article of each part, in the page's own plain words
     (26, "Importers, sellers and open source"), (34, "Conformity and CE marking"), (51, "Testing bodies"),
     (60, "Market checks"), (71, "Fines and dates"),
 ]
+CRA_MOVED = {  # articles whose subject belongs to another chapter than their neighbours
+    6: "Security requirements", 7: "Important and critical products", 8: "Important and critical products",
+    9: "Fines and dates", 10: "Fines and dates", 26: "Fines and dates",
+}
 CRA_ANNEX_CHAPTERS = {
     "i": "Security requirements", "ii": "Security requirements", "iii": "Important and critical products",
     "iv": "Important and critical products",
@@ -386,6 +390,8 @@ def chapter_of(e: dict) -> str:
     if rest.startswith("annex"):
         return CRA_ANNEX_CHAPTERS.get(re.split(r"[-.]", rest)[1], "Declarations and files")
     article = int(rest.split(".")[0])
+    if article in CRA_MOVED:
+        return CRA_MOVED[article]
     return next(name for last, name in CRA_CHAPTERS if article <= last)
 
 

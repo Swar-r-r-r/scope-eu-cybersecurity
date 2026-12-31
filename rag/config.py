@@ -13,10 +13,10 @@ LAWS_PATH = DATA_DIR / "laws.json"
 LAWS_DE_PATH = DATA_DIR / "laws_de.json"  # the same paragraphs in German
 RESULTS_DIR = ROOT / "results"
 
-# Chunk-size experiments: (chunk_size, chunk_overlap) in characters, applied to each source type.
+# Chunk-size experiments: (chunk_size, chunk_overlap) in characters.
 CHUNK_SETTINGS = [(200, 20), (500, 50), (1000, 100), (500, 150)]
 
-MAX_CHUNK_CHARS = 900  # about 200 tokens; the embedding model reads 256 and ignores the rest
+MAX_CHUNK_CHARS = 900  # about 200 tokens, small enough for every search model that was compared
 
 CHROMA_DIR = ROOT / "chroma_db"
 COLLECTION_NAME = "laws"

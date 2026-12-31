@@ -13,7 +13,7 @@ from types import SimpleNamespace
 from typing import TYPE_CHECKING
 
 from rag.chunking import load_laws, split_laws
-from rag.config import LANGUAGES, RESULTS_DIR, ROOT
+from rag.config import EVAL_DIR, LANGUAGES, RESULTS_DIR, ROOT
 from rag.present import build_library, present
 from rag.search import Hit
 
@@ -23,13 +23,17 @@ if TYPE_CHECKING:
 PROMPT = "zero_shot"  # the prompt the app uses
 
 
-def recorded_answers(queries: dict, cache: dict, chunks: dict[str, Document]) -> dict[str, dict]:
-    """Question -> page data, from the first recorded run of the production prompt."""
+def recorded_answers(
+    queries: dict, cache: dict, chunks: dict[str, Document], reviews: dict,
+) -> dict[str, dict]:
+    """Question -> page data, from the first recorded run of the production prompt, with any correction beside it."""
     answers = {}
     for item in queries["in_kb"] + queries["out_of_kb"]:
         record = cache[f"{PROMPT}|{item['id']}|0"]
         sources = [Hit(chunks[s["unit_id"]]) for s in record["sources"]]
         answers[item["question"]] = present(SimpleNamespace(text=record["text"], sources=sources))
+        if item["id"] in reviews:
+            answers[item["question"]]["review"] = reviews[item["id"]]
     return answers
 
 
@@ -48,12 +52,14 @@ def build(out: Path) -> int:
     page = static_page((ROOT / "web/index.html").read_text(encoding="utf-8"))
     (out / "index.html").write_text(page, encoding="utf-8")
     total = 0
+    reviews = json.loads((EVAL_DIR / "review.json").read_text(encoding="utf-8"))
     for lang, language in LANGUAGES.items():
         suffix = "" if lang == "en" else f"-{lang}"
         entries = load_laws(language.laws)
         chunks = {chunk.metadata["unit_id"]: chunk for chunk in split_laws(entries)}
         cache = json.loads((RESULTS_DIR / f"answer_cache{suffix.replace('-', '_')}.json").read_text(encoding="utf-8"))
-        answers = recorded_answers(json.loads(language.queries.read_text(encoding="utf-8")), cache, chunks)
+        queries = json.loads(language.queries.read_text(encoding="utf-8"))
+        answers = recorded_answers(queries, cache, chunks, reviews[lang])
         for name, data in (("library", build_library(entries, lang)), ("answers", answers)):
             (out / f"{name}{suffix}.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
         total += len(answers)

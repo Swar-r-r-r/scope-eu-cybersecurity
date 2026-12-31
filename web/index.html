@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scope</title>
-<meta name="description" content="Which EU cybersecurity rules apply to your product? Ask three laws in plain words and get the paragraph that answers.">
+<meta name="description" content="Find out which EU cybersecurity rules apply to your product. Every answer shows the paragraph of the law it comes from.">
 <meta name="theme-color" content="#0d1216">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%238BB6C1' d='M0 0h16v16H0z'/%3E%3C/svg%3E">
 <link rel="preload" href="/web/fonts/libre-bodoni.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/web/app.css">
 </head>
 <body data-view="home">
+<script>if (/[?&](q|n)=/.test(location.search)) document.body.dataset.view = "reply";</script>
 
 <a class="skip" href="#question" data-word="skip">Skip to the question</a>
 
@@ -20,23 +21,23 @@
       <header class="bar">
         <h1 class="wordmark"><a href="/" data-home aria-label="Scope, start page" data-label="start">Scope</a></h1>
         <nav class="nav" aria-label="Main" data-label="navigation">
-          <a href="#laws" data-section="What is covered" data-word="products">Products</a>
-          <a href="#laws" data-section="Vehicle cybersecurity" data-word="vehicles">Vehicles</a>
+          <a href="#laws" data-word="laws">The laws</a>
           <span class="langs"><a href="?" data-lang="en" lang="en" hreflang="en" aria-label="English">EN</a><a href="?lang=de" data-lang="de" lang="de" hreflang="de" aria-label="Deutsch">DE</a></span>
         </nav>
       </header>
+      <p class="lead" data-word="lead">Find out which EU cybersecurity rules apply to your product. Every answer shows the paragraph of the law it comes from.</p>
 
       <div class="reply" id="reply" aria-live="polite"></div>
 
       <form class="ask" id="ask-form">
-        <p class="lead" data-word="lead">Which EU cybersecurity rules apply to your product? Ask in your own words and get the paragraph that answers.</p>
-        <label for="question" data-word="yourQuestion">Your question</label>
+        <label for="question" data-word="yourQuestion">Ask a question</label>
         <div class="ask-line">
           <textarea id="question" name="question" rows="1" maxlength="400" required
-            placeholder="Does this apply to cars?" enterkeyhint="send" autocomplete="off"></textarea>
+            placeholder="e.g. CE marking on software" enterkeyhint="send" autocomplete="off"></textarea>
           <button type="submit" id="submit" data-word="ask">Ask</button>
         </div>
-        <ul class="tries" id="tries" aria-label="Questions to try" data-label="tries"></ul>
+        <p class="tries-head" id="tries-head" data-word="tries">Or pick one</p>
+        <ul class="tries" id="tries" aria-labelledby="tries-head"></ul>
       </form>
     </section>
 
@@ -49,11 +50,13 @@
       <div class="find">
         <label for="find" data-word="find">Find a word</label>
         <input id="find" type="search" autocomplete="off" spellcheck="false" placeholder="firewall, 24 hours, CE">
+        <p class="found-count" id="found" aria-live="polite"></p>
       </div>
       <ul class="chapters" id="chapters" aria-label="Chapters" data-label="chaptersLabel"></ul>
     </div>
     <div class="chapter" id="chapter" aria-live="polite"></div>
   </section>
+  <a class="back" id="back" href="#ask" data-word="askLink">Ask a question</a>
 </main>
 
 <footer class="foot">

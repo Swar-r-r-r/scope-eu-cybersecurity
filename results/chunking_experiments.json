@@ -6,7 +6,8 @@
     "chunks": 797,
     "mean_chars": 408,
     "max_chars": 1027,
-    "whole_pct": 93.4
+    "whole_pct": 93.4,
+    "mixed_pct": 0.0
   },
   {
     "strategy": "recursive",
@@ -15,7 +16,8 @@
     "chunks": 1686,
     "mean_chars": 163,
     "max_chars": 200,
-    "whole_pct": 39.0
+    "whole_pct": 39.0,
+    "mixed_pct": 2.4
   },
   {
     "strategy": "recursive",
@@ -24,7 +26,8 @@
     "chunks": 710,
     "mean_chars": 380,
     "max_chars": 500,
-    "whole_pct": 80.5
+    "whole_pct": 80.5,
+    "mixed_pct": 19.3
   },
   {
     "strategy": "recursive",
@@ -33,7 +36,8 @@
     "chunks": 350,
     "mean_chars": 761,
     "max_chars": 999,
-    "whole_pct": 94.2
+    "whole_pct": 94.2,
+    "mixed_pct": 50.3
   },
   {
     "strategy": "recursive",
@@ -42,6 +46,7 @@
     "chunks": 761,
     "mean_chars": 400,
     "max_chars": 500,
-    "whole_pct": 80.5
+    "whole_pct": 80.5,
+    "mixed_pct": 21.9
   }
 ]

@@ -16,6 +16,7 @@ if TYPE_CHECKING:
     from rag.chain import Answer
 
 CORRECTED = {"en": "Includes the official correction of 2025", "de": "Enthält die amtliche Berichtigung von 2025"}
+TITLES = {"Scope": "Scope of this law"}  # the bare heading looks like the name of the site
 SHORT_NAMES = ("CRA ", "R155 ", "R156 ")
 # One or more bracketed labels, with any punctuation that follows, so it can be moved in front of the citation.
 CITATIONS_RE = re.compile(r"\s*(?P<labels>\[[^\[\]]+\](?:\s*\[[^\[\]]+\])*)(?P<punctuation>[.,;:]?)")
@@ -34,7 +35,7 @@ def build_library(entries: list[dict], lang: str = "en") -> list[dict]:
             "id": e["id"],
             "label": e["label"],
             "place": place[0].upper() + place[1:],
-            "title": e["heading"],
+            "title": TITLES.get(e["heading"], e["heading"]),
             "law": e["law"],
             "section": e["chapter"],
             "body": [part for part in [opening, *(f"{m} {t}" for m, t in e["points"]), e["end"]] if part],

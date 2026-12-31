@@ -1,7 +1,7 @@
 """From law paragraphs to searchable chunks.
 
 data/laws.json holds one entry per numbered paragraph (built by scripts/prepare_laws.py). The search works on
-small chunks, because the embedding model ignores everything after 256 tokens. The language model and the reader
+small chunks, because one vector for a long paragraph blurs its separate rules. The language model and the reader
 get the whole paragraph a chunk came from, so an answer never rests on half a rule.
 """
 
@@ -94,11 +94,13 @@ def compare_chunking(entries: list[dict], settings: list[tuple[int, int]]) -> li
     wholes = [_norm(full_text(entry)) for entry in entries]
     rows = []
     for size, overlap in settings:
-        texts = [_norm(chunk.page_content) for chunk in recursive_split(entries, size, overlap)]
+        chunks = recursive_split(entries, size, overlap)
+        texts = [_norm(chunk.page_content) for chunk in chunks]
         rows.append({
             "strategy": "recursive", "chunk_size": size, "overlap": overlap, "chunks": len(texts),
             "mean_chars": round(mean(map(len, texts))), "max_chars": max(map(len, texts)),
             "whole_pct": round(100 * sum(any(w in t for t in texts) for w in wholes) / len(wholes), 1),
+            "mixed_pct": round(100 * mean("\n" in chunk.page_content for chunk in chunks), 1),  # a line per paragraph
         })
     ours = split_laws(entries)
     alone = sum(chunk.metadata["chunk_id"].endswith("#1") and _norm(chunk.metadata["full_text"])
@@ -108,5 +110,6 @@ def compare_chunking(entries: list[dict], settings: list[tuple[int, int]]) -> li
         "strategy": "by paragraph", "chunk_size": MAX_CHUNK_CHARS, "overlap": 0, "chunks": len(ours),
         "mean_chars": round(mean(lengths)), "max_chars": max(lengths),
         "whole_pct": round(100 * alone / len(entries), 1),
+        "mixed_pct": 0.0,
     })
     return rows

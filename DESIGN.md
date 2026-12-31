@@ -1,10 +1,10 @@
 # Design guide
 
-Cool graphite, one muted cyan, two typefaces. Large serif, small sans, square edges, no decoration. The law is the content.
+Cool graphite, one muted cyan, two typefaces. Large serif, small sans, square edges, no decoration.
 
 ## Two rules
 
-**Colour is the law.** On the start screen the coloured side names the three laws. In a reply it holds the paragraph that answers. When there is no answer, the colour leaves.
+**Colour is the law.** On the start screen the coloured side names the three laws. In a reply it holds the paragraph that answers. Without an answer, the field stays dark and offers the three laws.
 
 **Large type goes to words people need.** Law names, chapter names, headings and answers are set large. Article numbers are references, so they stay small.
 
